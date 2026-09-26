@@ -20,7 +20,7 @@ import cn.hutool.core.util.ObjectUtil;
 import vip.eladmin.common.exception.BadRequestException;
 
 /**
- * 验证工具
+ * Validation utility
  *
  * @author Zheng Jie
  * @date 2018-11-23
@@ -28,7 +28,7 @@ import vip.eladmin.common.exception.BadRequestException;
 public class ValidationUtil {
 
     /**
-     * 验证空
+     * Validate empty
      */
     public static void isNull(Object obj, String entity, String parameter , Object value){
         if(ObjectUtil.isNull(obj)){
@@ -38,7 +38,7 @@ public class ValidationUtil {
     }
 
   /**
-   * 验证是否为邮箱
+   * Validate whether it is an email
    */
   public static boolean isEmail(String email) {
     return Validator.isEmail(email);

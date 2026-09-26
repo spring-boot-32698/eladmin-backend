@@ -47,7 +47,7 @@ public class Job extends BaseEntity implements Serializable {
     private Long id;
 
     @NotBlank
-    @ApiModelProperty(value = "岗位名称")
+    @ApiModelProperty(value = "Job name")
     private String name;
 
     @Column(name = "job_code", length = 32)
@@ -57,11 +57,11 @@ public class Job extends BaseEntity implements Serializable {
     private String jobCode;
 
     @NotNull
-    @ApiModelProperty(value = "岗位排序")
+    @ApiModelProperty(value = "Job order")
     private Long jobSort;
 
     @NotNull
-    @ApiModelProperty(value = "是否启用")
+    @ApiModelProperty(value = "Enabled")
     private Boolean enabled;
 
     @Override

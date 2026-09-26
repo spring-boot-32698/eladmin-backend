@@ -43,8 +43,6 @@ CREATE TABLE `code_column` (
 -- ----------------------------
 -- Records of code_column
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for code_config
@@ -68,8 +66,6 @@ CREATE TABLE `code_config` (
 -- ----------------------------
 -- Records of code_config
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_config
@@ -96,7 +92,6 @@ CREATE TABLE `sys_config` (
 -- ----------------------------
 -- Records of sys_config
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_config` (`config_id`, `name`, `config_key`, `config_value`, `built_in`, `config_sort`, `remark`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, '用户初始密码', 'sys.user.initPassword', '123456', b'1', 2, '新建用户或批量导入用户时的默认初始密码', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
 INSERT INTO `sys_config` (`config_id`, `name`, `config_key`, `config_value`, `built_in`, `config_sort`, `remark`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, '登录验证码开关', 'sys.account.captchaEnabled', 'true', b'1', 3, '是否开启登录图形验证码校验（true 开启，false 关闭；生产环境建议保持开启）', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
 INSERT INTO `sys_config` (`config_id`, `name`, `config_key`, `config_value`, `built_in`, `config_sort`, `remark`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, '账号单点登录', 'sys.account.singleLogin', 'false', b'1', 6, '是否开启单用户登录限制（true 开启后新登录会踢掉旧会话，false 允许同账号多端在线）', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
@@ -109,7 +104,6 @@ INSERT INTO `sys_config` (`config_id`, `name`, `config_key`, `config_value`, `bu
 INSERT INTO `sys_config` (`config_id`, `name`, `config_key`, `config_value`, `built_in`, `config_sort`, `remark`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (10, '头像上传大小上限', 'sys.file.avatarMaxSize', '5', b'1', 10, '用户头像上传允许的最大体积（单位：MB，需为正整数）', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
 INSERT INTO `sys_config` (`config_id`, `name`, `config_key`, `config_value`, `built_in`, `config_sort`, `remark`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (11, '登录失败锁定次数', 'sys.account.loginMaxFailCount', '5', b'1', 7, '同一来源连续登录失败达到该次数后临时限制该来源登录（填 0 表示关闭锁定，默认 5 次）', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
 INSERT INTO `sys_config` (`config_id`, `name`, `config_key`, `config_value`, `built_in`, `config_sort`, `remark`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (12, '登录锁定时长', 'sys.account.loginLockMinutes', '10', b'1', 8, '同一来源触发登录失败限制后的自动解锁时长（单位：分钟，需为正整数，默认 10 分钟）', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_dept
@@ -134,7 +128,6 @@ CREATE TABLE `sys_dept` (
 -- ----------------------------
 -- Records of sys_dept
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 7, 1, '研发部', 3, b'1', 'admin', 'admin', '2019-03-25 09:15:32', '2020-08-02 14:48:47');
 INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 7, 0, '运维部', 4, b'1', 'admin', 'admin', '2019-03-25 09:20:44', '2020-05-17 14:27:27');
 INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 8, 0, '测试部', 6, b'1', 'admin', 'admin', '2019-03-25 09:52:18', '2020-06-08 11:59:21');
@@ -142,7 +135,6 @@ INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `ena
 INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (8, NULL, 2, '华北分部', 1, b'1', 'admin', 'admin', '2019-03-25 11:04:53', '2020-05-14 12:54:00');
 INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (15, 8, 0, 'UI部门', 7, b'1', 'admin', 'admin', '2020-05-13 22:56:53', '2020-05-14 12:54:13');
 INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (17, 2, 0, '研发一组', 999, b'1', 'admin', 'admin', '2020-08-02 14:49:07', '2020-08-02 14:49:07');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_dict
@@ -163,11 +155,9 @@ CREATE TABLE `sys_dict` (
 -- ----------------------------
 -- Records of sys_dict
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, 'user_status', '用户状态', NULL, NULL, '2019-10-27 20:31:36', NULL);
 INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (4, 'dept_status', '部门状态', NULL, NULL, '2019-10-27 20:31:36', NULL);
 INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 'job_status', '岗位状态', NULL, 'admin', '2019-10-27 20:31:36', '2025-01-14 15:48:29');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_dict_detail
@@ -193,14 +183,12 @@ CREATE TABLE `sys_dict_detail` (
 -- ----------------------------
 -- Records of sys_dict_detail
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, 1, '激活', 'true', 'success', 1, b'1', NULL, NULL, '2019-10-27 20:31:36', NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 1, '禁用', 'false', 'danger', 2, b'1', NULL, NULL, NULL, NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, 4, '启用', 'true', 'success', 1, b'1', NULL, NULL, NULL, NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (4, 4, '停用', 'false', 'danger', 2, b'1', NULL, NULL, '2019-10-27 20:31:36', NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 5, '启用', 'true', 'success', 1, b'1', NULL, NULL, NULL, NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 5, '停用', 'false', 'danger', 2, b'1', NULL, NULL, '2019-10-27 20:31:36', NULL);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_job
@@ -225,12 +213,10 @@ CREATE TABLE `sys_job` (
 -- ----------------------------
 -- Records of sys_job
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (8, '人事专员', 'hr', b'1', 3, NULL, NULL, '2019-03-29 14:52:28', NULL);
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (10, '产品经理', 'product_manager', b'1', 4, NULL, NULL, '2019-03-29 14:55:51', NULL);
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (11, '全栈开发', 'full_stack', b'1', 2, NULL, 'admin', '2019-03-31 13:39:30', '2020-05-05 11:33:43');
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (12, '软件测试', 'qa', b'1', 5, NULL, 'admin', '2019-03-31 13:39:43', '2020-05-10 19:56:26');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_log
@@ -258,8 +244,6 @@ CREATE TABLE `sys_log` (
 -- ----------------------------
 -- Records of sys_log
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_login_log
@@ -284,8 +268,6 @@ CREATE TABLE `sys_login_log` (
 -- ----------------------------
 -- Records of sys_login_log
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -319,7 +301,6 @@ CREATE TABLE `sys_menu` (
 -- ----------------------------
 -- Records of sys_menu
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, NULL, 9, 0, '系统管理', NULL, NULL, 1, 'system', 'system', b'0', b'0', b'0', NULL, NULL, 'admin', '2018-12-18 15:11:29', '2025-01-14 15:48:18');
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 1, 5, 1, '用户管理', 'User', 'system/user/index', 2, 'peoples', 'user', b'0', b'0', b'0', 'user:list', NULL, NULL, '2018-12-18 15:14:44', NULL);
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, 1, 3, 1, '角色管理', 'Role', 'system/role/index', 3, 'role', 'role', b'0', b'0', b'0', 'roles:list', NULL, NULL, '2018-12-18 15:16:07', NULL);
@@ -394,7 +375,6 @@ INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, 
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (134, 7, 0, 2, '操作日志清空', NULL, '', 2, '', '', b'0', b'0', b'0', 'log:del', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (135, 32, 0, 2, '异常日志清空', NULL, '', 2, '', '', b'0', b'0', b'0', 'errorLog:del', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (136, 41, 0, 2, '在线用户强退', NULL, '', 2, '', '', b'0', b'0', b'0', 'online:del', 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_notice
@@ -425,9 +405,7 @@ CREATE TABLE `sys_notice` (
 -- ----------------------------
 -- Records of sys_notice
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_notice` (`notice_id`, `title`, `type`, `level`, `content`, `target_type`, `target_user_ids`, `status`, `publish_time`, `revoke_time`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, '欢迎使用 ELADMIN 管理系统', 'ANNOUNCEMENT', 'NORMAL', '通知公告与站内信模块已启用，支持全员公告与指定用户站内信，并基于 WebSocket 实时推送到右上角消息中心。', 'ALL', NULL, 'PUBLISHED', '2026-12-11 00:00:00', NULL, 'admin', 'admin', '2026-12-11 00:00:00', '2026-12-11 00:00:00');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_notice_user
@@ -448,8 +426,6 @@ CREATE TABLE `sys_notice_user` (
 -- ----------------------------
 -- Records of sys_notice_user
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_quartz_job
@@ -479,12 +455,10 @@ CREATE TABLE `sys_quartz_job` (
 -- ----------------------------
 -- Records of sys_quartz_job
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 'testTask', '0/5 * * * * ?', b'1', '测试1', 'run1', 'test', '带参测试，多参使用json', '测试', NULL, NULL, NULL, NULL, 'admin', '2019-08-22 14:08:29', '2020-05-24 13:58:33');
 INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, 'testTask', '0/5 * * * * ?', b'1', '测试', 'run', '', '不带参测试', 'Zheng Jie', '', '6', b'1', NULL, 'admin', '2019-09-26 16:44:39', '2020-05-24 14:48:12');
 INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 'Test', '0/5 * * * * ?', b'1', '任务告警测试', 'run', NULL, '测试', 'test', '', NULL, b'1', 'admin', 'admin', '2020-05-05 20:32:41', '2020-05-05 20:36:13');
 INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 'testTask', '0/5 * * * * ?', b'1', '测试3', 'run2', NULL, '测试3', 'Zheng Jie', '', NULL, b'1', 'admin', 'admin', '2020-05-05 20:35:41', '2020-05-05 20:36:07');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_quartz_log
@@ -507,8 +481,6 @@ CREATE TABLE `sys_quartz_log` (
 -- ----------------------------
 -- Records of sys_quartz_log
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_role
@@ -533,10 +505,8 @@ CREATE TABLE `sys_role` (
 -- ----------------------------
 -- Records of sys_role
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_role` (`role_id`, `name`, `code`, `data_scope`, `assignable_role_ids`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, '超级管理员', 'super_admin', 'ALL', NULL, '系统内置超级管理员，拥有全部权限与数据范围', NULL, 'admin', '2018-11-23 11:04:37', '2025-01-21 14:53:13');
 INSERT INTO `sys_role` (`role_id`, `name`, `code`, `data_scope`, `assignable_role_ids`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, '普通用户', 'user', 'DEPT', NULL, '普通业务用户，默认仅本部门数据范围', NULL, 'admin', '2018-11-23 13:09:06', '2020-09-05 10:45:12');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_roles_depts
@@ -552,8 +522,6 @@ CREATE TABLE `sys_roles_depts` (
 -- ----------------------------
 -- Records of sys_roles_depts
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_roles_menus
@@ -569,7 +537,6 @@ CREATE TABLE `sys_roles_menus` (
 -- ----------------------------
 -- Records of sys_roles_menus
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (1, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (1, 2);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (2, 1);
@@ -669,7 +636,6 @@ INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (133, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (134, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (135, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (136, 1);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_user
@@ -702,10 +668,8 @@ CREATE TABLE `sys_user` (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `username`, `nick_name`, `gender`, `phone`, `email`, `avatar_name`, `avatar_path`, `password`, `enabled`, `create_by`, `update_by`, `pwd_reset_time`, `create_time`, `update_time`) VALUES (1, 2, 'admin', '管理员', '男', '18888888888', 'admin@example.com', NULL, NULL, '$2a$10$Egp1/gvFlt7zhlXVfEFw4OfWQCGPw0ClmMcc6FjTnvXNRVf9zdMRa', b'1', NULL, 'admin', '2020-05-03 16:38:31', '2018-08-23 09:11:56', '2025-01-22 10:26:42');
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `username`, `nick_name`, `gender`, `phone`, `email`, `avatar_name`, `avatar_path`, `password`, `enabled`, `create_by`, `update_by`, `pwd_reset_time`, `create_time`, `update_time`) VALUES (2, 7, 'test', '测试', '男', '19999999999', 'test@example.com', NULL, NULL, '$2a$10$4XcyudOYTSz6fue6KFNMHeUQnCX5jbBQypLEnGk1PmekXt5c95JcK', b'1', 'admin', 'admin', NULL, '2020-05-05 11:15:49', '2025-01-21 14:53:04');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_users_jobs
@@ -721,10 +685,8 @@ CREATE TABLE `sys_users_jobs` (
 -- ----------------------------
 -- Records of sys_users_jobs
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_users_jobs` (`user_id`, `job_id`) VALUES (1, 11);
 INSERT INTO `sys_users_jobs` (`user_id`, `job_id`) VALUES (2, 12);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_users_roles
@@ -740,10 +702,8 @@ CREATE TABLE `sys_users_roles` (
 -- ----------------------------
 -- Records of sys_users_roles
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_users_roles` (`user_id`, `role_id`) VALUES (1, 1);
 INSERT INTO `sys_users_roles` (`user_id`, `role_id`) VALUES (2, 2);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_alipay_config
@@ -767,8 +727,6 @@ CREATE TABLE `tool_alipay_config` (
 -- ----------------------------
 -- Records of tool_alipay_config
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_email_config
@@ -789,8 +747,6 @@ CREATE TABLE `tool_email_config` (
 -- ----------------------------
 -- Records of tool_email_config
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_local_storage
@@ -815,8 +771,6 @@ CREATE TABLE `tool_local_storage` (
 -- ----------------------------
 -- Records of tool_local_storage
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_s3_storage
@@ -842,7 +796,5 @@ CREATE TABLE `tool_s3_storage` (
 -- ----------------------------
 -- Records of tool_s3_storage
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 SET FOREIGN_KEY_CHECKS = 1;

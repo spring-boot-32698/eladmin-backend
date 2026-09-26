@@ -29,7 +29,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 开启审计功能 -> @EnableJpaAuditing
+ * Enable auditing -> @EnableJpaAuditing
  *
  * @author Zheng Jie
  * @date 2018/11/15 9:20:19
@@ -61,7 +61,7 @@ public class EladminApplication {
     }
 
     /**
-     * 访问首页提示
+     * Home page access prompt
      *
      * @return /
      */

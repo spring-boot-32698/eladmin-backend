@@ -52,7 +52,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(Throwable.class)
     public ResponseEntity<ApiError> handleException(Throwable e){
-        // 打印堆栈信息
+        // Print the stack trace
         log.error(ThrowableUtil.getStackTrace(e));
         return buildResponseEntity(ApiError.error(INTERNAL_SERVER_ERROR.value(), "服务器内部错误，请联系管理员"));
     }
@@ -73,41 +73,41 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 处理自定义异常
+     * Handle custom exceptions
      */
 	@ExceptionHandler(value = BadRequestException.class)
 	public ResponseEntity<ApiError> badRequestException(BadRequestException e) {
-        // 打印堆栈信息
+        // Print the stack trace
         log.error(ThrowableUtil.getStackTrace(e));
         return buildResponseEntity(ApiError.error(e.getStatus(),e.getMessage()));
 	}
 
     /**
-     * 处理 EntityExist
+     * Handle EntityExist
      */
     @ExceptionHandler(value = EntityExistException.class)
     public ResponseEntity<ApiError> entityExistException(EntityExistException e) {
-        // 打印堆栈信息
+        // Print the stack trace
         log.error(ThrowableUtil.getStackTrace(e));
         return buildResponseEntity(ApiError.error(e.getMessage()));
     }
 
     /**
-     * 处理 EntityNotFound
+     * Handle EntityNotFound
      */
     @ExceptionHandler(value = EntityNotFoundException.class)
     public ResponseEntity<ApiError> entityNotFoundException(EntityNotFoundException e) {
-        // 打印堆栈信息
+        // Print the stack trace
         log.error(ThrowableUtil.getStackTrace(e));
         return buildResponseEntity(ApiError.error(NOT_FOUND.value(),e.getMessage()));
     }
 
     /**
-     * 处理所有接口数据验证异常
+     * Handle all endpoint data validation exceptions
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleMethodArgumentNotValidException(MethodArgumentNotValidException e){
-        // 打印堆栈信息
+        // Print the stack trace
         log.error(ThrowableUtil.getStackTrace(e));
         ObjectError objectError = e.getBindingResult().getAllErrors().get(0);
         String message = objectError.getDefaultMessage();
@@ -118,7 +118,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * 统一返回
+     * Unified return
      */
     private ResponseEntity<ApiError> buildResponseEntity(ApiError apiError) {
         return new ResponseEntity<>(apiError, HttpStatus.valueOf(apiError.getStatus()));

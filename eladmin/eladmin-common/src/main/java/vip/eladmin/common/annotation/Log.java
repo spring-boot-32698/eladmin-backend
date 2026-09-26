@@ -21,6 +21,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * Data permission service class
  * @author Zheng Jie
  * @date 2018-11-24
  */

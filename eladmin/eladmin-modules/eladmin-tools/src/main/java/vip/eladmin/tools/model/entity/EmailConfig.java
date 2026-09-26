@@ -22,8 +22,7 @@ import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
 
 /**
- * 邮件配置实体（tool_email_config 单行覆盖存储）
- *
+ * Email configuration class; data is saved by overwriting the stored data
  * @author Zheng Jie
  * @date 2018-12-26
  */
@@ -38,7 +37,7 @@ public class EmailConfig implements Serializable {
     private Long id;
 
     @NotBlank
-    @ApiModelProperty(value = "邮件服务器SMTP地址")
+    @ApiModelProperty(value = "Mail server SMTP host")
     private String host;
 
     @NotBlank

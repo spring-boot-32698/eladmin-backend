@@ -40,13 +40,13 @@ import java.io.IOException;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/logs")
-@Api(tags = "系统：日志管理")
+@Api(tags = "System: log management")
 public class SysLogController {
 
     private final SysLogService sysLogService;
 
-    @Log("导出数据")
-    @ApiOperation("导出数据")
+    @Log("Export data")
+    @ApiOperation("Export data")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('log:list')")
     public void exportLog(HttpServletResponse response, SysLogQueryCriteria criteria) throws IOException {
@@ -54,8 +54,8 @@ public class SysLogController {
         sysLogService.download(sysLogService.queryAll(criteria), response);
     }
 
-    @Log("导出错误数据")
-    @ApiOperation("导出错误数据")
+    @Log("Export error data")
+    @ApiOperation("Export error data")
     @GetMapping(value = "/error/download")
     @PreAuthorize("@el.check('errorLog:list')")
     public void exportErrorLog(HttpServletResponse response, SysLogQueryCriteria criteria) throws IOException {

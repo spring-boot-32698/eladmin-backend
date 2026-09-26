@@ -48,7 +48,7 @@ public class ${className}Controller {
 
     private final ${className}Service ${changeClassName}Service;
 
-    @ApiOperation("导出数据")
+    @ApiOperation("Export data")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('${changeClassName}:list')")
     public void export${className}(HttpServletResponse response, ${className}QueryCriteria criteria) throws IOException {
@@ -89,7 +89,7 @@ public class ${className}Controller {
     @Log("删除${apiAlias?j_string}")
     @ApiOperation("删除${apiAlias?j_string}")
     @PreAuthorize("@el.check('${changeClassName}:del')")
-    public ResponseEntity<Object> delete${className}(@ApiParam(value = "传ID数组[]") @RequestBody ${pkColumnType}[] ids) {
+    public ResponseEntity<Object> delete${className}(@ApiParam(value = "Pass an ID array[]") @RequestBody ${pkColumnType}[] ids) {
         ${changeClassName}Service.deleteAll(ids);
         return new ResponseEntity<>(HttpStatus.OK);
     }

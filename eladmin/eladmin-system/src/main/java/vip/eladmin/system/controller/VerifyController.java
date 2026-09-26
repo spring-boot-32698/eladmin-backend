@@ -40,7 +40,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/code")
-@Api(tags = "系统：验证码管理")
+@Api(tags = "System: captcha management")
 public class VerifyController {
 
     private final VerifyService verificationCodeService;
@@ -79,7 +79,7 @@ public class VerifyController {
     }
 
     @GetMapping(value = "/validated")
-    @ApiOperation("验证码验证")
+    @ApiOperation("Captcha validation")
     public ResponseEntity<Object> validated(@RequestParam String email, @RequestParam String code, @RequestParam Integer codeBi){
         CodeBiEnum biEnum = CodeBiEnum.find(codeBi);
         if (biEnum == null) {

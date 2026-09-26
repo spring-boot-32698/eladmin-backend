@@ -22,8 +22,7 @@ import javax.validation.constraints.NotBlank;
 import java.io.Serializable;
 
 /**
- * 支付宝配置实体
- *
+ * Alipay configuration class
  * @author Zheng Jie
  * @date 2018-12-31
  */
@@ -38,7 +37,7 @@ public class AlipayConfig implements Serializable {
     private Long id;
 
     @NotBlank
-    @ApiModelProperty(value = "应用ID")
+    @ApiModelProperty(value = "App ID")
     private String appId;
 
     // 密文私钥仅在持久化实体与服务端内部流转，接口脱敏由 AlipayConfigForm 保证
@@ -46,7 +45,7 @@ public class AlipayConfig implements Serializable {
     private String privateKey;
 
     @NotBlank
-    @ApiModelProperty(value = "支付宝公钥")
+    @ApiModelProperty(value = "Alipay public key")
     private String publicKey;
 
     @ApiModelProperty(value = "签名方式")
@@ -60,7 +59,7 @@ public class AlipayConfig implements Serializable {
     private String charset = "UTF-8";
 
     @NotBlank
-    @ApiModelProperty(value = "异步通知地址")
+    @ApiModelProperty(value = "Async notification URL")
     private String notifyUrl;
 
     @NotBlank

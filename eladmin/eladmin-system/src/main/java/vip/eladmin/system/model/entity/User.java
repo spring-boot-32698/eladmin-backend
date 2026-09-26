@@ -49,7 +49,7 @@ public class User extends BaseEntity implements Serializable {
 
     @BatchSize(size = 50)
     @ManyToMany(fetch = FetchType.EAGER)
-    @ApiModelProperty(value = "用户角色")
+    @ApiModelProperty(value = "User role")
     @JoinTable(name = "sys_users_roles",
             joinColumns = {@JoinColumn(name = "user_id",referencedColumnName = "user_id")},
             inverseJoinColumns = {@JoinColumn(name = "role_id",referencedColumnName = "role_id")})
@@ -57,7 +57,7 @@ public class User extends BaseEntity implements Serializable {
 
     @BatchSize(size = 50)
     @ManyToMany(fetch = FetchType.EAGER)
-    @ApiModelProperty(value = "用户岗位")
+    @ApiModelProperty(value = "User job")
     @JoinTable(name = "sys_users_jobs",
             joinColumns = {@JoinColumn(name = "user_id",referencedColumnName = "user_id")},
             inverseJoinColumns = {@JoinColumn(name = "job_id",referencedColumnName = "job_id")})
@@ -65,45 +65,45 @@ public class User extends BaseEntity implements Serializable {
 
     @OneToOne
     @JoinColumn(name = "dept_id")
-    @ApiModelProperty(value = "用户部门")
+    @ApiModelProperty(value = "User department")
     private Dept dept;
 
     @NotBlank
     @Column(unique = true)
-    @ApiModelProperty(value = "用户名称")
+    @ApiModelProperty(value = "User name")
     private String username;
 
     @NotBlank
-    @ApiModelProperty(value = "用户昵称")
+    @ApiModelProperty(value = "User nickname")
     private String nickName;
 
     @Email
     @NotBlank
-    @ApiModelProperty(value = "邮箱")
+    @ApiModelProperty(value = "Email")
     private String email;
 
     @NotBlank
-    @ApiModelProperty(value = "电话号码")
+    @ApiModelProperty(value = "Phone number")
     private String phone;
 
-    @ApiModelProperty(value = "用户性别")
+    @ApiModelProperty(value = "User gender")
     private String gender;
 
-    @ApiModelProperty(value = "头像真实名称",hidden = true)
+    @ApiModelProperty(value = "Avatar real name",hidden = true)
     private String avatarName;
 
-    @ApiModelProperty(value = "头像存储的路径", hidden = true)
+    @ApiModelProperty(value = "Path where the avatar is stored", hidden = true)
     private String avatarPath;
 
-    @ApiModelProperty(value = "密码")
+    @ApiModelProperty(value = "Password")
     private String password;
 
     @NotNull
-    @ApiModelProperty(value = "是否启用")
+    @ApiModelProperty(value = "Enabled")
     private Boolean enabled;
 
     @Column(name = "pwd_reset_time")
-    @ApiModelProperty(value = "最后修改密码的时间", hidden = true)
+    @ApiModelProperty(value = "Time of the last password change", hidden = true)
     private Date pwdResetTime;
 
     @Override

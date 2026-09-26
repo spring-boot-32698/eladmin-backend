@@ -25,7 +25,7 @@ import javax.persistence.*;
 import java.io.Serializable;
 
 /**
-* @description S3存储实体类
+* @description S3 Store entity class
 * @author Zheng Jie
 * @date 2025-06-25
 **/

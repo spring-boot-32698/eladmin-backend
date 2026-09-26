@@ -43,14 +43,14 @@ import java.util.*;
  */
 @RestController
 @RequiredArgsConstructor
-@Api(tags = "系统：部门管理")
+@Api(tags = "System: department management")
 @RequestMapping("/api/dept")
 public class DeptController {
 
     private final DeptService deptService;
     private static final String ENTITY_NAME = "部门";
 
-    @ApiOperation("导出部门数据")
+    @ApiOperation("Export department data")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('dept:list')")
     public void exportDept(HttpServletResponse response, DeptQueryCriteria criteria) throws Exception {
@@ -59,7 +59,7 @@ public class DeptController {
         deptService.download(deptService.queryAll(exportCriteria, false), response);
     }
 
-    @ApiOperation("查询部门")
+    @ApiOperation("Query departments")
     @GetMapping
     @PreAuthorize("@el.check('user:list','user:add','user:edit','dept:list','dept:add','dept:edit','roles:list','roles:edit')")
     public ResponseEntity<PageResult<DeptDto>> queryDept(DeptQueryCriteria criteria,
@@ -70,7 +70,7 @@ public class DeptController {
         return new ResponseEntity<>(PageUtil.toPage(depts, depts.size()), HttpStatus.OK);
     }
 
-    @ApiOperation("查询部门:根据ID获取同级与上级数据")
+    @ApiOperation("Query departments:Get sibling and parent data by ID")
     @PostMapping("/superior")
     @PreAuthorize("@el.check('user:list','user:add','user:edit','dept:list','dept:add','dept:edit','roles:list','roles:edit')")
     public ResponseEntity<Object> getDeptSuperior(@RequestBody List<Long> ids,
@@ -79,8 +79,8 @@ public class DeptController {
         return new ResponseEntity<>(deptService.getSuperiorTree(ids, exclude, permission), HttpStatus.OK);
     }
 
-    @Log("新增部门")
-    @ApiOperation("新增部门")
+    @Log("Add department")
+    @ApiOperation("Add department")
     @PostMapping
     @PreAuthorize("@el.check('dept:add')")
     public ResponseEntity<Object> createDept(@Validated @RequestBody Dept resources) {
@@ -91,8 +91,8 @@ public class DeptController {
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
-    @Log("修改部门")
-    @ApiOperation("修改部门")
+    @Log("Edit department")
+    @ApiOperation("Edit department")
     @PutMapping
     @PreAuthorize("@el.check('dept:edit')")
     public ResponseEntity<Object> updateDept(@Validated(Dept.Update.class) @RequestBody Dept resources) {
@@ -100,8 +100,8 @@ public class DeptController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @Log("删除部门")
-    @ApiOperation("删除部门")
+    @Log("Delete department")
+    @ApiOperation("Delete department")
     @DeleteMapping
     @PreAuthorize("@el.check('dept:del')")
     public ResponseEntity<Object> deleteDept(@RequestBody Set<Long> ids) {

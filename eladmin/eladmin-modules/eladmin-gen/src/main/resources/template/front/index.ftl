@@ -13,11 +13,11 @@
 <#--noinspection ALL-->
 <template>
   <div class="app-container">
-    <!--工具栏-->
+    <!--Toolbar-->
     <div class="head-container">
     <#if hasQuery>
       <div v-if="crud.props.searchToggle">
-        <!-- 搜索 -->
+        <!-- Search -->
         <#if queryColumns??>
           <#list queryColumns as column>
             <#if column.queryType != 'BetWeen'>
@@ -80,7 +80,7 @@
                 :value="item.value" />
             </el-select>
               <#else>
-            未设置字典，请手动设置 Select
+            Dictionary not set, please set it manually Select
               </#if>
             <#else>
             <el-date-picker v-model="form.${column.changeColumnName}" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" style="width: 100%;" />
@@ -97,7 +97,7 @@
           </div>
         </template>
       </el-dialog>
-      <!--表格渲染-->
+      <!--Table rendering-->
       <el-table ref="table" v-loading="crud.loading" :data="crud.data" size="small" style="width: 100%;" @selection-change="crud.selectionChangeHandler">
         <el-table-column type="selection" width="48" />
         <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
@@ -125,7 +125,7 @@
           </template>
         </el-table-column>
       </el-table>
-      <!--分页组件-->
+      <!--Pagination component-->
       <pagination />
     </div>
   </div>
@@ -170,7 +170,7 @@ export default {
     }
   },
   methods: {
-    // 钩子：在获取表格数据之前执行，false 则代表不获取数据
+    // Hook: executed before fetching table data; false means the data is not fetched
     [CRUD.HOOK.beforeRefresh]() {
       return true
     }

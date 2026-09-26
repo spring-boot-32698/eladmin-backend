@@ -31,7 +31,7 @@ public class RoleSmallDto implements Serializable {
     @ApiModelProperty(value = "ID")
     private Long id;
 
-    @ApiModelProperty(value = "名称")
+    @ApiModelProperty(value = "Name")
     private String name;
 
     @ApiModelProperty(value = "角色编码")

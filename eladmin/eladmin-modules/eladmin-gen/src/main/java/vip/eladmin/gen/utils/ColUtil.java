@@ -24,7 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
 /**
- * sql字段转java
+ * sql Field conversion java
  *
  * @author Zheng Jie
  * @date 2019-01-03
@@ -35,10 +35,10 @@ public class ColUtil {
     private static volatile Properties cachedConfig;
 
     /**
-     * 转换 mysql 数据类型为 java 数据类型
+     * Convert MySQL data types to Java data types
      *
-     * @param type 数据库字段类型
-     * @return Java 类型名称
+     * @param type Database column type
+     * @return String
      */
     static String cloToJava(String type) {
         Properties config = getConfig();
@@ -49,7 +49,7 @@ public class ColUtil {
     }
 
     /**
-     * 获取并缓存代码生成类型映射配置（避免逐列重读磁盘）
+     * Get configuration
      */
     public static Properties getConfig() {
         if (cachedConfig == null) {

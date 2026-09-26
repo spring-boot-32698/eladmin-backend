@@ -48,7 +48,7 @@ import javax.servlet.http.HttpServletResponse;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/aliPay")
-@Api(tags = "工具：支付宝管理")
+@Api(tags = "Tools: Alipay management")
 public class AliPayController {
 
     private final AlipayUtils alipayUtils;
@@ -61,8 +61,8 @@ public class AliPayController {
         return ResponseEntity.ok(AlipayConfigForm.from(alipayService.find()));
     }
 
-    @Log("配置支付宝")
-    @ApiOperation("配置支付宝")
+    @Log("Configure Alipay")
+    @ApiOperation("Configure Alipay")
     @PutMapping
     @PreAuthorize("@el.check('alipay:manage')")
     public ResponseEntity<Object> updateAliPayConfig(@Validated @RequestBody AlipayConfigForm form) {
@@ -81,8 +81,8 @@ public class AliPayController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @Log("支付宝PC网页支付")
-    @ApiOperation("PC网页支付")
+    @Log("Alipay PC web payment")
+    @ApiOperation("PC Web payment")
     @PostMapping(value = "/toPayAsPC")
     @PreAuthorize("@el.check('alipay:manage')")
     public ResponseEntity<String> toPayAsPc(@Validated @RequestBody TradeVo trade) throws Exception {
@@ -92,8 +92,8 @@ public class AliPayController {
         return ResponseEntity.ok(payUrl);
     }
 
-    @Log("支付宝手机网页支付")
-    @ApiOperation("手机网页支付")
+    @Log("Alipay mobile web payment")
+    @ApiOperation("Mobile web payment")
     @PostMapping(value = "/toPayAsWeb")
     @PreAuthorize("@el.check('alipay:manage')")
     public ResponseEntity<String> toPayAsWeb(@Validated @RequestBody TradeVo trade) throws Exception {
@@ -105,7 +105,7 @@ public class AliPayController {
 
     @ApiIgnore
     @AnonymousGetMapping("/return")
-    @ApiOperation("支付之后跳转的链接")
+    @ApiOperation("Link to redirect to after payment")
     public ResponseEntity<String> returnPage(HttpServletRequest request, HttpServletResponse response) {
         AlipayConfig alipay = alipayService.find();
         if (alipay == null || alipay.getId() == null || !StringUtils.hasText(alipay.getPublicKey())) {

@@ -33,7 +33,7 @@ public class S3StorageQueryCriteria {
     private String blurry;
 
     @Query(type = Query.Type.BETWEEN)
-    @ApiModelProperty(value = "创建时间")
+    @ApiModelProperty(value = "Created at")
     private List<Timestamp> createTime;
 
 }

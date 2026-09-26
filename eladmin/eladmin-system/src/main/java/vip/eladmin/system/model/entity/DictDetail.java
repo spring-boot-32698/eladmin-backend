@@ -43,7 +43,7 @@ public class DictDetail extends BaseEntity implements Serializable {
 
     @JoinColumn(name = "dict_id")
     @ManyToOne(fetch=FetchType.LAZY)
-    @ApiModelProperty(value = "字典", hidden = true)
+    @ApiModelProperty(value = "Dictionary", hidden = true)
     private Dict dict;
 
     @NotBlank

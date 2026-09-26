@@ -33,50 +33,50 @@ import java.util.List;
 public interface LocalStorageService {
 
     /**
-     * 分页查询
-     * @param criteria 条件
-     * @param pageable 分页参数
+     * Paged query
+     * @param criteria Condition
+     * @param pageable Pagination parameters
      * @return /
      */
     PageResult<LocalStorageVo> queryAll(LocalStorageQueryCriteria criteria, Pageable pageable);
 
     /**
-     * 查询全部数据
-     * @param criteria 条件
+     * Query all data
+     * @param criteria Condition
      * @return /
      */
     List<LocalStorageVo> queryAll(LocalStorageQueryCriteria criteria);
 
     /**
-     * 根据ID查询
+     * Query by ID
      * @param id /
      * @return /
      */
     LocalStorageVo findById(Long id);
 
     /**
-     * 上传
-     * @param name 文件名称
-     * @param file 文件
+     * Upload
+     * @param name File name
+     * @param file File
      * @return /
      */
     LocalStorageVo create(String name, MultipartFile file);
 
     /**
-     * 编辑
-     * @param resources 文件信息
+     * Edit
+     * @param resources File info
      */
     void update(LocalStorageUpdateReq resources);
 
     /**
-     * 多选删除
+     * Multi-select delete
      * @param ids /
      */
     void deleteAll(Long[] ids);
 
     /**
-     * 导出数据
-     * @param localStorageVos 待导出的数据
+     * Export data
+     * @param localStorageDtos Data to export
      * @param response /
      * @throws IOException /
      */

@@ -55,7 +55,7 @@ import vip.eladmin.common.model.PageResult;
 
 /**
 * @website https://eladmin.vip
-* @description 服务实现
+* @description Service implementation
 * @author ${author}
 * @date ${date}
 **/

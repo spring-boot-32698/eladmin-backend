@@ -39,6 +39,11 @@
             <artifactId>oshi-core</artifactId>
             <version>6.6.5</version>
         </dependency>
+        <!-- liquibase: database schema and seed data migrations -->
+        <dependency>
+            <groupId>org.liquibase</groupId>
+            <artifactId>liquibase-core</artifactId>
+        </dependency>
     </dependencies>
 
     <!-- 打包 -->

@@ -20,8 +20,7 @@ import lombok.Data;
 import javax.validation.constraints.NotBlank;
 
 /**
- * 支付宝网页支付测试下单参数
- *
+ * Trade details; as needed they should be stored in the database, here they are stored for temporary testing only
  * @author Zheng Jie
  * @date 2018-12-31
  */
@@ -36,7 +35,7 @@ public class TradeVo {
     @ApiModelProperty(value = "商品名称")
     private String subject;
 
-    @ApiModelProperty(value = "商户订单号", hidden = true)
+    @ApiModelProperty(value = "Merchant order number", hidden = true)
     private String outTradeNo;
 
     @NotBlank(message = "商品价格不能为空")

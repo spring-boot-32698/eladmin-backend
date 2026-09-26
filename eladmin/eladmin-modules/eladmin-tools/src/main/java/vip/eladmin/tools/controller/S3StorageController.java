@@ -43,20 +43,20 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * amz S3 协议云存储管理
- * @author 郑杰
+ * amz S3 protocol cloud storage management
+ * @author Zheng Jie
  * @date 2025-06-25
  */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/s3Storage")
-@Api(tags = "工具：S3协议云存储管理")
+@Api(tags = "Tools: S3 protocol cloud storage management")
 public class S3StorageController {
 
     private final AmzS3Config amzS3Config;
     private final S3StorageService s3StorageService;
 
-    @ApiOperation("导出数据")
+    @ApiOperation("Export data")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('storage:list')")
     public void exportS3Storage(HttpServletResponse response, S3StorageQueryCriteria criteria) throws IOException {
@@ -64,7 +64,7 @@ public class S3StorageController {
     }
 
     @GetMapping
-    @ApiOperation("查询文件")
+    @ApiOperation("Query files")
     @PreAuthorize("@el.check('storage:list')")
     public ResponseEntity<PageResult<S3StorageVo>> queryS3Storage(S3StorageQueryCriteria criteria,
             @AllowedSortFields({"id", "createTime", "updateTime", "name", "bucket", "suffix", "type", "size"})
@@ -79,15 +79,15 @@ public class S3StorageController {
         return new ResponseEntity<>(s3StorageService.upload(file), HttpStatus.OK);
     }
 
-    @Log("下载文件")
-    @ApiOperation("下载文件")
+    @Log("Download file")
+    @ApiOperation("Download file")
     @GetMapping(value = "/download/{id}")
     @PreAuthorize("@el.check('storage:list')")
     public ResponseEntity<Object> downloadS3Storage(@PathVariable Long id){
         Map<String,Object> map = new HashMap<>(1);
         S3Storage storage = s3StorageService.getById(id);
         if (storage == null) {
-            map.put("message", "文件不存在或已被删除");
+            map.put("message", "File does not exist or has been deleted");
             return new ResponseEntity<>(map, HttpStatus.NOT_FOUND);
         }
         String objectKey = StringUtils.trimToEmpty(storage.getObjectKey()).replaceAll("^/+", "");
@@ -112,7 +112,7 @@ public class S3StorageController {
 
     @Log("删除多个文件")
     @DeleteMapping
-    @ApiOperation("删除多个文件")
+    @ApiOperation("Delete multiple files")
     @PreAuthorize("@el.check('storage:del')")
     public ResponseEntity<Object> deleteAllS3Storage(@RequestBody List<Long> ids) {
         s3StorageService.deleteAll(ids);

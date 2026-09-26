@@ -31,29 +31,29 @@ import java.util.List;
 public interface GeneratorService {
 
     /**
-     * 查询数据库元数据
-     * @param name 表名
-     * @param startEnd 分页参数
+     * Query database metadata
+     * @param name Table name
+     * @param startEnd Pagination parameters
      * @return /
      */
     PageResult<TableInfo> getTables(String name, int[] startEnd);
 
     /**
-     * 得到数据表的元数据
-     * @param name 表名
+     * Get the metadata of the data table
+     * @param name Table name
      * @return /
      */
     List<ColumnInfo> getColumns(String name);
 
     /**
-     * 同步表数据
+     * Sync table data
      * @param columnInfos /
      * @param columnInfoList /
      */
     void sync(List<ColumnInfo> columnInfos, List<ColumnInfo> columnInfoList);
 
     /**
-     * 保持数据
+     * Keep data
      * @param columnInfos /
      */
     void save(List<ColumnInfo> columnInfos);
@@ -65,8 +65,9 @@ public interface GeneratorService {
     void generator(GenConfig genConfig);
 
     /**
-     * 预览
-     * @param genConfig 配置信息
+     * Preview
+     * @param genConfig Configuration
+     * @param columns Field info
      * @return /
      */
     List<PreviewFileDto> preview(GenConfig genConfig);
@@ -78,8 +79,9 @@ public interface GeneratorService {
     List<String> listModules();
 
     /**
-     * 打包下载
-     * @param genConfig 配置信息
+     * Package and download
+     * @param genConfig Configuration
+     * @param columns Field info
      * @param request /
      * @param response /
      */
@@ -91,7 +93,7 @@ public interface GeneratorService {
     void downloadBatch(List<GenConfig> configs, HttpServletRequest request, HttpServletResponse response);
 
     /**
-     * 查询数据库的表字段数据数据
+     * Query the table column data of the database
      * @param table /
      * @return /
      */

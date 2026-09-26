@@ -66,7 +66,7 @@ public class GeneratorController {
                 HttpStatus.OK);
     }
 
-    @ApiOperation("查询数据库数据")
+    @ApiOperation("Query database data")
     @GetMapping(value = "/tables")
     public ResponseEntity<PageResult<TableInfo>> queryTables(@RequestParam(defaultValue = "") String name,
                                                              @RequestParam(defaultValue = "0") Integer page,
@@ -75,7 +75,7 @@ public class GeneratorController {
         return new ResponseEntity<>(generatorService.getTables(name, startEnd), HttpStatus.OK);
     }
 
-    @ApiOperation("查询字段数据")
+    @ApiOperation("Query field data")
     @GetMapping(value = "/columns")
     public ResponseEntity<PageResult<ColumnInfo>> queryColumns(@RequestParam String tableName) {
         genConfigService.find(tableName);
@@ -83,7 +83,7 @@ public class GeneratorController {
         return new ResponseEntity<>(PageUtil.toPage(columnInfos, columnInfos.size()), HttpStatus.OK);
     }
 
-    @ApiOperation("保存字段数据")
+    @ApiOperation("Save field data")
     @PutMapping
     public ResponseEntity<HttpStatus> saveColumn(@RequestBody List<ColumnInfo> columnInfos) {
         generatorService.save(columnInfos);

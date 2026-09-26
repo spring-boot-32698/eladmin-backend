@@ -38,7 +38,7 @@ import org.springframework.scheduling.quartz.QuartzJobBean;
 import java.util.*;
 
 /**
- * 参考人人开源，<a href="https://gitee.com/renrenio/renren-security">...</a>
+ * Refer to renren-fast,<a href="https://gitee.com/renrenio/renren-security">...</a>
  * @author /
  * @date 2019-01-07
  */
@@ -52,9 +52,9 @@ public class ExecutionJob extends QuartzJobBean {
 
     @Override
     public void executeInternal(JobExecutionContext context) {
-        // 获取任务
+        // Get tasks
         QuartzJob quartzJob = (QuartzJob) context.getMergedJobDataMap().get(QuartzJob.JOB_KEY);
-        // 获取spring bean
+        // Get spring bean
         QuartzLogRepository quartzLogRepository = SpringBeanHolder.getBean(QuartzLogRepository.class);
         QuartzJobService quartzJobService = SpringBeanHolder.getBean(QuartzJobService.class);
         RedisUtils redisUtils = SpringBeanHolder.getBean(RedisUtils.class);
@@ -77,28 +77,28 @@ public class ExecutionJob extends QuartzJobBean {
             if (StringUtils.isNotBlank(uuid)) {
                 redisUtils.set(uuid, true, SUB_JOB_STATUS_TTL_SECONDS);
             }
-            // 任务状态
+            // Task status
             log.setIsSuccess(true);
-            logger.info("任务执行成功，任务名称：{}, 执行时间：{}毫秒", quartzJob.getJobName(), times);
-            // 判断是否存在子任务
+            logger.info("Task executed successfully, task name:{}, Execution time:{}Milliseconds", quartzJob.getJobName(), times);
+            // Check whether sub-tasks exist
             if(StringUtils.isNotBlank(quartzJob.getSubTask())){
-                String[] tasks = quartzJob.getSubTask().split("[,，]");
-                // 执行子任务
+                String[] tasks = quartzJob.getSubTask().split("[,, ]");
+                // Execute sub-task
                 quartzJobService.executionSubJob(tasks);
             }
         } catch (Exception e) {
             if (StringUtils.isNotBlank(uuid)) {
                 redisUtils.set(uuid, false, SUB_JOB_STATUS_TTL_SECONDS);
             }
-            logger.error("任务执行失败，任务名称：{}", quartzJob.getJobName());
+            logger.error("Task execution failed, task name:{}", quartzJob.getJobName());
             long times = System.currentTimeMillis() - startTime;
             log.setTime(times);
-            // 任务状态 0：成功 1：失败
+            // Task status 0: success 1: failure
             log.setIsSuccess(false);
             log.setExceptionDetail(ThrowableUtil.getStackTrace(e));
-            // 任务如果失败了则暂停
+            // Pause the task if it fails
             if(quartzJob.getPauseAfterFailure() != null && quartzJob.getPauseAfterFailure()){
-                //更新状态
+                //Update status
                 quartzJob.setIsPause(false);
                 quartzJobService.updateIsPause(quartzJob);
             }

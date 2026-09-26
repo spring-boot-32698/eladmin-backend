@@ -53,7 +53,7 @@ import java.util.Set;
  */
 @RestController
 @RequiredArgsConstructor
-@Api(tags = "系统：角色管理")
+@Api(tags = "System: role management")
 @RequestMapping("/api/roles")
 public class RoleController {
 
@@ -63,21 +63,21 @@ public class RoleController {
 
     private static final String ENTITY_NAME = "角色";
 
-    @ApiOperation("获取单个role")
+    @ApiOperation("Get one role")
     @GetMapping(value = "/{id}")
     @PreAuthorize("@el.check('roles:list')")
     public ResponseEntity<RoleDto> findRoleById(@PathVariable Long id) {
         return new ResponseEntity<>(roleService.findById(id), HttpStatus.OK);
     }
 
-    @ApiOperation("导出角色数据")
+    @ApiOperation("Export role data")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('roles:list')")
     public void exportRole(HttpServletResponse response, RoleQueryCriteria criteria) throws IOException {
         roleService.download(roleService.queryAll(criteria), response);
     }
 
-    @ApiOperation("返回全部的角色")
+    @ApiOperation("Return all roles")
     @GetMapping(value = "/all")
     @PreAuthorize("@el.check('roles:list')")
     public ResponseEntity<List<RoleDto>> queryAllRole() {
@@ -99,7 +99,7 @@ public class RoleController {
         return new ResponseEntity<>(DataScopePermissions.getDataScopeOptions(), HttpStatus.OK);
     }
 
-    @ApiOperation("查询角色")
+    @ApiOperation("Query roles")
     @GetMapping
     @PreAuthorize("@el.check('roles:list')")
     public ResponseEntity<PageResult<RoleDto>> queryRole(RoleQueryCriteria criteria,
@@ -140,6 +140,7 @@ public class RoleController {
         if (ids == null || ids.isEmpty()) {
             throw new BadRequestException("请选择需要删除的角色");
         }
+        // Validate whether it is associated with users
         roleService.verification(ids);
         roleService.delete(ids);
         return new ResponseEntity<>(HttpStatus.OK);

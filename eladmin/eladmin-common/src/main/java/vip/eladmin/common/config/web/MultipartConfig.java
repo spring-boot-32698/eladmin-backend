@@ -38,7 +38,7 @@ public class MultipartConfig {
     private long maxFileSizeMb;
 
     /**
-     * 配置文件上传临时路径及单文件/单请求大小上限
+     * Temporary path for file uploads
      */
     @Bean
     MultipartConfigElement multipartConfigElement() {
