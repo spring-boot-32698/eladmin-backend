@@ -30,8 +30,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * 发送邮件
- * @author 郑杰
+ * Send email
+ * @author Zheng Jie
  * @date 2018/09/28 6:55:53
  */
 @RestController
@@ -49,7 +49,7 @@ public class EmailController {
         return ResponseEntity.ok(EmailConfigForm.from(emailService.find()));
     }
 
-    @Log("配置邮件")
+    @Log("Configure email")
     @PutMapping
     @ApiOperation("配置邮件")
     public ResponseEntity<Object> updateEmailConfig(@Validated @RequestBody EmailConfigForm form) {
@@ -63,9 +63,9 @@ public class EmailController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @Log("发送邮件")
+    @Log("Send email")
     @PostMapping
-    @ApiOperation("发送邮件")
+    @ApiOperation("Send email")
     public ResponseEntity<Object> sendEmail(@Validated @RequestBody EmailVo emailVo){
         emailService.send(emailVo,emailService.find());
         return new ResponseEntity<>(HttpStatus.OK);

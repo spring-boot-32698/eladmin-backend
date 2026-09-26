@@ -45,13 +45,13 @@ import java.util.Set;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/jobs")
-@Api(tags = "系统:定时任务管理")
+@Api(tags = "System:Scheduled Task Management")
 public class QuartzJobController {
 
     private static final String ENTITY_NAME = "quartzJob";
     private final QuartzJobService quartzJobService;
 
-    @ApiOperation("查询定时任务")
+    @ApiOperation("Query scheduled tasks")
     @GetMapping
     @PreAuthorize("@el.check('timing:list')")
     public ResponseEntity<PageResult<QuartzJob>> queryQuartzJob(JobQueryCriteria criteria,
@@ -61,21 +61,21 @@ public class QuartzJobController {
         return new ResponseEntity<>(quartzJobService.queryAll(criteria,pageable), HttpStatus.OK);
     }
 
-    @ApiOperation("导出任务数据")
+    @ApiOperation("Export task data")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('timing:list')")
     public void exportQuartzJob(HttpServletResponse response, JobQueryCriteria criteria) throws IOException {
         quartzJobService.download(quartzJobService.queryAll(criteria), response);
     }
 
-    @ApiOperation("导出日志数据")
+    @ApiOperation("Export log data")
     @GetMapping(value = "/logs/download")
     @PreAuthorize("@el.check('timing:list')")
     public void exportQuartzJobLog(HttpServletResponse response, JobQueryCriteria criteria) throws IOException {
         quartzJobService.downloadLog(quartzJobService.queryAllLog(criteria), response);
     }
 
-    @ApiOperation("查询任务执行日志")
+    @ApiOperation("Query task execution logs")
     @GetMapping(value = "/logs")
     @PreAuthorize("@el.check('timing:list')")
     public ResponseEntity<PageResult<QuartzLog>> queryQuartzJobLog(JobQueryCriteria criteria,
@@ -85,8 +85,8 @@ public class QuartzJobController {
         return new ResponseEntity<>(quartzJobService.queryAllLog(criteria,pageable), HttpStatus.OK);
     }
 
-    @Log("新增定时任务")
-    @ApiOperation("新增定时任务")
+    @Log("Add scheduled task")
+    @ApiOperation("Add scheduled task")
     @PostMapping
     @PreAuthorize("@el.check('timing:add')")
     public ResponseEntity<Object> createQuartzJob(@Validated @RequestBody QuartzJob resources){
@@ -97,8 +97,8 @@ public class QuartzJobController {
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
-    @Log("修改定时任务")
-    @ApiOperation("修改定时任务")
+    @Log("Edit scheduled task")
+    @ApiOperation("Edit scheduled task")
     @PutMapping
     @PreAuthorize("@el.check('timing:edit')")
     public ResponseEntity<Object> updateQuartzJob(@Validated(QuartzJob.Update.class) @RequestBody QuartzJob resources){
@@ -106,8 +106,8 @@ public class QuartzJobController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @Log("更改定时任务状态")
-    @ApiOperation("更改定时任务状态")
+    @Log("Change scheduled task status")
+    @ApiOperation("Change scheduled task status")
     @PutMapping(value = "/{id}")
     @PreAuthorize("@el.check('timing:edit')")
     public ResponseEntity<Object> updateQuartzJobStatus(@PathVariable Long id){
@@ -115,8 +115,8 @@ public class QuartzJobController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @Log("执行定时任务")
-    @ApiOperation("执行定时任务")
+    @Log("Execute scheduled task")
+    @ApiOperation("Execute scheduled task")
     @PutMapping(value = "/exec/{id}")
     @PreAuthorize("@el.check('timing:edit')")
     public ResponseEntity<Object> executionQuartzJob(@PathVariable Long id){
@@ -124,8 +124,8 @@ public class QuartzJobController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @Log("删除定时任务")
-    @ApiOperation("删除定时任务")
+    @Log("Delete scheduled task")
+    @ApiOperation("Delete scheduled task")
     @DeleteMapping
     @PreAuthorize("@el.check('timing:del')")
     public ResponseEntity<Object> deleteQuartzJob(@RequestBody Set<Long> ids){

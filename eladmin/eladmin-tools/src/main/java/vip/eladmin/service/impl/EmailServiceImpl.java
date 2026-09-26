@@ -67,12 +67,12 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public void send(EmailVo emailVo, EmailConfig emailConfig){
         if(emailConfig.getId() == null){
-            throw new BadRequestException("请先配置，再操作");
+            throw new BadRequestException("Please configure first, then operate");
         }
         String password = credentialCipher.decrypt(emailConfig.getPass());
         // 封装
         MailAccount account = new MailAccount();
-        // 设置用户
+        // Set user
         String user = emailConfig.getFromUser().split("@")[0];
         account.setUser(user);
         account.setHost(emailConfig.getHost());
@@ -80,14 +80,14 @@ public class EmailServiceImpl implements EmailService {
         account.setAuth(true);
         account.setPass(password);
         account.setFrom(emailConfig.getUser()+"<"+emailConfig.getFromUser()+">");
-        // ssl方式发送
+        // ssl sent via
         account.setSslEnable(true);
-        // 使用STARTTLS安全连接
+        // Use STARTTLS secure connection
         account.setStarttlsEnable(true);
         // 仅启用安全的现代 TLS 协议版本
         account.setSslProtocols("TLSv1.2 TLSv1.3");
         String content = emailVo.getContent();
-        // 发送
+        // Send
         try {
             int size = emailVo.getTos().size();
             Mail.create(account)
@@ -95,7 +95,7 @@ public class EmailServiceImpl implements EmailService {
                     .setTitle(emailVo.getSubject())
                     .setContent(content)
                     .setHtml(true)
-                    //关闭session
+                    //Close session
                     .setUseGlobalSession(false)
                     .send();
         } catch (Exception e) {

@@ -22,7 +22,7 @@ import lombok.NoArgsConstructor;
 import java.util.Date;
 
 /**
- * 在线用户
+ * Online Users
  * @author Zheng Jie
  */
 @Data
@@ -33,22 +33,22 @@ public class OnlineUserDto {
     @ApiModelProperty(value = "会话标识")
     private String sessionId;
 
-    @ApiModelProperty(value = "用户名")
+    @ApiModelProperty(value = "Username")
     private String userName;
 
-    @ApiModelProperty(value = "昵称")
+    @ApiModelProperty(value = "Nickname")
     private String nickName;
 
-    @ApiModelProperty(value = "岗位")
+    @ApiModelProperty(value = "Job")
     private String dept;
 
-    @ApiModelProperty(value = "浏览器")
+    @ApiModelProperty(value = "Browser")
     private String browser;
 
     @ApiModelProperty(value = "IP")
     private String ip;
 
-    @ApiModelProperty(value = "地址")
+    @ApiModelProperty(value = "Address")
     private String address;
 
     @ApiModelProperty(value = "登录时间")

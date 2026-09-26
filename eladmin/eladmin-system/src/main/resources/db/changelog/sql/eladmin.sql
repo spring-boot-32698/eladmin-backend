@@ -23,19 +23,19 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `code_column`;
 CREATE TABLE `code_column` (
   `column_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `table_name` varchar(180) DEFAULT NULL COMMENT '表名',
-  `column_name` varchar(255) DEFAULT NULL COMMENT '数据库字段名称',
-  `column_type` varchar(255) DEFAULT NULL COMMENT '数据库字段类型',
-  `dict_name` varchar(255) DEFAULT NULL COMMENT '字典名称',
-  `extra` varchar(255) DEFAULT NULL COMMENT '字段额外的参数',
-  `form_show` bit(1) DEFAULT NULL COMMENT '是否表单显示',
-  `form_type` varchar(255) DEFAULT NULL COMMENT '表单类型',
-  `key_type` varchar(255) DEFAULT NULL COMMENT '数据库字段键类型',
-  `list_show` bit(1) DEFAULT NULL COMMENT '是否在列表显示',
-  `not_null` bit(1) DEFAULT NULL COMMENT '是否为空',
-  `query_type` varchar(255) DEFAULT NULL COMMENT '查询类型',
-  `remark` varchar(255) DEFAULT NULL COMMENT '描述',
-  `date_annotation` varchar(255) DEFAULT NULL COMMENT '日期注解',
+  `table_name` varchar(180) DEFAULT NULL COMMENT 'Table name',
+  `column_name` varchar(255) DEFAULT NULL COMMENT 'Database column name',
+  `column_type` varchar(255) DEFAULT NULL COMMENT 'Database column type',
+  `dict_name` varchar(255) DEFAULT NULL COMMENT 'Dictionary name',
+  `extra` varchar(255) DEFAULT NULL COMMENT 'Extra field parameters',
+  `form_show` bit(1) DEFAULT NULL COMMENT 'Show in form',
+  `form_type` varchar(255) DEFAULT NULL COMMENT 'Form type',
+  `key_type` varchar(255) DEFAULT NULL COMMENT 'Database column key type',
+  `list_show` bit(1) DEFAULT NULL COMMENT 'Show in list',
+  `not_null` bit(1) DEFAULT NULL COMMENT 'Whether it is empty',
+  `query_type` varchar(255) DEFAULT NULL COMMENT 'Query type',
+  `remark` varchar(255) DEFAULT NULL COMMENT 'Description',
+  `date_annotation` varchar(255) DEFAULT NULL COMMENT 'Date annotation',
   PRIMARY KEY (`column_id`) USING BTREE,
   KEY `idx_table_name` (`table_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='代码生成字段信息存储';
@@ -43,8 +43,6 @@ CREATE TABLE `code_column` (
 -- ----------------------------
 -- Records of code_column
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for code_config
@@ -52,15 +50,15 @@ COMMIT;
 DROP TABLE IF EXISTS `code_config`;
 CREATE TABLE `code_config` (
   `config_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `table_name` varchar(255) DEFAULT NULL COMMENT '表名',
-  `author` varchar(255) DEFAULT NULL COMMENT '作者',
-  `cover` bit(1) DEFAULT NULL COMMENT '是否覆盖',
-  `module_name` varchar(255) DEFAULT NULL COMMENT '模块名称',
-  `pack` varchar(255) DEFAULT NULL COMMENT '至于哪个包下',
-  `path` varchar(255) DEFAULT NULL COMMENT '前端代码生成的路径',
-  `api_path` varchar(255) DEFAULT NULL COMMENT '前端Api文件路径',
-  `prefix` varchar(255) DEFAULT NULL COMMENT '表前缀',
-  `api_alias` varchar(255) DEFAULT NULL COMMENT '接口名称',
+  `table_name` varchar(255) DEFAULT NULL COMMENT 'Table name',
+  `author` varchar(255) DEFAULT NULL COMMENT 'Author',
+  `cover` bit(1) DEFAULT NULL COMMENT 'Overwrite',
+  `module_name` varchar(255) DEFAULT NULL COMMENT 'Module name',
+  `pack` varchar(255) DEFAULT NULL COMMENT 'Which package it goes under',
+  `path` varchar(255) DEFAULT NULL COMMENT 'Path for generated front-end code',
+  `api_path` varchar(255) DEFAULT NULL COMMENT 'Front-end API file path',
+  `prefix` varchar(255) DEFAULT NULL COMMENT 'Table prefix',
+  `api_alias` varchar(255) DEFAULT NULL COMMENT 'Endpoint name',
   PRIMARY KEY (`config_id`) USING BTREE,
   KEY `idx_table_name` (`table_name`(100))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='代码生成器配置';
@@ -68,8 +66,6 @@ CREATE TABLE `code_config` (
 -- ----------------------------
 -- Records of code_config
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for mnt_app
@@ -77,25 +73,23 @@ COMMIT;
 DROP TABLE IF EXISTS `mnt_app`;
 CREATE TABLE `mnt_app` (
   `app_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `name` varchar(255) DEFAULT NULL COMMENT '应用名称',
-  `upload_path` varchar(255) DEFAULT NULL COMMENT '上传目录',
-  `deploy_path` varchar(255) DEFAULT NULL COMMENT '部署路径',
-  `backup_path` varchar(255) DEFAULT NULL COMMENT '备份路径',
-  `port` int(255) DEFAULT NULL COMMENT '应用端口',
-  `start_script` varchar(4000) DEFAULT NULL COMMENT '启动脚本',
-  `deploy_script` varchar(4000) DEFAULT NULL COMMENT '部署脚本',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `create_time` datetime DEFAULT NULL COMMENT '创建日期',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `name` varchar(255) DEFAULT NULL COMMENT 'App name',
+  `upload_path` varchar(255) DEFAULT NULL COMMENT 'Upload directory',
+  `deploy_path` varchar(255) DEFAULT NULL COMMENT 'Deployment path',
+  `backup_path` varchar(255) DEFAULT NULL COMMENT 'Backup path',
+  `port` int(255) DEFAULT NULL COMMENT 'App port',
+  `start_script` varchar(4000) DEFAULT NULL COMMENT 'Startup script',
+  `deploy_script` varchar(4000) DEFAULT NULL COMMENT 'Deployment script',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`app_id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='应用管理';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='App Management';
 
 -- ----------------------------
 -- Records of mnt_app
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for mnt_database
@@ -103,22 +97,20 @@ COMMIT;
 DROP TABLE IF EXISTS `mnt_database`;
 CREATE TABLE `mnt_database` (
   `db_id` varchar(50) NOT NULL COMMENT 'ID',
-  `name` varchar(255) NOT NULL COMMENT '名称',
-  `jdbc_url` varchar(255) NOT NULL COMMENT 'jdbc连接',
-  `user_name` varchar(255) NOT NULL COMMENT '账号',
-  `pwd` varchar(255) NOT NULL COMMENT '密码',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `name` varchar(255) NOT NULL COMMENT 'Name',
+  `jdbc_url` varchar(255) NOT NULL COMMENT 'jdbc Connect',
+  `user_name` varchar(255) NOT NULL COMMENT 'Account',
+  `pwd` varchar(255) NOT NULL COMMENT 'Password',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`db_id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='数据库管理';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Database Management';
 
 -- ----------------------------
 -- Records of mnt_database
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for mnt_deploy
@@ -126,20 +118,18 @@ COMMIT;
 DROP TABLE IF EXISTS `mnt_deploy`;
 CREATE TABLE `mnt_deploy` (
   `deploy_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `app_id` bigint(20) DEFAULT NULL COMMENT '应用编号',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
+  `app_id` bigint(20) DEFAULT NULL COMMENT 'App ID',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
   `create_time` datetime DEFAULT NULL,
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`deploy_id`) USING BTREE,
   KEY `idx_app_id` (`app_id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='部署管理';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Deployment Management';
 
 -- ----------------------------
 -- Records of mnt_deploy
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for mnt_deploy_history
@@ -147,36 +137,32 @@ COMMIT;
 DROP TABLE IF EXISTS `mnt_deploy_history`;
 CREATE TABLE `mnt_deploy_history` (
   `history_id` varchar(50) NOT NULL COMMENT 'ID',
-  `app_name` varchar(255) NOT NULL COMMENT '应用名称',
-  `deploy_date` datetime NOT NULL COMMENT '部署日期',
-  `deploy_user` varchar(50) NOT NULL COMMENT '部署用户',
-  `ip` varchar(20) NOT NULL COMMENT '服务器IP',
-  `deploy_id` bigint(20) DEFAULT NULL COMMENT '部署编号',
+  `app_name` varchar(255) NOT NULL COMMENT 'App name',
+  `deploy_date` datetime NOT NULL COMMENT 'Deployment date',
+  `deploy_user` varchar(50) NOT NULL COMMENT 'Deployment user',
+  `ip` varchar(20) NOT NULL COMMENT 'Server IP',
+  `deploy_id` bigint(20) DEFAULT NULL COMMENT 'Deployment ID',
   PRIMARY KEY (`history_id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='部署历史管理';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Deployment History Management';
 
 -- ----------------------------
 -- Records of mnt_deploy_history
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for mnt_deploy_server
 -- ----------------------------
 DROP TABLE IF EXISTS `mnt_deploy_server`;
 CREATE TABLE `mnt_deploy_server` (
-  `deploy_id` bigint(20) NOT NULL COMMENT '部署ID',
-  `server_id` bigint(20) NOT NULL COMMENT '服务ID',
+  `deploy_id` bigint(20) NOT NULL COMMENT 'Deploy ID',
+  `server_id` bigint(20) NOT NULL COMMENT 'Service ID',
   PRIMARY KEY (`deploy_id`,`server_id`) USING BTREE,
   KEY `idx_server_id` (`server_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='应用与服务器关联';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Association between apps and servers';
 
 -- ----------------------------
 -- Records of mnt_deploy_server
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for mnt_server
@@ -184,15 +170,15 @@ COMMIT;
 DROP TABLE IF EXISTS `mnt_server`;
 CREATE TABLE `mnt_server` (
   `server_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `account` varchar(50) DEFAULT NULL COMMENT '账号',
-  `ip` varchar(20) DEFAULT NULL COMMENT 'IP地址',
-  `name` varchar(100) DEFAULT NULL COMMENT '名称',
-  `password` varchar(100) DEFAULT NULL COMMENT '密码',
-  `port` int(11) DEFAULT NULL COMMENT '端口',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `account` varchar(50) DEFAULT NULL COMMENT 'Account',
+  `ip` varchar(20) DEFAULT NULL COMMENT 'IP Address',
+  `name` varchar(100) DEFAULT NULL COMMENT 'Name',
+  `password` varchar(100) DEFAULT NULL COMMENT 'Password',
+  `port` int(11) DEFAULT NULL COMMENT 'Port',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`server_id`) USING BTREE,
   KEY `idx_ip` (`ip`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='服务器管理';
@@ -200,8 +186,6 @@ CREATE TABLE `mnt_server` (
 -- ----------------------------
 -- Records of mnt_server
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_dept
@@ -209,32 +193,30 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept` (
   `dept_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `pid` bigint(20) DEFAULT NULL COMMENT '上级部门',
-  `sub_count` int(5) DEFAULT 0 COMMENT '子部门数目',
-  `name` varchar(255) NOT NULL COMMENT '名称',
-  `dept_sort` int(5) DEFAULT 999 COMMENT '排序',
-  `enabled` bit(1) NOT NULL COMMENT '状态',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `create_time` datetime DEFAULT NULL COMMENT '创建日期',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `pid` bigint(20) DEFAULT NULL COMMENT 'Parent department',
+  `sub_count` int(5) DEFAULT 0 COMMENT 'Number of sub-departments',
+  `name` varchar(255) NOT NULL COMMENT 'Name',
+  `dept_sort` int(5) DEFAULT 999 COMMENT 'Sort',
+  `enabled` bit(1) NOT NULL COMMENT 'Status',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`dept_id`) USING BTREE,
   KEY `idx_pid_dept_sort` (`pid`,`dept_sort`),
   KEY `idx_enabled` (`enabled`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='部门';
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Department';
 
 -- ----------------------------
 -- Records of sys_dept
 -- ----------------------------
-BEGIN;
-INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 7, 1, '研发部', 3, b'1', 'admin', 'admin', '2019-03-25 09:15:32', '2020-08-02 14:48:47');
-INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 7, 0, '运维部', 4, b'1', 'admin', 'admin', '2019-03-25 09:20:44', '2020-05-17 14:27:27');
-INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 8, 0, '测试部', 6, b'1', 'admin', 'admin', '2019-03-25 09:52:18', '2020-06-08 11:59:21');
-INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (7, NULL, 2, '华南分部', 0, b'1', 'admin', 'admin', '2019-03-25 11:04:50', '2020-06-08 12:08:56');
-INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (8, NULL, 2, '华北分部', 1, b'1', 'admin', 'admin', '2019-03-25 11:04:53', '2020-05-14 12:54:00');
-INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (15, 8, 0, 'UI部门', 7, b'1', 'admin', 'admin', '2020-05-13 22:56:53', '2020-05-14 12:54:13');
-INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (17, 2, 0, '研发一组', 999, b'1', 'admin', 'admin', '2020-08-02 14:49:07', '2020-08-02 14:49:07');
-COMMIT;
+INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 7, 1, 'R&D Department', 3, b'1', 'admin', 'admin', '2019-03-25 09:15:32', '2020-08-02 14:48:47');
+INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 7, 0, 'Operations Department', 4, b'1', 'admin', 'admin', '2019-03-25 09:20:44', '2020-05-17 14:27:27');
+INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 8, 0, 'QA Department', 6, b'1', 'admin', 'admin', '2019-03-25 09:52:18', '2020-06-08 11:59:21');
+INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (7, NULL, 2, 'South China Branch', 0, b'1', 'admin', 'admin', '2019-03-25 11:04:50', '2020-06-08 12:08:56');
+INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (8, NULL, 2, 'North China Branch', 1, b'1', 'admin', 'admin', '2019-03-25 11:04:53', '2020-05-14 12:54:00');
+INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (15, 8, 0, 'UI Department', 7, b'1', 'admin', 'admin', '2020-05-13 22:56:53', '2020-05-14 12:54:13');
+INSERT INTO `sys_dept` (`dept_id`, `pid`, `sub_count`, `name`, `dept_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (17, 2, 0, 'R&D Team 1', 999, b'1', 'admin', 'admin', '2020-08-02 14:49:07', '2020-08-02 14:49:07');
 
 -- ----------------------------
 -- Table structure for sys_dict
@@ -255,11 +237,9 @@ CREATE TABLE `sys_dict` (
 -- ----------------------------
 -- Records of sys_dict
 -- ----------------------------
-BEGIN;
-INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, 'user_status', '用户状态', NULL, NULL, '2019-10-27 20:31:36', NULL);
-INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (4, 'dept_status', '部门状态', NULL, NULL, '2019-10-27 20:31:36', NULL);
-INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 'job_status', '岗位状态', NULL, 'admin', '2019-10-27 20:31:36', '2025-01-14 15:48:29');
-COMMIT;
+INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, 'user_status', 'User status', NULL, NULL, '2019-10-27 20:31:36', NULL);
+INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (4, 'dept_status', 'Department status', NULL, NULL, '2019-10-27 20:31:36', NULL);
+INSERT INTO `sys_dict` (`dict_id`, `name`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 'job_status', 'Job status', NULL, 'admin', '2019-10-27 20:31:36', '2025-01-14 15:48:29');
 
 -- ----------------------------
 -- Table structure for sys_dict_detail
@@ -285,14 +265,12 @@ CREATE TABLE `sys_dict_detail` (
 -- ----------------------------
 -- Records of sys_dict_detail
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, 1, '激活', 'true', 'success', 1, b'1', NULL, NULL, '2019-10-27 20:31:36', NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 1, '禁用', 'false', 'danger', 2, b'1', NULL, NULL, NULL, NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, 4, '启用', 'true', 'success', 1, b'1', NULL, NULL, NULL, NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (4, 4, '停用', 'false', 'danger', 2, b'1', NULL, NULL, '2019-10-27 20:31:36', NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 5, '启用', 'true', 'success', 1, b'1', NULL, NULL, NULL, NULL);
 INSERT INTO `sys_dict_detail` (`detail_id`, `dict_id`, `label`, `value`, `tag_type`, `dict_sort`, `enabled`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 5, '停用', 'false', 'danger', 2, b'1', NULL, NULL, '2019-10-27 20:31:36', NULL);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_job
@@ -312,17 +290,15 @@ CREATE TABLE `sys_job` (
   UNIQUE KEY `uniq_name` (`name`),
   UNIQUE KEY `uniq_job_code` (`job_code`),
   KEY `idx_enabled` (`enabled`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='岗位';
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Job';
 
 -- ----------------------------
 -- Records of sys_job
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (8, '人事专员', 'hr', b'1', 3, NULL, NULL, '2019-03-29 14:52:28', NULL);
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (10, '产品经理', 'product_manager', b'1', 4, NULL, NULL, '2019-03-29 14:55:51', NULL);
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (11, '全栈开发', 'full_stack', b'1', 2, NULL, 'admin', '2019-03-31 13:39:30', '2020-05-05 11:33:43');
 INSERT INTO `sys_job` (`job_id`, `name`, `job_code`, `enabled`, `job_sort`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (12, '软件测试', 'qa', b'1', 5, NULL, 'admin', '2019-03-31 13:39:43', '2020-05-10 19:56:26');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_log
@@ -350,8 +326,6 @@ CREATE TABLE `sys_log` (
 -- ----------------------------
 -- Records of sys_log
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -359,23 +333,23 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu` (
   `menu_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `pid` bigint(20) DEFAULT NULL COMMENT '上级菜单ID',
-  `sub_count` int(5) DEFAULT 0 COMMENT '子菜单数目',
-  `type` int(11) DEFAULT NULL COMMENT '菜单类型',
-  `title` varchar(100) DEFAULT NULL COMMENT '菜单标题',
-  `name` varchar(100) DEFAULT NULL COMMENT '组件名称',
-  `component` varchar(255) DEFAULT NULL COMMENT '组件',
-  `menu_sort` int(5) DEFAULT NULL COMMENT '排序',
-  `icon` varchar(255) DEFAULT NULL COMMENT '图标',
-  `path` varchar(255) DEFAULT NULL COMMENT '链接地址',
-  `i_frame` bit(1) DEFAULT NULL COMMENT '是否外链',
-  `cache` bit(1) DEFAULT b'0' COMMENT '缓存',
-  `hidden` bit(1) DEFAULT b'0' COMMENT '隐藏',
-  `permission` varchar(255) DEFAULT NULL COMMENT '权限',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `create_time` datetime DEFAULT NULL COMMENT '创建日期',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `pid` bigint(20) DEFAULT NULL COMMENT 'Parent menu ID',
+  `sub_count` int(5) DEFAULT 0 COMMENT 'Number of submenus',
+  `type` int(11) DEFAULT NULL COMMENT 'Menu type',
+  `title` varchar(100) DEFAULT NULL COMMENT 'Menu title',
+  `name` varchar(100) DEFAULT NULL COMMENT 'Component name',
+  `component` varchar(255) DEFAULT NULL COMMENT 'Component',
+  `menu_sort` int(5) DEFAULT NULL COMMENT 'Sort',
+  `icon` varchar(255) DEFAULT NULL COMMENT 'Icon',
+  `path` varchar(255) DEFAULT NULL COMMENT 'Link URL',
+  `i_frame` bit(1) DEFAULT NULL COMMENT 'External link',
+  `cache` bit(1) DEFAULT b'0' COMMENT 'Cache',
+  `hidden` bit(1) DEFAULT b'0' COMMENT 'Hide',
+  `permission` varchar(255) DEFAULT NULL COMMENT 'Permission',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`menu_id`) USING BTREE,
   UNIQUE KEY `uniq_name` (`name`),
   UNIQUE KEY `uniq_title` (`title`),
@@ -385,7 +359,6 @@ CREATE TABLE `sys_menu` (
 -- ----------------------------
 -- Records of sys_menu
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, NULL, 7, 0, '系统管理', NULL, NULL, 1, 'system', 'system', b'0', b'0', b'0', NULL, NULL, 'admin', '2018-12-18 15:11:29', '2025-01-14 15:48:18');
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 1, 5, 1, '用户管理', 'User', 'system/user/index', 2, 'peoples', 'user', b'0', b'0', b'0', 'user:list', NULL, NULL, '2018-12-18 15:14:44', NULL);
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, 1, 3, 1, '角色管理', 'Role', 'system/role/index', 3, 'role', 'role', b'0', b'0', b'0', 'roles:list', NULL, NULL, '2018-12-18 15:16:07', NULL);
@@ -462,7 +435,6 @@ INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, 
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (118, 2, 0, 2, '用户分配角色', NULL, '', 5, '', '', b'0', b'0', b'0', 'user:assignRole', 'admin', 'admin', '2026-12-06 00:00:00', '2026-12-06 00:00:00');
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (119, 2, 0, 2, '用户重置密码', NULL, '', 6, '', '', b'0', b'0', b'0', 'user:resetPwd', 'admin', 'admin', '2026-12-06 00:00:00', '2026-12-06 00:00:00');
 INSERT INTO `sys_menu` (`menu_id`, `pid`, `sub_count`, `type`, `title`, `name`, `component`, `menu_sort`, `icon`, `path`, `i_frame`, `cache`, `hidden`, `permission`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (120, 6, 0, 1, '缓存监控', 'CacheMonitor', 'monitor/cache/index', 15, 'redis', 'cache', b'0', b'0', b'0', 'cache:list', 'admin', 'admin', '2026-12-06 17:15:00', '2026-12-06 17:15:00');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_quartz_job
@@ -470,34 +442,32 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_quartz_job`;
 CREATE TABLE `sys_quartz_job` (
   `job_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `bean_name` varchar(255) DEFAULT NULL COMMENT 'Spring Bean名称',
-  `cron_expression` varchar(255) DEFAULT NULL COMMENT 'cron 表达式',
-  `is_pause` bit(1) DEFAULT NULL COMMENT '状态：1暂停、0启用',
-  `job_name` varchar(255) DEFAULT NULL COMMENT '任务名称',
-  `method_name` varchar(255) DEFAULT NULL COMMENT '方法名称',
-  `params` varchar(255) DEFAULT NULL COMMENT '参数',
-  `description` varchar(255) DEFAULT NULL COMMENT '备注',
-  `person_in_charge` varchar(100) DEFAULT NULL COMMENT '负责人',
-  `email` varchar(100) DEFAULT NULL COMMENT '报警邮箱',
-  `sub_task` varchar(100) DEFAULT NULL COMMENT '子任务ID',
-  `pause_after_failure` bit(1) DEFAULT NULL COMMENT '任务失败后是否暂停',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `create_time` datetime DEFAULT NULL COMMENT '创建日期',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `bean_name` varchar(255) DEFAULT NULL COMMENT 'Spring Bean Name',
+  `cron_expression` varchar(255) DEFAULT NULL COMMENT 'cron Expression',
+  `is_pause` bit(1) DEFAULT NULL COMMENT 'Status: 1 paused, 0 enabled',
+  `job_name` varchar(255) DEFAULT NULL COMMENT 'Task name',
+  `method_name` varchar(255) DEFAULT NULL COMMENT 'Method name',
+  `params` varchar(255) DEFAULT NULL COMMENT 'Parameter',
+  `description` varchar(255) DEFAULT NULL COMMENT 'Remarks',
+  `person_in_charge` varchar(100) DEFAULT NULL COMMENT 'Owner',
+  `email` varchar(100) DEFAULT NULL COMMENT 'Alarm email',
+  `sub_task` varchar(100) DEFAULT NULL COMMENT 'Sub-task ID',
+  `pause_after_failure` bit(1) DEFAULT NULL COMMENT 'Pause after task failure',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`job_id`) USING BTREE,
   KEY `idx_is_pause` (`is_pause`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='定时任务';
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Scheduled Task';
 
 -- ----------------------------
 -- Records of sys_quartz_job
 -- ----------------------------
-BEGIN;
-INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 'testTask', '0/5 * * * * ?', b'1', '测试1', 'run1', 'test', '带参测试，多参使用json', '测试', NULL, NULL, NULL, NULL, 'admin', '2019-08-22 14:08:29', '2020-05-24 13:58:33');
-INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, 'testTask', '0/5 * * * * ?', b'1', '测试', 'run', '', '不带参测试', 'Zheng Jie', '', '6', b'1', NULL, 'admin', '2019-09-26 16:44:39', '2020-05-24 14:48:12');
-INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 'Test', '0/5 * * * * ?', b'1', '任务告警测试', 'run', NULL, '测试', 'test', '', NULL, b'1', 'admin', 'admin', '2020-05-05 20:32:41', '2020-05-05 20:36:13');
-INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 'testTask', '0/5 * * * * ?', b'1', '测试3', 'run2', NULL, '测试3', 'Zheng Jie', '', NULL, b'1', 'admin', 'admin', '2020-05-05 20:35:41', '2020-05-05 20:36:07');
-COMMIT;
+INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, 'testTask', '0/5 * * * * ?', b'1', 'Test 1', 'run1', 'test', 'Test with parameters, use several parameters with json', 'Test', NULL, NULL, NULL, NULL, 'admin', '2019-08-22 14:08:29', '2020-05-24 13:58:33');
+INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (3, 'testTask', '0/5 * * * * ?', b'1', 'Test', 'run', '', 'Test without parameters', 'Zheng Jie', '', '6', b'1', NULL, 'admin', '2019-09-26 16:44:39', '2020-05-24 14:48:12');
+INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (5, 'Test', '0/5 * * * * ?', b'1', 'Task alarm test', 'run', NULL, 'Test', 'test', '', NULL, b'1', 'admin', 'admin', '2020-05-05 20:32:41', '2020-05-05 20:36:13');
+INSERT INTO `sys_quartz_job` (`job_id`, `bean_name`, `cron_expression`, `is_pause`, `job_name`, `method_name`, `params`, `description`, `person_in_charge`, `email`, `sub_task`, `pause_after_failure`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (6, 'testTask', '0/5 * * * * ?', b'1', 'Test 3', 'run2', NULL, 'Test 3', 'Zheng Jie', '', NULL, b'1', 'admin', 'admin', '2020-05-05 20:35:41', '2020-05-05 20:36:07');
 
 -- ----------------------------
 -- Table structure for sys_quartz_log
@@ -505,23 +475,21 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_quartz_log`;
 CREATE TABLE `sys_quartz_log` (
   `log_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `bean_name` varchar(255) DEFAULT NULL COMMENT 'Bean名称',
-  `cron_expression` varchar(255) DEFAULT NULL COMMENT 'cron 表达式',
-  `is_success` bit(1) DEFAULT NULL COMMENT '是否执行成功',
-  `job_name` varchar(255) DEFAULT NULL COMMENT '任务名称',
-  `method_name` varchar(255) DEFAULT NULL COMMENT '方法名称',
-  `params` varchar(255) DEFAULT NULL COMMENT '参数',
-  `time` bigint(20) DEFAULT NULL COMMENT '执行耗时',
-  `exception_detail` text DEFAULT NULL COMMENT '异常详情',
-  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  `bean_name` varchar(255) DEFAULT NULL COMMENT 'Bean Name',
+  `cron_expression` varchar(255) DEFAULT NULL COMMENT 'cron Expression',
+  `is_success` bit(1) DEFAULT NULL COMMENT 'Whether execution succeeded',
+  `job_name` varchar(255) DEFAULT NULL COMMENT 'Task name',
+  `method_name` varchar(255) DEFAULT NULL COMMENT 'Method name',
+  `params` varchar(255) DEFAULT NULL COMMENT 'Parameter',
+  `time` bigint(20) DEFAULT NULL COMMENT 'Execution time cost',
+  `exception_detail` text DEFAULT NULL COMMENT 'Exception detail',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
   PRIMARY KEY (`log_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='定时任务日志';
 
 -- ----------------------------
 -- Records of sys_quartz_log
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_role
@@ -544,18 +512,16 @@ CREATE TABLE `sys_role` (
 -- ----------------------------
 -- Records of sys_role
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_role` (`role_id`, `name`, `data_scope`, `assignable_role_ids`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, '管理员', 'ALL', NULL, '-', NULL, 'admin', '2018-11-23 11:04:37', '2025-01-21 14:53:13');
 INSERT INTO `sys_role` (`role_id`, `name`, `data_scope`, `assignable_role_ids`, `description`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (2, '普通用户', 'DEPT', NULL, '-', NULL, 'admin', '2018-11-23 13:09:06', '2020-09-05 10:45:12');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_roles_depts
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_roles_depts`;
 CREATE TABLE `sys_roles_depts` (
-  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
-  `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
+  `role_id` bigint(20) NOT NULL COMMENT 'Role ID',
+  `dept_id` bigint(20) NOT NULL COMMENT 'Department ID',
   PRIMARY KEY (`role_id`,`dept_id`) USING BTREE,
   KEY `idx_dept_id` (`dept_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='角色自定义数据权限部门关联';
@@ -563,24 +529,21 @@ CREATE TABLE `sys_roles_depts` (
 -- ----------------------------
 -- Records of sys_roles_depts
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_roles_menus
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_roles_menus`;
 CREATE TABLE `sys_roles_menus` (
-  `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
-  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `menu_id` bigint(20) NOT NULL COMMENT 'Menu ID',
+  `role_id` bigint(20) NOT NULL COMMENT 'Role ID',
   PRIMARY KEY (`menu_id`,`role_id`) USING BTREE,
   KEY `idx_role_id` (`role_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='角色菜单关联';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Role-menu association';
 
 -- ----------------------------
 -- Records of sys_roles_menus
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (1, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (1, 2);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (2, 1);
@@ -682,7 +645,6 @@ INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (118, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (119, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (120, 1);
 INSERT INTO `sys_roles_menus` (`menu_id`, `role_id`) VALUES (120, 2);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_user
@@ -690,44 +652,42 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user` (
   `user_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `dept_id` bigint(20) DEFAULT NULL COMMENT '部门名称',
-  `username` varchar(180) DEFAULT NULL COMMENT '用户名',
-  `nick_name` varchar(255) DEFAULT NULL COMMENT '昵称',
-  `gender` varchar(2) DEFAULT NULL COMMENT '性别',
-  `phone` varchar(255) DEFAULT NULL COMMENT '手机号码',
-  `email` varchar(180) DEFAULT NULL COMMENT '邮箱',
-  `avatar_name` varchar(255) DEFAULT NULL COMMENT '头像地址',
-  `avatar_path` varchar(255) DEFAULT NULL COMMENT '头像真实路径',
-  `password` varchar(255) DEFAULT NULL COMMENT '密码',
-  `is_admin` bit(1) DEFAULT b'0' COMMENT '是否为admin账号',
-  `enabled` bit(1) DEFAULT NULL COMMENT '状态：1启用、0禁用',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `pwd_reset_time` datetime DEFAULT NULL COMMENT '修改密码的时间',
-  `create_time` datetime DEFAULT NULL COMMENT '创建日期',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `dept_id` bigint(20) DEFAULT NULL COMMENT 'Department name',
+  `username` varchar(180) DEFAULT NULL COMMENT 'Username',
+  `nick_name` varchar(255) DEFAULT NULL COMMENT 'Nickname',
+  `gender` varchar(10) DEFAULT NULL COMMENT 'Gender',
+  `phone` varchar(255) DEFAULT NULL COMMENT 'Phone number',
+  `email` varchar(180) DEFAULT NULL COMMENT 'Email',
+  `avatar_name` varchar(255) DEFAULT NULL COMMENT 'Avatar URL',
+  `avatar_path` varchar(255) DEFAULT NULL COMMENT 'Avatar real path',
+  `password` varchar(255) DEFAULT NULL COMMENT 'Password',
+  `is_admin` bit(1) DEFAULT b'0' COMMENT 'Whether it is the admin account',
+  `enabled` bit(1) DEFAULT NULL COMMENT 'Status: 1 enabled, 0 disabled',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `pwd_reset_time` datetime DEFAULT NULL COMMENT 'Time the password was changed',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`user_id`) USING BTREE,
   UNIQUE KEY `uniq_email` (`email`) USING BTREE,
   UNIQUE KEY `uniq_username` (`username`) USING BTREE,
   KEY `idx_dept_id` (`dept_id`) USING BTREE,
   KEY `idx_enabled` (`enabled`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='系统用户';
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='System user';
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `username`, `nick_name`, `gender`, `phone`, `email`, `avatar_name`, `avatar_path`, `password`, `is_admin`, `enabled`, `create_by`, `update_by`, `pwd_reset_time`, `create_time`, `update_time`) VALUES (1, 2, 'admin', '管理员', '男', '18888888888', 'admin@example.com', NULL, NULL, '$2a$10$Egp1/gvFlt7zhlXVfEFw4OfWQCGPw0ClmMcc6FjTnvXNRVf9zdMRa', b'1', b'1', NULL, 'admin', '2020-05-03 16:38:31', '2018-08-23 09:11:56', '2025-01-22 10:26:42');
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `username`, `nick_name`, `gender`, `phone`, `email`, `avatar_name`, `avatar_path`, `password`, `is_admin`, `enabled`, `create_by`, `update_by`, `pwd_reset_time`, `create_time`, `update_time`) VALUES (2, 7, 'test', '测试', '男', '19999999999', 'test@example.com', NULL, NULL, '$2a$10$4XcyudOYTSz6fue6KFNMHeUQnCX5jbBQypLEnGk1PmekXt5c95JcK', b'0', b'1', 'admin', 'admin', NULL, '2020-05-05 11:15:49', '2025-01-21 14:53:04');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_users_jobs
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_users_jobs`;
 CREATE TABLE `sys_users_jobs` (
-  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
-  `job_id` bigint(20) NOT NULL COMMENT '岗位ID',
+  `user_id` bigint(20) NOT NULL COMMENT 'User ID',
+  `job_id` bigint(20) NOT NULL COMMENT 'Job ID',
   PRIMARY KEY (`user_id`,`job_id`),
   KEY `idx_job_id` (`job_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='用户与岗位关联表';
@@ -735,29 +695,25 @@ CREATE TABLE `sys_users_jobs` (
 -- ----------------------------
 -- Records of sys_users_jobs
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_users_jobs` (`user_id`, `job_id`) VALUES (1, 11);
 INSERT INTO `sys_users_jobs` (`user_id`, `job_id`) VALUES (2, 12);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for sys_users_roles
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_users_roles`;
 CREATE TABLE `sys_users_roles` (
-  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
-  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `user_id` bigint(20) NOT NULL COMMENT 'User ID',
+  `role_id` bigint(20) NOT NULL COMMENT 'Role ID',
   PRIMARY KEY (`user_id`,`role_id`) USING BTREE,
   KEY `idx_role_id` (`role_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='用户角色关联';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='User-role association';
 
 -- ----------------------------
 -- Records of sys_users_roles
 -- ----------------------------
-BEGIN;
 INSERT INTO `sys_users_roles` (`user_id`, `role_id`) VALUES (1, 1);
 INSERT INTO `sys_users_roles` (`user_id`, `role_id`) VALUES (2, 2);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_alipay_config
@@ -765,24 +721,22 @@ COMMIT;
 DROP TABLE IF EXISTS `tool_alipay_config`;
 CREATE TABLE `tool_alipay_config` (
   `config_id` bigint(20) NOT NULL COMMENT 'ID',
-  `app_id` varchar(255) DEFAULT NULL COMMENT '应用ID',
-  `charset` varchar(255) DEFAULT NULL COMMENT '编码',
-  `format` varchar(255) DEFAULT NULL COMMENT '类型 固定格式json',
-  `gateway_url` varchar(255) DEFAULT NULL COMMENT '网关地址',
-  `notify_url` varchar(255) DEFAULT NULL COMMENT '异步回调',
-  `private_key` text DEFAULT NULL COMMENT '私钥',
-  `public_key` text DEFAULT NULL COMMENT '公钥',
-  `return_url` varchar(255) DEFAULT NULL COMMENT '回调地址',
-  `sign_type` varchar(255) DEFAULT NULL COMMENT '签名方式',
-  `sys_service_provider_id` varchar(255) DEFAULT NULL COMMENT '商户号',
+  `app_id` varchar(255) DEFAULT NULL COMMENT 'App ID',
+  `charset` varchar(255) DEFAULT NULL COMMENT 'Encoding',
+  `format` varchar(255) DEFAULT NULL COMMENT 'Type, fixed format json',
+  `gateway_url` varchar(255) DEFAULT NULL COMMENT 'Gateway URL',
+  `notify_url` varchar(255) DEFAULT NULL COMMENT 'Async callback',
+  `private_key` text DEFAULT NULL COMMENT 'Private key',
+  `public_key` text DEFAULT NULL COMMENT 'Public key',
+  `return_url` varchar(255) DEFAULT NULL COMMENT 'Callback URL',
+  `sign_type` varchar(255) DEFAULT NULL COMMENT 'Signature method',
+  `sys_service_provider_id` varchar(255) DEFAULT NULL COMMENT 'Merchant ID',
   PRIMARY KEY (`config_id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='支付宝配置类';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Alipay configuration class';
 
 -- ----------------------------
 -- Records of tool_alipay_config
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_email_config
@@ -790,19 +744,17 @@ COMMIT;
 DROP TABLE IF EXISTS `tool_email_config`;
 CREATE TABLE `tool_email_config` (
   `config_id` bigint(20) NOT NULL COMMENT 'ID',
-  `from_user` varchar(255) DEFAULT NULL COMMENT '收件人',
-  `host` varchar(255) DEFAULT NULL COMMENT '邮件服务器SMTP地址',
-  `pass` varchar(255) DEFAULT NULL COMMENT '密码',
-  `port` varchar(255) DEFAULT NULL COMMENT '端口',
-  `user` varchar(255) DEFAULT NULL COMMENT '发件者用户名',
+  `from_user` varchar(255) DEFAULT NULL COMMENT 'Recipient',
+  `host` varchar(255) DEFAULT NULL COMMENT 'Mail server SMTP host',
+  `pass` varchar(255) DEFAULT NULL COMMENT 'Password',
+  `port` varchar(255) DEFAULT NULL COMMENT 'Port',
+  `user` varchar(255) DEFAULT NULL COMMENT 'Sender username',
   PRIMARY KEY (`config_id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='邮箱配置';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='Email config';
 
 -- ----------------------------
 -- Records of tool_email_config
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_local_storage
@@ -810,48 +762,44 @@ COMMIT;
 DROP TABLE IF EXISTS `tool_local_storage`;
 CREATE TABLE `tool_local_storage` (
   `storage_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `real_name` varchar(255) DEFAULT NULL COMMENT '文件真实的名称',
-  `name` varchar(255) DEFAULT NULL COMMENT '文件名',
-  `suffix` varchar(255) DEFAULT NULL COMMENT '后缀',
-  `path` varchar(255) DEFAULT NULL COMMENT '路径',
-  `type` varchar(255) DEFAULT NULL COMMENT '类型',
-  `size` varchar(100) DEFAULT NULL COMMENT '大小',
-  `create_by` varchar(255) DEFAULT NULL COMMENT '创建者',
-  `update_by` varchar(255) DEFAULT NULL COMMENT '更新者',
-  `create_time` datetime DEFAULT NULL COMMENT '创建日期',
-  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `real_name` varchar(255) DEFAULT NULL COMMENT 'Real file name',
+  `name` varchar(255) DEFAULT NULL COMMENT 'File name',
+  `suffix` varchar(255) DEFAULT NULL COMMENT 'Suffix',
+  `path` varchar(255) DEFAULT NULL COMMENT 'Path',
+  `type` varchar(255) DEFAULT NULL COMMENT 'Type',
+  `size` varchar(100) DEFAULT NULL COMMENT 'Size',
+  `create_by` varchar(255) DEFAULT NULL COMMENT 'Creator',
+  `update_by` varchar(255) DEFAULT NULL COMMENT 'Updater',
+  `create_time` datetime DEFAULT NULL COMMENT 'Created at',
+  `update_time` datetime DEFAULT NULL COMMENT 'Updated at',
   PRIMARY KEY (`storage_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=COMPACT COMMENT='本地存储';
 
 -- ----------------------------
 -- Records of tool_local_storage
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 -- ----------------------------
 -- Table structure for tool_s3_storage
 -- ----------------------------
 DROP TABLE IF EXISTS `tool_s3_storage`;
 CREATE TABLE `tool_s3_storage` (
-  `storage_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
-  `file_name` varchar(255) NOT NULL COMMENT '文件名称',
-  `file_real_name` varchar(255) NOT NULL COMMENT '真实存储的名称',
-  `file_size` varchar(100) NOT NULL COMMENT '文件大小',
-  `file_mime_type` varchar(50) NOT NULL COMMENT '文件MIME 类型',
-  `file_type` varchar(50) NOT NULL COMMENT '文件类型',
-  `file_path` tinytext NOT NULL COMMENT '文件路径',
-  `create_by` varchar(255) NOT NULL COMMENT '创建者',
-  `update_by` varchar(255) NOT NULL COMMENT '更新者',
-  `create_time` datetime NOT NULL COMMENT '创建日期',
-  `update_time` datetime NOT NULL COMMENT '更新时间',
+  `storage_id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'Primary key',
+  `file_name` varchar(255) NOT NULL COMMENT 'File name',
+  `file_real_name` varchar(255) NOT NULL COMMENT 'Actual stored name',
+  `file_size` varchar(100) NOT NULL COMMENT 'File size',
+  `file_mime_type` varchar(50) NOT NULL COMMENT 'File MIME type',
+  `file_type` varchar(50) NOT NULL COMMENT 'File type',
+  `file_path` tinytext NOT NULL COMMENT 'File path',
+  `create_by` varchar(255) NOT NULL COMMENT 'Creator',
+  `update_by` varchar(255) NOT NULL COMMENT 'Updater',
+  `create_time` datetime NOT NULL COMMENT 'Created at',
+  `update_time` datetime NOT NULL COMMENT 'Updated at',
   PRIMARY KEY (`storage_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='s3 协议对象存储';
 
 -- ----------------------------
 -- Records of tool_s3_storage
 -- ----------------------------
-BEGIN;
-COMMIT;
 
 SET FOREIGN_KEY_CHECKS = 1;

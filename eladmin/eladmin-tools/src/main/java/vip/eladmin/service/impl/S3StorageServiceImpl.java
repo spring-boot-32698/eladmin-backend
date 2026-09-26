@@ -44,7 +44,7 @@ import java.io.IOException;
 import java.util.*;
 
 /**
-* @description 服务实现
+* @description Service implementation
 * @author Zheng Jie
 * @date 2025-06-25
 **/
@@ -78,12 +78,12 @@ public class S3StorageServiceImpl implements S3StorageService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void deleteAll(List<Long> ids) {
-        // 检查桶是否存在
+        // Check whether the bucket exists
         String bucketName = amzS3Config.getDefaultBucket();
         if (!bucketExists(bucketName)) {
-            throw new BadRequestException("存储桶不存在，请检查配置或权限。");
+            throw new BadRequestException("Bucket does not exist, please check the configuration or permissions.");
         }
-        // 遍历 ID 列表，删除对应的文件和数据库记录
+        // Iterate the ID list and delete the corresponding files and database records
         for (Long id : ids) {
             String filePath = s3StorageRepository.selectFilePathById(id);
             if (filePath == null) {
@@ -91,14 +91,14 @@ public class S3StorageServiceImpl implements S3StorageService {
                 continue;
             }
             try {
-                // 创建 DeleteObjectRequest，指定存储桶和文件键
+                // Create a DeleteObjectRequest specifying the bucket and file key
                 DeleteObjectRequest deleteObjectRequest = DeleteObjectRequest.builder()
                         .bucket(bucketName)
                         .key(filePath)
                         .build();
-                // 调用 deleteObject 方法
+                // Call the deleteObject method
                 s3Client.deleteObject(deleteObjectRequest);
-                // 删除数据库数据
+                // Delete database data
                 s3StorageRepository.deleteById(id);
             } catch (S3Exception e) {
                 log.error("从 S3 删除文件时出错: {}", e.awsErrorDetails().errorMessage(), e);
@@ -110,30 +110,30 @@ public class S3StorageServiceImpl implements S3StorageService {
     @Override
     public S3Storage upload(MultipartFile file) {
         String bucketName = amzS3Config.getDefaultBucket();
-        // 检查存储桶是否存在
+        // Check whether the bucket exists
         if (!bucketExists(bucketName)) {
-            log.warn("存储桶 {} 不存在，尝试创建...", bucketName);
+            log.warn("Bucket {} does not exist, trying to create...", bucketName);
             if (createBucket(bucketName)){
-                log.info("存储桶 {} 创建成功。", bucketName);
+                log.info("Bucket {} Created successfully.", bucketName);
             } else {
-                throw new BadRequestException("存储桶创建失败，请检查配置或权限。");
+                throw new BadRequestException("Bucket creation failed, please check the configuration or permissions.");
             }
         }
-        // 获取文件名
+        // Get file name
         String originalName = file.getOriginalFilename();
         if (StringUtils.isBlank(originalName)) {
-            throw new IllegalArgumentException("文件名不能为空");
+            throw new IllegalArgumentException("File name cannot be empty");
         }
-        // 生成存储路径和文件名
+        // Generate the storage path and file name
         String folder = DateUtil.format(new Date(), amzS3Config.getTimeformat());
         String fileName = IdUtil.simpleUUID() + "." + FileUtil.getExtensionName(originalName);
         String filePath = folder + "/" + fileName;
-        // 构建上传请求
+        // Build the upload request
         PutObjectRequest putObjectRequest = PutObjectRequest.builder()
                 .bucket(amzS3Config.getDefaultBucket())
                 .key(filePath)
                 .build();
-        // 创建 S3Storage 实例
+        // Create an S3Storage instance
         S3Storage s3Storage = new S3Storage();
         try (java.io.InputStream inputStream = file.getInputStream()) {
             // 上传文件到 S3（try-with-resources 确保输入流关闭）
@@ -145,12 +145,12 @@ public class S3StorageServiceImpl implements S3StorageService {
             s3Storage.setFileSize(FileUtil.getSize(file.getSize()));
             s3Storage.setFileType(FileUtil.getExtensionName(originalName));
             s3Storage.setFilePath(filePath);
-            // 保存入库
+            // Save to database
             s3StorageRepository.save(s3Storage);
         } catch (IOException e) {
             throw new BadRequestException("上传文件失败: " + e.getMessage());
         }
-        // 设置地址
+        // Set address
         return s3Storage;
     }
 
@@ -178,9 +178,9 @@ public class S3StorageServiceImpl implements S3StorageService {
     public Map<String, String> privateDownload(Long id) {
         S3Storage storage = s3StorageRepository.findById(id).orElse(null);
         if (storage == null) {
-            throw new BadRequestException("文件不存在或已被删除");
+            throw new BadRequestException("File does not exist or has been deleted");
         }
-        // 创建 GetObjectRequest，指定存储桶和文件键
+        // Create a GetObjectRequest specifying the bucket and file key
         GetObjectRequest getObjectRequest = GetObjectRequest.builder()
                 .bucket(amzS3Config.getDefaultBucket())
                 .key(storage.getFilePath())
@@ -203,8 +203,8 @@ public class S3StorageServiceImpl implements S3StorageService {
     }
 
     /**
-     * 检查云存储桶是否存在
-     * @param bucketName 存储桶名称
+     * Check whether the cloud storage bucket exists
+     * @param bucketName Bucket name
      */
     @SuppressWarnings({"all"})
     private boolean bucketExists(String bucketName) {
@@ -215,19 +215,19 @@ public class S3StorageServiceImpl implements S3StorageService {
             s3Client.headBucket(headBucketRequest);
             return true;
         } catch (S3Exception e) {
-            // 如果状态码是 404 (Not Found), 说明存储桶不存在
+            // If the status code is 404 (Not Found), Indicates the bucket does not exist
             if (e.statusCode() == 404) {
-                log.error("存储桶 '{}' 不存在。", bucketName);
+                log.error("Bucket '{}' does not exist.", bucketName);
                 return false;
             }
-            // 其他异常 (如 403 Forbidden) 说明存在问题，但不能断定它不存在
-            throw new BadRequestException("检查存储桶时出错: " + e.awsErrorDetails().errorMessage());
+            // Other exceptions (e.g. 403 Forbidden) Indicates a problem, but it cannot be concluded that it does not exist
+            throw new BadRequestException("Error checking bucket: " + e.awsErrorDetails().errorMessage());
         }
     }
 
     /**
-     * 创建云存储桶
-     * @param bucketName 存储桶名称
+     * Create cloud storage bucket
+     * @param bucketName Bucket name
      */
     private boolean createBucket(String bucketName) {
         try (S3Waiter s3Waiter = s3Client.waiter()) {
@@ -236,19 +236,19 @@ public class S3StorageServiceImpl implements S3StorageService {
                     .acl(BucketCannedACL.PRIVATE)
                     .build();
             s3Client.createBucket(bucketRequest);
-            // 等待直到存储桶创建完成
+            // Wait until bucket creation completes
             HeadBucketRequest bucketRequestWait = HeadBucketRequest.builder()
                     .bucket(bucketName)
                     .build();
-            // 使用 WaiterResponse 等待存储桶存在
+            // Use WaiterResponse to wait for the bucket to exist
             WaiterResponse<HeadBucketResponse> waiterResponse = s3Waiter.waitUntilBucketExists(bucketRequestWait);
             waiterResponse.matched().response().ifPresent(response ->
-                    log.info("存储桶 '{}' 创建成功，状态: {}", bucketName, response.sdkHttpResponse().statusCode())
+                    log.info("Bucket '{}' Created successfully, status: {}", bucketName, response.sdkHttpResponse().statusCode())
             );
         } catch (BucketAlreadyOwnedByYouException e) {
-            log.warn("存储桶 '{}' 已经被您拥有，无需重复创建。", bucketName);
+            log.warn("Bucket '{}' is already owned by you, no need to create it again.", bucketName);
         } catch (S3Exception e) {
-            throw new BadRequestException("创建存储桶时出错: " + e.awsErrorDetails().errorMessage());
+            throw new BadRequestException("Error creating bucket: " + e.awsErrorDetails().errorMessage());
         }
         return true;
     }

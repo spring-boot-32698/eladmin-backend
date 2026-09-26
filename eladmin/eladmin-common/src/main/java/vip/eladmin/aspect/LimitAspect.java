@@ -83,15 +83,15 @@ public class LimitAspect {
 
         Long count = redisTemplate.execute(LIMIT_SCRIPT, keys, limit.count(), limit.period());
         if (ObjUtil.isNotNull(count) && count.intValue() <= limit.count()) {
-            logger.info("第{}次访问key为 {}，描述为 [{}] 的接口", count, keys, limit.name());
+            logger.info("No.{}accesses to key {}, described as [{}]  endpoint", count, keys, limit.name());
             return joinPoint.proceed();
         } else {
-            throw new BadRequestException("访问次数受限制");
+            throw new BadRequestException("Access count is limited");
         }
     }
 
     /**
-     * 构造固定窗口计数限流 Lua 脚本
+     * Rate limit script
      */
     private static String buildLuaScript() {
         return "local c" +

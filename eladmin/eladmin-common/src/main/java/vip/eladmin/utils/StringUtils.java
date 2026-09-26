@@ -30,7 +30,7 @@ import java.util.Enumeration;
 
 /**
  * @author Zheng Jie
- * 字符串工具类, 继承org.apache.commons.lang3.StringUtils类
+ * String utility class, Extends the org.apache.commons.lang3.StringUtils class
  */
 @Slf4j
 public class StringUtils extends org.apache.commons.lang3.StringUtils {
@@ -39,7 +39,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     private static final String UNKNOWN = "unknown";
 
     /**
-     * 注入bean
+     * Inject bean
      */
     private static Ip2regionSearcher ipSearcher;
 
@@ -55,7 +55,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 驼峰命名法工具
+     * Camel case utility
      *
      * @return toCamelCase(" hello_world ") == "helloWorld"
      * toCapitalizeCamelCase("hello_world") == "HelloWorld"
@@ -87,7 +87,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 驼峰命名法工具
+     * Camel case utility
      *
      * @return toCamelCase(" hello_world ") == "helloWorld"
      * toCapitalizeCamelCase("hello_world") == "HelloWorld"
@@ -105,7 +105,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 驼峰命名法工具
+     * Camel case utility
      *
      * @return toCamelCase(" hello_world ") == "helloWorld"
      * toCapitalizeCamelCase("hello_world") == "HelloWorld"
@@ -143,7 +143,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 获取ip地址
+     * Get IP address
      */
     public static String getIp(HttpServletRequest request) {
         String ip = request.getHeader("x-forwarded-for");
@@ -162,7 +162,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
             ip = ip.split(",")[0];
         }
         if (localhost.equals(ip)) {
-            // 获取本机真正的ip地址
+            // Get the real IP address of this machine
             try {
                 ip = InetAddress.getLocalHost().getHostAddress();
             } catch (UnknownHostException e) {
@@ -173,7 +173,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 根据ip获取详细地址
+     * Get the detailed address by IP
      */
     public static String getCityInfo(String ip) {
         IpInfo ipInfo = ipSearcher().memorySearch(ip);
@@ -184,7 +184,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 获取浏览器
+     * Get browser
      */
     public static String getBrowser(HttpServletRequest request) {
         String userAgent = request.getHeader("User-Agent");
@@ -200,7 +200,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 获得当天是周几
+     * Get the day of the week for today
      */
     public static String getWeekDay() {
         String[] weekDays = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
@@ -215,26 +215,26 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
     }
 
     /**
-     * 获取当前机器的IP
+     * Get the current machine's IP
      *
      * @return /
      */
     public static String getLocalIp() {
         try {
             InetAddress candidateAddress = null;
-            // 遍历所有的网络接口
+            // Iterate over all network interfaces
             for (Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces(); interfaces.hasMoreElements();) {
                 NetworkInterface anInterface = interfaces.nextElement();
-                // 在所有的接口下再遍历IP
+                // Then traverse under all endpoints IP
                 for (Enumeration<InetAddress> inetAddresses = anInterface.getInetAddresses(); inetAddresses.hasMoreElements();) {
                     InetAddress inetAddr = inetAddresses.nextElement();
-                    // 排除loopback类型地址
+                    // Exclude loopback-type addresses
                     if (!inetAddr.isLoopbackAddress()) {
                         if (inetAddr.isSiteLocalAddress()) {
-                            // 如果是site-local地址，就是它了
+                            // If it is a site-local address, use it
                             return inetAddr.getHostAddress();
                         } else if (candidateAddress == null) {
-                            // site-local类型的地址未被发现，先记录候选地址
+                            // site-local no address of this type found, record a candidate address first
                             candidateAddress = inetAddr;
                         }
                     }
@@ -243,7 +243,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
             if (candidateAddress != null) {
                 return candidateAddress.getHostAddress();
             }
-            // 如果没有发现 non-loopback地址.只能用最次选的方案
+            // If no non-loopback address is found, fall back to the last-resort option
             InetAddress jdkSuppliedAddress = InetAddress.getLocalHost();
             if (jdkSuppliedAddress == null) {
                 return "";

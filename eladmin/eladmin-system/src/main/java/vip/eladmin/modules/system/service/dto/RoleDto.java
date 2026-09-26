@@ -37,7 +37,7 @@ public class RoleDto extends BaseDTO implements Serializable {
     @ApiModelProperty(value = "ID")
     private Long id;
 
-    @ApiModelProperty(value = "菜单")
+    @ApiModelProperty(value = "Menu")
     private Set<MenuDto> menus;
 
     @ApiModelProperty(value = "菜单ID集合（用于一站式编辑回显）")
@@ -52,7 +52,7 @@ public class RoleDto extends BaseDTO implements Serializable {
     @ApiModelProperty(value = "可分配目标角色名称摘要（列表展示用）")
     private List<String> assignableRoleNames;
 
-    @ApiModelProperty(value = "名称")
+    @ApiModelProperty(value = "Name")
     private String name;
 
     @ApiModelProperty(value = "数据范围：ALL/DEPT_AND_CHILD/DEPT/CUSTOM/SELF")

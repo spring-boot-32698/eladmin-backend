@@ -72,7 +72,7 @@ public class GeneratorServiceImpl implements GeneratorService {
 
     @Override
     public Object getTables() {
-        // 使用预编译防止sql注入
+        // Use precompilation to prevent SQL injection
         String sql = "select table_name ,create_time , engine, table_collation, table_comment from information_schema.tables " +
                 "where table_schema = (select database()) " +
                 "order by create_time desc";
@@ -82,7 +82,7 @@ public class GeneratorServiceImpl implements GeneratorService {
 
     @Override
     public PageResult<TableInfo> getTables(String name, int[] startEnd) {
-        // 使用预编译防止sql注入
+        // Use precompilation to prevent SQL injection
         String sql = "select table_name ,create_time , engine, table_collation, table_comment from information_schema.tables " +
                 "where table_schema = (select database()) " +
                 "and table_name like :table order by create_time desc";
@@ -117,7 +117,7 @@ public class GeneratorServiceImpl implements GeneratorService {
 
     @Override
     public List<ColumnInfo> query(String tableName) {
-        // 使用预编译防止sql注入
+        // Use precompilation to prevent SQL injection
         String sql = "select column_name, is_nullable, data_type, column_comment, column_key, extra from information_schema.columns " +
                 "where table_name = ? and table_schema = (select database()) order by ordinal_position";
         Query query = em.createNativeQuery(sql);
@@ -142,11 +142,11 @@ public class GeneratorServiceImpl implements GeneratorService {
 
     @Override
     public void sync(List<ColumnInfo> columnInfos, List<ColumnInfo> columnInfoList) {
-        // 第一种情况，数据库类字段改变或者新增字段
+        // Case 1: database columns changed or new columns added
         for (ColumnInfo columnInfo : columnInfoList) {
-            // 根据字段名称查找
+            // Find by field name
             List<ColumnInfo> columns = columnInfos.stream().filter(c -> c.getColumnName().equals(columnInfo.getColumnName())).collect(Collectors.toList());
-            // 如果能找到，就修改部分可能被字段
+            // If found, update the fields that may have changed
             if (CollectionUtil.isNotEmpty(columns)) {
                 ColumnInfo column = columns.get(0);
                 column.setColumnType(columnInfo.getColumnType());
@@ -157,15 +157,15 @@ public class GeneratorServiceImpl implements GeneratorService {
                 }
                 columnInfoRepository.save(column);
             } else {
-                // 如果找不到，则保存新字段信息
+                // If not found, save the new field info
                 columnInfoRepository.save(columnInfo);
             }
         }
-        // 第二种情况，数据库字段删除了
+        // Case 2: database columns were deleted
         for (ColumnInfo columnInfo : columnInfos) {
-            // 根据字段名称查找
+            // Find by field name
             List<ColumnInfo> columns = columnInfoList.stream().filter(c -> c.getColumnName().equals(columnInfo.getColumnName())).collect(Collectors.toList());
-            // 如果找不到，就代表字段被删除了，则需要删除该字段
+            // If not found, the field was deleted and must be removed
             if (CollectionUtil.isEmpty(columns)) {
                 columnInfoRepository.delete(columnInfo);
             }
@@ -186,7 +186,7 @@ public class GeneratorServiceImpl implements GeneratorService {
             GenUtil.generatorCode(getColumnsForRender(genConfig.getTableName()), genConfig, backendRoot, frontendRoot);
         } catch (IOException | TemplateException e) {
             log.error(e.getMessage(), e);
-            throw new BadRequestException("生成失败，请手动处理已生成的文件");
+            throw new BadRequestException("Generation failed, please handle the generated files manually");
         }
     }
 

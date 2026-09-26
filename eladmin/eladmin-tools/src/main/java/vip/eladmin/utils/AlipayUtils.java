@@ -27,8 +27,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 支付宝订单号生成与回调验签工具类
- *
+ * Alipay utility class
  * @author zhengjie
  * @date 2018/09/30 14:04:35
  */
@@ -39,9 +38,8 @@ public class AlipayUtils {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     /**
-     * 生成高唯一性商户订单号（毫秒时间戳 + 6 位安全随机数）
-     *
-     * @return 商户订单号
+     * Generate order number
+     * @return String
      */
     public String getOrderCode() {
         return LocalDateTime.now().format(ORDER_TIME_FORMAT)

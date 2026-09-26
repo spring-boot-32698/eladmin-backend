@@ -21,6 +21,7 @@ import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
 /**
+ * Data permission service class
  * @author Zheng Jie
  * @date 2019-01-02
  */

@@ -33,60 +33,60 @@ import java.util.List;
 public interface SysLogService {
 
     /**
-     * 分页查询
-     * @param criteria 查询条件
-     * @param pageable 分页参数
+     * Paged query
+     * @param criteria Query condition
+     * @param pageable Pagination parameters
      * @return /
      */
     Object queryAll(SysLogQueryCriteria criteria, Pageable pageable);
 
     /**
-     * 查询全部数据
-     * @param criteria 查询条件
+     * Query all data
+     * @param criteria Query condition
      * @return /
      */
     List<SysLog> queryAll(SysLogQueryCriteria criteria);
 
     /**
-     * 查询用户日志
-     * @param criteria 查询条件
-     * @param pageable 分页参数
+     * Query user logs
+     * @param criteria Query condition
+     * @param pageable Pagination parameters
      * @return -
      */
     PageResult<SysLogSmallDto> queryAllByUser(SysLogQueryCriteria criteria, Pageable pageable);
 
     /**
-     * 异步保存日志数据（若入参尚未在主线程预提方法与参数元数据，实现类会自动补全）
-     * @param username 用户
-     * @param browser 浏览器
-     * @param ip 请求IP
-     * @param joinPoint 可选切点对象（主线程已预提元数据时可传 null）
-     * @param sysLog 日志实体
+     * Save log data
+     * @param username User
+     * @param browser Browser
+     * @param ip Request IP
+     * @param joinPoint /
+     * @param sysLog Log entity
      */
     void save(String username, String browser, String ip, ProceedingJoinPoint joinPoint, SysLog sysLog);
 
     /**
-     * 查询异常详情
-     * @param id 日志ID
+     * Query exception detail
+     * @param id Log ID
      * @return Object
      */
     Object findByErrDetail(Long id);
 
     /**
-     * 导出日志
-     * @param sysLogs 待导出的数据
+     * Export logs
+     * @param sysLogs Data to export
      * @param response /
      * @throws IOException /
      */
     void download(List<SysLog> sysLogs, HttpServletResponse response) throws IOException;
 
     /**
-     * 删除所有错误日志
+     * Delete all error logs
      */
     void delAllByError();
 
     /**
-     * 删除所有INFO日志
+     * Delete all INFO logs
      */
     void delAllByInfo();
 }

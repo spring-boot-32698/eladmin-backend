@@ -84,7 +84,7 @@ public class QuartzJobServiceImpl implements QuartzJobService {
     public void create(QuartzJob resources) {
         taskRegistry.validate(resources);
         if (!CronExpression.isValidExpression(resources.getCronExpression())){
-            throw new BadRequestException("cron表达式格式错误");
+            throw new BadRequestException("cron Expression format error");
         }
         resources = quartzJobRepository.save(resources);
         quartzManage.addJob(resources);
@@ -95,12 +95,12 @@ public class QuartzJobServiceImpl implements QuartzJobService {
     public void update(QuartzJob resources) {
         taskRegistry.validate(resources);
         if (!CronExpression.isValidExpression(resources.getCronExpression())){
-            throw new BadRequestException("cron表达式格式错误");
+            throw new BadRequestException("cron Expression format error");
         }
         if(StringUtils.isNotBlank(resources.getSubTask())){
-            List<String> tasks = Arrays.asList(resources.getSubTask().split("[,，]"));
+            List<String> tasks = Arrays.asList(resources.getSubTask().split("[,, ]"));
             if (tasks.contains(resources.getId().toString())) {
-                throw new BadRequestException("子任务中不能添加当前任务ID");
+                throw new BadRequestException("The current task cannot be added as its own sub-task ID");
             }
         }
         resources = quartzJobRepository.save(resources);
@@ -109,7 +109,7 @@ public class QuartzJobServiceImpl implements QuartzJobService {
 
     @Override
     public void updateIsPause(QuartzJob quartzJob) {
-        // 置换暂停状态
+        // Toggle the paused state
         if (quartzJob.getIsPause()) {
             quartzManage.resumeJob(quartzJob);
             quartzJob.setIsPause(false);

@@ -139,7 +139,7 @@ public class JobServiceImpl implements JobService {
     @Transactional(rollbackFor = Exception.class)
     public void delete(Set<Long> ids) {
         jobRepository.deleteAllByIdIn(ids);
-        // 删除缓存
+        // Delete cache
         redisUtils.delByKeys(CacheKey.JOB_ID, ids);
     }
 
@@ -160,12 +160,12 @@ public class JobServiceImpl implements JobService {
     @Override
     public void verification(Set<Long> ids) {
         if(userRepository.countByJobs(ids) > 0){
-            throw new BadRequestException("所选的岗位中存在用户关联，请解除关联再试！");
+            throw new BadRequestException("A selected job is associated with users, please remove the association and try again!");
         }
     }
 
     /**
-     * 删除缓存
+     * Delete cache
      * @param id /
      */
     public void delCaches(Long id){

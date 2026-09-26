@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class JwtUserDto implements UserDetails {
 
-    @ApiModelProperty(value = "用户")
+    @ApiModelProperty(value = "User")
     private final UserDto user;
 
     @ApiModelProperty(value = "角色权限")

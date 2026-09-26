@@ -36,14 +36,14 @@ import vip.eladmin.modules.system.service.MonitorService;
  */
 @RestController
 @RequiredArgsConstructor
-@Api(tags = "系统-服务监控管理")
+@Api(tags = "System - service monitor management")
 @RequestMapping("/api/monitor")
 public class MonitorController {
 
     private final MonitorService serverService;
 
     @GetMapping
-    @ApiOperation("查询服务监控")
+    @ApiOperation("Query service monitor")
     @PreAuthorize("@el.check('monitor:list')")
     @Limit(key = "monitor", period = 60, count = 60, name = "查询服务监控", prefix = "limit", limitType = LimitType.IP)
     public ResponseEntity<ServerMonitorVo> queryMonitor() {

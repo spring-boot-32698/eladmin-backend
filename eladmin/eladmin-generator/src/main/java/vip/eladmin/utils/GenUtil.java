@@ -35,7 +35,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 /**
- * 代码生成
+ * Code Generation
  *
  * @author Zheng Jie
  * @date 2019-01-02
@@ -52,7 +52,7 @@ public class GenUtil {
     public static final String EXTRA = "auto_increment";
 
     /**
-     * 获取后端代码模板名称
+     * Get the back-end code template names
      *
      * @return List
      */
@@ -70,7 +70,7 @@ public class GenUtil {
     }
 
     /**
-     * 获取前端代码模板名称
+     * Get the front-end code template names
      *
      * @return List
      */
@@ -90,7 +90,7 @@ public class GenUtil {
     public static List<Map<String, Object>> preview(List<ColumnInfo> columns, GenConfig genConfig) {
         Map<String, Object> genMap = getGenMap(columns, genConfig);
         List<Map<String, Object>> genList = new ArrayList<>();
-        // 获取后端模板
+        // Get the back-end templates
         List<String> templates = getAdminTemplateNames();
         for (String templateName : templates) {
             Map<String, Object> map = new HashMap<>(2);
@@ -99,7 +99,7 @@ public class GenUtil {
             map.put("name", templateName);
             genList.add(map);
         }
-        // 获取前端模板（单次渲染避免重复开销）
+        // Get the front-end templates
         templates = getFrontTemplateNames();
         for (String templateName : templates) {
             Map<String, Object> map = new HashMap<>(2);
@@ -176,7 +176,7 @@ public class GenUtil {
         }
     }
 
-    // 获取模版数据
+    // Get template data
     private static Map<String, Object> getGenMap(List<ColumnInfo> columnInfos, GenConfig genConfig) {
         GeneratorPaths.validateConfig(genConfig);
         if (columnInfos.stream().filter(column -> PK.equals(column.getKeyType())).count() != 1) {
@@ -188,19 +188,19 @@ public class GenUtil {
         genMap.put("apiAlias", StringUtils.defaultString(genConfig.getApiAlias()));
         // 包名称
         genMap.put("package", genConfig.getPack());
-        // 模块名称
+        // Module name
         genMap.put("moduleName", genConfig.getModuleName());
         // 作者
         genMap.put("author", escapeAuthorComment(genConfig.getAuthor()));
         // 创建日期
         genMap.put("date", LocalDate.now().toString());
-        // 表名
+        // Table name
         genMap.put("tableName", genConfig.getTableName());
-        // 大写开头的类名
+        // Class name starting with an uppercase letter
         String className = StringUtils.toCapitalizeCamelCase(genConfig.getTableName());
-        // 小写开头的类名
+        // Class name starting with a lowercase letter
         String changeClassName = StringUtils.toCamelCase(genConfig.getTableName());
-        // 判断是否去除表前缀
+        // Check whether to remove the table prefix
         if (StringUtils.isNotEmpty(genConfig.getPrefix())) {
             className = StringUtils.toCapitalizeCamelCase(StrUtil.removePrefix(genConfig.getTableName(), genConfig.getPrefix()));
             changeClassName = StringUtils.toCamelCase(StrUtil.removePrefix(genConfig.getTableName(), genConfig.getPrefix()));
@@ -210,33 +210,33 @@ public class GenUtil {
         GeneratorPaths.validateIdentifier(changeClassName, "去表前缀后的接口文件名不合法");
         // 保存类名
         genMap.put("className", className);
-        // 保存小写开头的类名
+        // Save the class name starting with a lowercase letter
         genMap.put("changeClassName", changeClassName);
-        // 存在 Timestamp 字段
+        // Has a Timestamp field
         genMap.put("hasTimestamp", false);
-        // 查询类中存在 Timestamp 字段
+        // The query class has a Timestamp field
         genMap.put("queryHasTimestamp", false);
-        // 存在 BigDecimal 字段
+        // Has a BigDecimal field
         genMap.put("hasBigDecimal", false);
-        // 查询类中存在 BigDecimal 字段
+        // The query class has a BigDecimal field
         genMap.put("queryHasBigDecimal", false);
-        // 是否需要创建查询
+        // Whether a query needs to be created
         genMap.put("hasQuery", false);
-        // 自增主键
+        // Auto-increment primary key
         genMap.put("auto", false);
-        // 存在字典
+        // Has dictionary
         genMap.put("hasDict", false);
-        // 存在日期注解
+        // Has a date annotation
         genMap.put("hasDateAnnotation", false);
-        // 保存字段信息
+        // Save field info
         List<Map<String, Object>> columns = new ArrayList<>();
-        // 保存查询字段的信息
+        // Save the query field info
         List<Map<String, Object>> queryColumns = new ArrayList<>();
-        // 存储字典信息
+        // Store dictionary info
         List<String> dicts = new ArrayList<>();
-        // 存储 between 信息
+        // Store between info
         List<Map<String, Object>> betweens = new ArrayList<>();
-        // 存储不为空的字段信息
+        // Store non-null field info
         List<Map<String, Object>> isNotNullColumns = new ArrayList<>();
 
         for (ColumnInfo column : columnInfos) {
@@ -248,7 +248,7 @@ public class GenUtil {
             listMap.put("remark", StringUtils.defaultString(column.getRemark()));
             // 字段类型
             listMap.put("columnKey", column.getKeyType());
-            // 主键类型
+            // Primary key type
             String colType = ColUtil.cloToJava(column.getColumnType());
             if (colType == null) {
                 throw new BadRequestException("字段 " + columnName + " 的数据库类型不受支持：" + column.getColumnType());
@@ -260,22 +260,22 @@ public class GenUtil {
             GeneratorPaths.validateIdentifier(changeColumnName, "生成的字段名不合法");
             GeneratorPaths.validateIdentifier(capitalColumnName, "生成的字段名不合法");
             if (PK.equals(column.getKeyType())) {
-                // 存储主键类型
+                // Store primary key type
                 genMap.put("pkColumnType", colType);
-                // 存储小写开头的字段名
+                // Store the field name starting with a lowercase letter
                 genMap.put("pkChangeColName", changeColumnName);
-                // 存储大写开头的字段名
+                // Store the field name starting with an uppercase letter
                 genMap.put("pkCapitalColName", capitalColumnName);
             }
-            // 是否存在 Timestamp 类型的字段
+            // Whether a Timestamp field exists
             if (TIMESTAMP.equals(colType)) {
                 genMap.put("hasTimestamp", true);
             }
-            // 是否存在 BigDecimal 类型的字段
+            // Whether a BigDecimal field exists
             if (BIGDECIMAL.equals(colType)) {
                 genMap.put("hasBigDecimal", true);
             }
-            // 主键是否自增
+            // Whether the primary key auto-increments
             if (EXTRA.equals(column.getExtra())) {
                 genMap.put("auto", true);
             }
@@ -287,21 +287,21 @@ public class GenUtil {
                 }
             }
 
-            // 存储字段类型
+            // Store field type
             listMap.put("columnType", colType);
             // 存储字原始段名称
             listMap.put("columnName", columnName);
             // 不为空
             listMap.put("istNotNull", column.getNotNull());
-            // 字段列表显示
+            // Field list display
             listMap.put("columnShow", column.getListShow());
-            // 表单显示
+            // Form display
             listMap.put("formShow", column.getFormShow());
-            // 表单组件类型
+            // Form component type
             listMap.put("formType", StringUtils.isNotBlank(column.getFormType()) ? column.getFormType() : "Input");
-            // 小写开头的字段名称
+            // Field name starting with a lowercase letter
             listMap.put("changeColumnName", changeColumnName);
-            //大写开头的字段名称
+            //Field name starting with an uppercase letter
             listMap.put("capitalColumnName", capitalColumnName);
             // 字典名称
             listMap.put("dictName", dictName);
@@ -310,43 +310,43 @@ public class GenUtil {
             if (StringUtils.isNotBlank(column.getDateAnnotation())) {
                 genMap.put("hasDateAnnotation", true);
             }
-            // 添加非空字段信息
+            // Add non-null field info
             if (column.getNotNull()) {
                 isNotNullColumns.add(listMap);
             }
-            // 判断是否有查询，如有则把查询的字段set进columnQuery
+            // Check whether there is a query; if so, set the query fields into columnQuery
             if (!StringUtils.isBlank(column.getQueryType())) {
-                // 查询类型
+                // Query type
                 listMap.put("queryType", column.getQueryType());
-                // 是否存在查询
+                // Whether a query exists
                 genMap.put("hasQuery", true);
                 if (TIMESTAMP.equals(colType)) {
-                    // 查询中存储 Timestamp 类型
+                    // Store Timestamp type in the query
                     genMap.put("queryHasTimestamp", true);
                 }
                 if (BIGDECIMAL.equals(colType)) {
-                    // 查询中存储 BigDecimal 类型
+                    // Store BigDecimal type in the query
                     genMap.put("queryHasBigDecimal", true);
                 }
                 if ("between".equalsIgnoreCase(column.getQueryType())) {
                     betweens.add(listMap);
                 } else {
-                    // 添加到查询列表中
+                    // Add to the query list
                     queryColumns.add(listMap);
                 }
             }
-            // 添加到字段列表中
+            // Add to the field list
             columns.add(listMap);
         }
-        // 保存字段列表
+        // Save field list
         genMap.put("columns", columns);
-        // 保存查询列表
+        // Save query list
         genMap.put("queryColumns", queryColumns);
-        // 保存字段列表
+        // Save field list
         genMap.put("dicts", dicts);
-        // 保存查询列表
+        // Save query list
         genMap.put("betweens", betweens);
-        // 保存非空字段信息
+        // Save non-null field info
         genMap.put("isNotNullColumns", isNotNullColumns);
         return genMap;
     }

@@ -116,7 +116,7 @@ public class SysLogServiceImpl implements SysLogService {
     @Transactional(rollbackFor = Exception.class)
     public void save(String username, String browser, String ip, ProceedingJoinPoint joinPoint, SysLog sysLog) {
         if (sysLog == null) {
-            throw new IllegalArgumentException("Log 不能为 null!");
+            throw new IllegalArgumentException("Log cannot be null!");
         }
         if (joinPoint != null && StringUtils.isBlank(sysLog.getMethod())) {
             populateRequestMetadata(joinPoint, sysLog);
@@ -130,30 +130,30 @@ public class SysLogServiceImpl implements SysLogService {
             sysLog.setUsername(username);
         }
 
-        // 保存
+        // Save
         logRepository.save(sysLog);
     }
 
     /**
-     * 根据方法和传入的参数获取请求参数
+     * Get the request parameters from the method and the passed arguments
      */
     private static JSONObject getParameter(Method method, Object[] args) {
         JSONObject params = new JSONObject();
         Parameter[] parameters = method.getParameters();
         for (int i = 0; i < parameters.length; i++) {
-            // 过滤掉 MultiPartFile
+            // Filter out MultiPartFile
             if (args[i] instanceof MultipartFile) {
                 continue;
             }
-            // 过滤掉 HttpServletResponse
+            // Filter out HttpServletResponse
             if (args[i] instanceof HttpServletResponse) {
                 continue;
             }
-            // 过滤掉 HttpServletRequest
+            // Filter out HttpServletRequest
             if (args[i] instanceof HttpServletRequest) {
                 continue;
             }
-            // 将RequestBody注解修饰的参数作为请求参数
+            // Use the parameters annotated with RequestBody as request parameters
             RequestBody requestBody = parameters[i].getAnnotation(RequestBody.class);
             if (requestBody != null) {
                 // [el-async-1] ERROR o.s.a.i.SimpleAsyncUncaughtExceptionHandler - Unexpected exception occurred invoking async method: public void vip.eladmin.service.impl.SysLogServiceImpl.save(java.lang.String,java.lang.String,java.lang.String,org.aspectj.lang.ProceedingJoinPoint,vip.eladmin.domain.SysLog)

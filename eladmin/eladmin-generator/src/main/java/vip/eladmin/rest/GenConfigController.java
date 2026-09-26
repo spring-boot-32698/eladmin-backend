@@ -46,7 +46,7 @@ public class GenConfigController {
     }
 
     @PutMapping
-    @ApiOperation("修改")
+    @ApiOperation("Edit")
     public ResponseEntity<Object> updateGenConfig(@Validated @RequestBody GenConfig genConfig){
         return new ResponseEntity<>(genConfigService.update(genConfig.getTableName(), genConfig),HttpStatus.OK);
     }

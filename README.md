@@ -1,4 +1,5 @@
-# ELADMIN 后台管理系统 · JPA 版
+<h1 style="text-align: center">ELADMIN Admin System</h1>
+<div style="text-align: center">
 
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg)](https://github.com/elunez/eladmin/blob/master/LICENSE)
 [![Gitee stars](https://gitee.com/elunez/eladmin/badge/star.svg?theme=white)](https://gitee.com/elunez/eladmin)
@@ -7,73 +8,120 @@
 
 ELADMIN 是一个前后端分离的后台管理系统，使用 Spring Boot 2.7.18、Spring Data JPA、Spring Security、JWT、Redis 和 Vue 2。前后端源码和数据库初始化脚本位于同一仓库。
 
-- 本版源码 [GitHub](https://github.com/elunez/eladmin) · [Gitee](https://gitee.com/elunez/eladmin)
-- MyBatis-Plus 版源码 [GitHub](https://github.com/elunez/eladmin-mp) · [Gitee](https://gitee.com/elunez/eladmin-mp)
-- [开发文档](https://eladmin.vip) · [在线演示（MyBatis-Plus 版）](https://eladmin.vip/demo/)
+#### Project overview
+A front-end/back-end separated admin system based on Spring Boot 2.7.18, Spring Boot JPA, JWT, Spring Security, Redis and Vue
 
-在线演示账号为 `admin`，密码为 `123456`。
+A mybatis-plus based version is now released, project URL:[https://github.com/elunez/eladmin-mp](https://github.com/elunez/eladmin-mp), [https://gitee.com/elunez/eladmin-mp](https://gitee.com/elunez/eladmin-mp). 
 
-## 快速开始
+**Development docs:**  [https://eladmin.vip](https://eladmin.vip)
 
-1. 准备 JDK 8、Maven、MySQL 和 Redis。导入 [eladmin.sql](sql/eladmin.sql) 初始化数据库，启用 Quartz 集群时再导入 [quartz.sql](sql/quartz.sql)。
-2. 在 IDE 中打开 [eladmin/pom.xml](eladmin/pom.xml)。默认启用 `dev` 环境，在 [application-dev.yml](eladmin/eladmin-system/src/main/resources/config/application-dev.yml) 和 [application.yml](eladmin/eladmin-system/src/main/resources/config/application.yml) 中配置 MySQL 和 Redis，再运行 `eladmin-system` 的 [AppRun](eladmin/eladmin-system/src/main/java/vip/eladmin/AppRun.java)。后端默认端口为 `8000`。
-3. 从仓库根目录进入 `eladmin-web`，安装依赖并启动前端。默认访问 `http://localhost:8013`。Node.js 版本和生产构建命令见[前端说明](eladmin-web/README.md)。
+**Demo URL:**  [https://eladmin.vip/demo](https://eladmin.vip/demo)
 
-   ```bash
-   cd eladmin-web
-   npm install
-   npm run dev
-   ```
+**Account password:** `admin / 123456`
 
-## 目录结构
+#### Project source
 
-| 路径 | 用途 |
-| --- | --- |
-| [eladmin/](eladmin/README.md) | Maven 后端项目，包含系统、公共、日志、工具和代码生成模块 |
-| [eladmin-web/](eladmin-web/README.md) | Vue 前端 |
-| [sql/](sql/) | MySQL 初始化和 Quartz 集群脚本 |
+|     |   Back-end source code  |   Front-end source code  |
+|---  |--- | --- |
+|  github   |  https://github.com/elunez/eladmin   |  https://github.com/elunez/eladmin-web   |
+|  Gitee   |  https://gitee.com/elunez/eladmin   |  https://gitee.com/elunez/eladmin-web   |
 
-## 主要功能
-
-- **系统管理**涵盖用户、角色、部门、岗位、菜单和数据字典。后端按角色生成菜单，支持接口权限和部门数据权限。
-- **认证与监控**支持 JWT 会话、在线用户管理、单账号登录限制和接口限流，并提供操作日志、异常日志、Druid SQL 监控和服务器监控。
-- **开发与运维**提供前后端 CRUD 代码生成、通用表格和字典组件、Quartz 定时任务、远程应用部署。
-- **工具**包括本地存储、S3 兼容对象存储、邮件和支付宝支付。
-
-## 生产环境 JWT 密钥
-
-启用 `prod` 前，设置环境变量 `JWT_BASE64_SECRET`。密钥使用 Base64 编码，解码后至少 64 字节。
-
-```bash
-export JWT_BASE64_SECRET="$(openssl rand -base64 64 | tr -d '\n')"
-```
-
-密钥缺失、仅含空白、Base64 格式不合法或解码后不足 64 字节时，应用会拒绝启动。请安全保存密钥，在重启、容器和同一部署的多实例间复用。更换密钥后，用户需重新登录。`dev` 环境的默认密钥仅供本地开发。
-
-## 生产环境 Druid 监控台
-
-生产环境默认关闭 Druid 监控台。如需开启，设置 `DRUID_STAT_VIEW_ENABLED=true`，同时通过 `DRUID_STAT_VIEW_USERNAME` 和 `DRUID_STAT_VIEW_PASSWORD` 配置登录凭据。启用时缺少任一凭据，应用会拒绝启动。
-
-## 生产环境数据库运维连接目标
-
-生产环境默认禁用「运维管理 → 数据库管理」的连接能力，不影响系统自身数据源。如需启用，请设置环境变量 `JDBC_MAINTENANCE_ALLOWED_TARGETS`（对应 `application-prod.yml` 中的 `maintenance.jdbc.allowed-targets`），多个规则用逗号分隔，支持 `IP:端口`、`CIDR:端口`、`[IPv6]:端口` 和 `域名:端口`（例如 `192.168.10.0/24:3306,db.internal:3306`）。`dev` 环境默认仅放行本机 `127.0.0.1:3306` 和 `localhost:3306`。详细说明见[后端说明](eladmin/README.md#数据库运维连接目标)。
-
-## 项目支持
-
-<a href="https://bwh81.net/aff.php?aff=70876">
-  <img src="https://eladmin.vip/images/banner/bwg.jpeg" width="435" alt="帮瓦工 VPS">
+#### VPS Recommended
+<a href="https://bwh81.net/aff.php?aff=70876" target="_blank">
+<img src="https://eladmin.vip/images/banner/side.jpeg" style="width: 435px;border-radius: 2px;">
 </a>
 
-帮瓦工优惠码为 `BWHCGLUKKB`，折扣为 6.81%。 [VPS 介绍](https://bwhstock.in/)
+Use coupon code: `BWHCGLUKKB`, obtainable 6.81%  discount [View introduction](https://bwhstock.in/)
 
-[项目捐赠](https://eladmin.vip/pages/030101/)
+#### Main features
+- Uses the latest tech stack with rich community resources.
+- Efficient development: the code generator can produce front-end and back-end code with one click
+- Supports data dictionaries for easy management of statuses
+- Supports endpoint rate limiting to prevent malicious requests from overloading the service layer
+- Supports endpoint-level feature permissions and data permissions, with customizable operations
+- Custom permission annotation and anonymous endpoint annotation for quickly intercepting or allowing endpoints
+- Wraps some common front-end components: table data requests, data dictionaries, etc.
+- Unified front-end/back-end exception interception; exceptions are output uniformly to avoid tedious checks
+- Supports online user management and server performance monitoring, and can limit a user to a single login
+- Supports operations management for easily deploying and managing applications on remote servers
 
-## 鸣谢
+####  System functions
+- User management: provides user-related configuration; after adding a user the default password is 123456
+- Role management: assign permissions and menus, and set role data permissions by department
+- Menu management: dynamic menu routing is implemented, configurable from the back end, with multi-level menu support
+- Department management: configure the organization structure, displayed as a tree table
+- Job management: configure the positions of each department
+- Dictionary management: maintain commonly used fixed data, e.g. status, gender
+- System logs: records user operation logs and exception logs so developers can locate and debug problems
+- SQL Monitoring: uses druid to monitor database access performance, default username admin, password 123456
+- Scheduled tasks: integrates Quartz for scheduled tasks and adds task logs, so task status is clear at a glance
+- Code generation: flexibly generate front-end and back-end code, reducing a lot of repetitive work
+- Email tool: send HTML emails together with rich text
+- Amazon S3 cloud storage: supports most object storage on the market that is compatible with the Amazon S3 protocol, such as Qiniu Cloud and Alibaba Cloud
+- Alipay payment: integrates Alipay payment and provides a test account for self-testing
+- Service monitoring: monitor the server load
+- Operations management: deploy your applications with one click
 
-- 前端模板 [PanJiaChen](https://github.com/PanJiaChen/vue-element-admin)
-- 通用 CRUD 组件 [Moxun](https://github.com/moxun1639)
-- 后端运维功能 [zhy6599](https://gitee.com/zhy6599)
-- 匿名接口与 Redis 限流 [j.yao.SUSE](https://github.com/everhopingandwaiting)
-- 基于注解的通用查询 [d15801543974](https://github.com/d15801543974)
+#### Project structure
+The project is developed in modules by function, structured as follows
 
-QQ 交流群 `891137268`、`947578238`、`659622532`
+- `eladmin-common` Common module of the system; various utility classes and shared configuration live in this module
+
+- `eladmin-system` Core system module and project entry module, and the module that is finally packaged and deployed
+
+- `eladmin-logging` Logging module of the system; other modules that need to record logs must import this module
+
+- `eladmin-tools` Third-party tools module, including: email, Amazon S3 cloud storage, local storage, Alipay
+
+- `eladmin-generator` Code generation module of the system, supporting generation of front-end and back-end CRUD code
+
+#### Detailed structure
+
+```
+- eladmin-common Common module
+    - annotation Custom annotations of the system
+    - aspect Aspect for the custom annotation
+    - base Provides Entity and DTO base classes and the generic mapstruct mapper
+    - config General project configuration
+        - Web Configure CORS and static resource mapping, Swagger, and the temporary file upload path
+        - Redis Configuration, Redisson configuration, Async thread pool configuration
+        - Permission interception config, AuthorityConfig, Druid ad removal config
+    - exception Unified exception handling of the project
+    - utils General system utility classes, listing some commonly used ones
+        - BigDecimaUtils Amount calculation utility class
+        - RequestHolder Request utility class
+        - SecurityUtils Security utility class
+        - StringUtils String utility class
+        - SpringBeanHolder Spring Bean Utility class
+        - RedisUtils Redis Utility class
+        - EncryptUtils Encryption utility class
+        - FileUtil File utility class
+- eladmin-system System core module (application entry point)
+    - sysrunner Process data after the program starts
+	- modules System-related modules(Login authorization, system monitoring, scheduled tasks, system modules, operations modules)
+- eladmin-logging System logging module
+- eladmin-tools System third-party tools module
+    - email Email tool
+    - amazon Amazon S3 cloud storage tool
+    - alipay Alipay payment tool
+    - local-storage Local storage tool
+- eladmin-generator System code generation module
+```
+
+#### Special thanks
+
+- Thanks to [PanJiaChen](https://github.com/PanJiaChen/vue-element-admin) Front-end template provided by a community expert
+
+- Thanks to [Moxun](https://github.com/moxun1639) Generic front-end Curd component provided by a community expert
+
+- Thanks to [zhy6599](https://gitee.com/zhy6599) Back-end operations management features provided by a community expert
+
+- Thanks to [j.yao.SUSE](https://github.com/everhopingandwaiting) Anonymous endpoints and Redis rate limiting provided by a community expert
+
+- Thanks to [d15801543974](https://github.com/d15801543974) Annotation-based generic query approach provided by a community expert
+
+#### Donate
+The project cannot grow without your support, buy the author a coffee☕  [Donate](https://eladmin.vip/pages/030101/)
+
+#### Feedback and discussion
+- QQ Discussion groups: 891137268, 947578238,659622532

@@ -58,13 +58,13 @@ public class GeneratorController {
     @Value("${generator.enabled}")
     private Boolean generatorEnabled;
 
-    @ApiOperation("查询数据库数据")
+    @ApiOperation("Query database data")
     @GetMapping(value = "/tables/all")
     public ResponseEntity<Object> queryAllTables(){
         return new ResponseEntity<>(generatorService.getTables(), HttpStatus.OK);
     }
 
-    @ApiOperation("查询数据库数据")
+    @ApiOperation("Query database data")
     @GetMapping(value = "/tables")
     public ResponseEntity<PageResult<TableInfo>> queryTables(@RequestParam(defaultValue = "") String name,
                                                              @RequestParam(defaultValue = "0")Integer page,
@@ -73,21 +73,21 @@ public class GeneratorController {
         return new ResponseEntity<>(generatorService.getTables(name,startEnd), HttpStatus.OK);
     }
 
-    @ApiOperation("查询字段数据")
+    @ApiOperation("Query field data")
     @GetMapping(value = "/columns")
     public ResponseEntity<PageResult<ColumnInfo>> queryColumns(@RequestParam String tableName){
         List<ColumnInfo> columnInfos = generatorService.getColumns(tableName);
         return new ResponseEntity<>(PageUtil.toPage(columnInfos,columnInfos.size()), HttpStatus.OK);
     }
 
-    @ApiOperation("保存字段数据")
+    @ApiOperation("Save field data")
     @PutMapping
     public ResponseEntity<HttpStatus> saveColumn(@RequestBody List<ColumnInfo> columnInfos){
         generatorService.save(columnInfos);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @ApiOperation("同步字段数据")
+    @ApiOperation("Sync field data")
     @PostMapping(value = "sync")
     public ResponseEntity<HttpStatus> syncColumn(@RequestBody List<String> tables){
         for (String table : tables) {
@@ -115,7 +115,7 @@ public class GeneratorController {
         String tableName = generatorCodeDto.getTableName();
         Integer type = generatorCodeDto.getType();
         if(!generatorEnabled && type == 0){
-            throw new BadRequestException("此环境不允许生成代码，请选择预览或者下载查看！");
+            throw new BadRequestException("Code generation is not allowed in this environment, please choose preview or download to view!");
         }
         switch (type){
             // 生成代码
@@ -126,7 +126,7 @@ public class GeneratorController {
             // 打包
             case 2: generatorService.download(genConfigService.find(tableName), request, response);
                     break;
-            default: throw new BadRequestException("没有这个选项");
+            default: throw new BadRequestException("No such option");
         }
         return new ResponseEntity<>(HttpStatus.OK);
     }

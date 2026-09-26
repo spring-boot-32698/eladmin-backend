@@ -35,10 +35,10 @@ public class JobDto extends BaseDTO implements Serializable {
     @ApiModelProperty(value = "ID")
     private Long id;
 
-    @ApiModelProperty(value = "岗位排序")
+    @ApiModelProperty(value = "Job order")
     private Integer jobSort;
 
-    @ApiModelProperty(value = "名称")
+    @ApiModelProperty(value = "Name")
     private String name;
 
     @ApiModelProperty(value = "岗位编码", example = "hr")

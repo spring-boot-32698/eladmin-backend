@@ -58,13 +58,13 @@ import java.util.concurrent.TimeUnit;
 /**
  * @author Zheng Jie
  * @date 2018-11-23
- * 授权、根据token获取用户详细信息
+ * Authorization, get user details by token
  */
 @Slf4j
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
-@Api(tags = "系统：系统授权接口")
+@Api(tags = "System: system authorization endpoint")
 public class AuthController {
     private final SecurityProperties properties;
     private final RedisUtils redisUtils;
@@ -75,8 +75,8 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
     private final UserDetailsServiceImpl userDetailsService;
 
-    @Log("用户登录")
-    @ApiOperation("登录授权")
+    @Log("User login")
+    @ApiOperation("Login authorization")
     @AnonymousPostMapping(value = "/login")
     public ResponseEntity<Object> login(@Validated @RequestBody AuthUserDto authUser, HttpServletRequest request) throws Exception {
         // 校验验证码键前缀，防止匿名请求删除任意 Redis 键
@@ -92,10 +92,10 @@ public class AuthController {
         // 清除验证码
         redisUtils.del(captchaKey);
         if (StringUtils.isBlank(code)) {
-            throw new BadRequestException("验证码不存在或已过期");
+            throw new BadRequestException("Verification code does not exist or has expired");
         }
         if (StringUtils.isBlank(authUser.getCode()) || !authUser.getCode().equalsIgnoreCase(code)) {
-            throw new BadRequestException("验证码错误");
+            throw new BadRequestException("Wrong verification code");
         }
         // 验证码通过后再解密密码
         if (authUser.getPassword().length() > 4096) {
@@ -104,13 +104,13 @@ public class AuthController {
         String password = RsaUtils.decryptByPrivateKey(RsaProperties.privateKey, authUser.getPassword());
         // 获取用户信息
         JwtUserDto jwtUser = userDetailsService.loadUserByUsername(authUser.getUsername());
-        // 验证用户密码
+        // Validate the user password
         if (!passwordEncoder.matches(password, jwtUser.getPassword())) {
-            throw new BadRequestException("登录密码错误");
+            throw new BadRequestException("Wrong login password");
         }
         Authentication authentication = new UsernamePasswordAuthenticationToken(jwtUser, null, jwtUser.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        // 生成令牌
+        // Generate token
         String token = tokenProvider.createToken(jwtUser);
         // 返回 token 与 用户信息
         Map<String, Object> authInfo = new HashMap<>(2);
@@ -120,13 +120,13 @@ public class AuthController {
             // 踢掉之前已经登录的token
             onlineUserService.kickOutForUsername(jwtUser.getUsername());
         }
-        // 保存在线信息
+        // Save online info
         onlineUserService.save(jwtUser, token, request);
-        // 返回登录信息
+        // Return login info
         return ResponseEntity.ok(authInfo);
     }
 
-    @ApiOperation("获取用户信息")
+    @ApiOperation("Get user info")
     @GetMapping(value = "/info")
     public ResponseEntity<Map<String, Object>> getUserInfo() {
         JwtUserDto jwtUser = (JwtUserDto) SecurityUtils.getCurrentUser();
@@ -153,20 +153,20 @@ public class AuthController {
         return info;
     }
 
-    @ApiOperation("获取验证码")
+    @ApiOperation("Get verification code")
     @AnonymousGetMapping(value = "/code")
     public ResponseEntity<Object> getCode() {
-        // 获取运算的结果
+        // Get the result of the operation
         Captcha captcha = captchaConfig.getCaptcha();
         String uuid = properties.getCodeKey() + IdUtil.simpleUUID();
-        //当验证码类型为 arithmetic时且长度 >= 2 时，captcha.text()的结果有几率为浮点型
+        //When the captcha type is arithmetic and the length >= 2 when,captcha.text() result may be a float
         String captchaValue = captcha.text();
         if (captcha.getCharType() - 1 == LoginCodeEnum.ARITHMETIC.ordinal() && captchaValue.contains(".")) {
             captchaValue = captchaValue.split("\\.")[0];
         }
-        // 保存
+        // Save
         redisUtils.set(uuid, captchaValue, captchaConfig.getExpiration(), TimeUnit.MINUTES);
-        // 验证码信息
+        // Captcha info
         Map<String, Object> imgResult = new HashMap<String, Object>(2) {{
             put("img", captcha.toBase64());
             put("uuid", uuid);
@@ -174,7 +174,7 @@ public class AuthController {
         return ResponseEntity.ok(imgResult);
     }
 
-    @ApiOperation("退出登录")
+    @ApiOperation("Log out")
     @AnonymousDeleteMapping(value = "/logout")
     public ResponseEntity<Object> logout(HttpServletRequest request) {
         onlineUserService.logout(tokenProvider.getToken(request));

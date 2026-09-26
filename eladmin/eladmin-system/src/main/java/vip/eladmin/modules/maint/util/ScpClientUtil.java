@@ -24,8 +24,7 @@ import vip.eladmin.utils.StringUtils;
 import java.io.IOException;
 
 /**
- * 基于 SCP 协议的远程文件传输工具类
- *
+ * Execute Linux commands remotely
  * @author ZhangHouYing
  * @date 2019-08-10 10:06
  */
