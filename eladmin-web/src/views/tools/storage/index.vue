@@ -1,9 +1,9 @@
 <template>
   <el-tabs v-model="activeName" style="padding: 8px 20px 16px;" @tab-click="tabClick">
-    <el-tab-pane label="本地存储" name="first">
+    <el-tab-pane :label="$t('tools.storage.localStorage')" name="first">
       <Local ref="local" />
     </el-tab-pane>
-    <el-tab-pane label="对象存储" name="second">
+    <el-tab-pane :label="$t('common.objectStorage')" name="second">
       <S3 ref="s3" />
     </el-tab-pane>
   </el-tabs>

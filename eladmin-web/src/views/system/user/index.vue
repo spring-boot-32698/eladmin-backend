@@ -6,10 +6,10 @@
         <div class="dept-panel-header">
           <span class="dept-panel-title">
             <el-icon><OfficeBuilding /></el-icon>
-            <span>组织机构</span>
+            <span>{{ $t('system.user.organization') }}</span>
           </span>
           <div class="dept-panel-actions">
-            <el-tooltip content="刷新组织机构" placement="top">
+            <el-tooltip :content="$t('system.user.refreshOrganization')" placement="top">
               <span class="dept-action-icon" @click="refreshDepts"><el-icon><Refresh /></el-icon></span>
             </el-tooltip>
           </div>
@@ -19,7 +19,7 @@
             v-model="deptName"
             clearable
             size="small"
-            placeholder="请输入部门名称"
+            :placeholder="$t('system.user.enterDepartmentName')"
             prefix-icon="Search"
             @input="getDeptDatas"
           />
@@ -40,7 +40,7 @@
                 <el-icon v-if="data.leaf" class="dept-node-leaf"><Document /></el-icon>
                 <el-icon v-else-if="node.expanded" class="dept-node-folder"><FolderOpened /></el-icon>
                 <el-icon v-else class="dept-node-folder"><Folder /></el-icon>
-                <span class="dept-node-label" :title="node.label">{{ node.label }}</span>
+                <span class="dept-node-label" :title="$tv(node.label)">{{ $tv(node.label) }}</span>
               </span>
             </template>
           </el-tree>
@@ -49,7 +49,7 @@
 
       <!-- 折叠分割把手 -->
       <div class="dept-divider">
-        <el-tooltip :content="deptCollapsed ? '展开组织机构' : '收起组织机构'" placement="right">
+        <el-tooltip :content="deptCollapsed ? $t('system.user.expandOrganization') : $t('system.user.collapseOrganization')" placement="right">
           <button
             type="button"
             class="dept-toggle-btn"
@@ -66,24 +66,24 @@
         <div class="head-container">
           <div v-if="crud.props.searchToggle" class="search-bar">
             <div class="search-field">
-              <span class="el-form-item-label">用户搜索</span>
+              <span class="el-form-item-label">{{ $t('system.user.userSearch') }}</span>
               <el-input
                 v-model="query.blurry"
                 clearable
                 size="small"
-                placeholder="输入名称或邮箱搜索"
+                :placeholder="$t('system.user.searchByNameEmail')"
                 style="width: 200px;"
                 class="filter-item"
                 @keyup.enter="crud.toQuery"
               />
             </div>
             <div class="search-field">
-              <span class="el-form-item-label">状态</span>
+              <span class="el-form-item-label">{{ $t('common.status') }}</span>
               <el-select
                 v-model="query.enabled"
                 clearable
                 size="small"
-                placeholder="用户状态"
+                :placeholder="$t('system.user.userStatus')"
                 class="filter-item"
                 style="width: 115px"
                 @change="crud.toQuery"
@@ -97,7 +97,7 @@
               </el-select>
             </div>
             <div class="search-field">
-              <span class="el-form-item-label">创建时间</span>
+              <span class="el-form-item-label">{{ $t('system.user.createdAt') }}</span>
               <date-range-picker v-model="query.createTime" range-separator="-" class="date-item" />
             </div>
             <div class="search-field">
@@ -114,7 +114,7 @@
                 plain
                 icon="Upload"
                 @click="openImportDialog"
-              >导入</el-button>
+              >{{ $t('system.user.import') }}</el-button>
             </template>
             <template #right>
               <el-button
@@ -127,7 +127,7 @@
                 plain
                 icon="RefreshLeft"
                 @click="resetPwd(crud.selections)"
-              >重置密码</el-button>
+              >{{ $t('system.user.resetPassword') }}</el-button>
             </template>
           </crudOperation>
         </div>
@@ -136,27 +136,27 @@
           <el-form ref="form" :model="form" :rules="rules" size="small" :label-width="form.id == null && canAssignInitialRoles ? '72px' : '70px'">
             <el-row :gutter="16" class="dialog-grid-row">
               <el-col :span="12">
-                <el-form-item label="用户名" prop="username">
+                <el-form-item :label="$t('common.username')" prop="username">
                   <el-input v-model="form.username" @keydown="keydown($event)" />
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="电话" prop="phone" label-width="56px">
+                <el-form-item :label="$t('system.user.phone')" prop="phone" label-width="56px">
                   <el-input v-model="form.phone" />
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="昵称" prop="nickName">
+                <el-form-item :label="$t('common.nickname')" prop="nickName">
                   <el-input v-model="form.nickName" @keydown="keydown($event)" />
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="邮箱" prop="email" label-width="56px">
+                <el-form-item :label="$t('system.user.email')" prop="email" label-width="56px">
                   <el-input v-model="form.email" />
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="部门" prop="dept.id">
+                <el-form-item :label="$t('common.department')" prop="dept.id">
                   <el-tree-select
                     :key="deptSelectKey"
                     v-model="form.dept.id"
@@ -171,37 +171,37 @@
                     clearable
                     :disabled="form.id === user.id && !isAdmin"
                     style="width: 100%"
-                    placeholder="选择部门"
+                    :placeholder="$t('system.user.selectDepartment')"
                   />
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="岗位" prop="jobDatas" class="is-required" label-width="56px">
+                <el-form-item :label="$t('common.job')" prop="jobDatas" class="is-required" label-width="56px">
                   <el-select
                     v-model="jobDatas"
                     style="width: 100%"
                     multiple
-                    placeholder="请选择"
+                    :placeholder="$t('common.select')"
                   >
                     <el-option
                       v-for="item in jobs"
                       :key="item.id"
-                      :label="item.name"
+                      :label="$tv(item.name)"
                       :value="item.id"
                     />
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="性别">
+                <el-form-item :label="$t('common.gender')">
                   <el-radio-group v-model="form.gender">
-                    <el-radio value="男">男</el-radio>
-                    <el-radio value="女">女</el-radio>
+                    <el-radio value="男">{{ $t('common.male') }}</el-radio>
+                    <el-radio value="女">{{ $t('common.female') }}</el-radio>
                   </el-radio-group>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
-                <el-form-item label="状态" label-width="56px">
+                <el-form-item :label="$t('common.status')" label-width="56px">
                   <el-radio-group v-model="form.enabled" :disabled="form.id === user.id">
                     <el-radio
                       v-for="item in dict.user_status"
@@ -212,27 +212,27 @@
                 </el-form-item>
               </el-col>
               <el-col v-if="form.id == null && canAssignInitialRoles" :span="24">
-                <el-form-item style="margin-bottom: 0;" label="初始角色">
+                <el-form-item style="margin-bottom: 0;" :label="$t('system.user.initialRoles')">
                   <el-select
                     v-model="roleDatas"
                     style="width: 100%"
                     multiple
                     clearable
-                    placeholder="可选，仅显示当前账号允许分配的角色"
+                    :placeholder="$t('system.user.optionalOnlyRolesCurrentAccount')"
                   >
                     <el-option
                       v-for="item in assignableRoles"
                       :key="item.id"
-                      :label="item.name"
+                      :label="$tv(item.name)"
                       :value="item.id"
                     />
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col v-else-if="form.id != null" :span="24">
-                <el-form-item style="margin-bottom: 0;" label="角色">
+                <el-form-item style="margin-bottom: 0;" :label="$t('common.role')">
                   <span class="role-readonly-tip">
-                    {{ formatRoleNames(form.roles) }}（角色变更请使用独立的“分配角色”操作）
+                    {{ formatRoleNames(form.roles) }}{{ $t('system.user.useSeparateAssignRolesAction') }}
                   </span>
                 </el-form-item>
               </el-col>
@@ -240,8 +240,8 @@
           </el-form>
           <template #footer>
             <div class="dialog-footer">
-              <el-button link @click="crud.cancelCU">取消</el-button>
-              <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+              <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+              <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
             </div>
           </template>
         </el-dialog>
@@ -250,68 +250,72 @@
           v-model="assignDialogVisible"
           append-to-body
           :close-on-click-modal="false"
-          title="分配角色"
+          :title="$t('system.user.assignRoles')"
           width="480px"
         >
           <el-form label-width="72px" size="small">
-            <el-form-item label="目标用户">
+            <el-form-item :label="$t('system.user.targetUser')">
               <span>{{ assignTarget.username }}</span>
               <span v-if="assignTarget.dept && assignTarget.dept.name" class="assign-dept-tag">
-                （{{ assignTarget.dept.name }}）
+                （{{ $tv(assignTarget.dept.name) }}）
               </span>
             </el-form-item>
-            <el-form-item label="分配角色">
+            <el-form-item :label="$t('system.user.assignRoles')">
               <el-select
                 v-model="assignRoleIds"
                 multiple
                 clearable
                 style="width: 100%"
-                placeholder="请选择允许分配的角色"
+                :placeholder="$t('system.user.selectAssignableRoles')"
               >
                 <el-option
                   v-for="item in assignableRoles"
                   :key="item.id"
-                  :label="item.name"
+                  :label="$tv(item.name)"
                   :value="item.id"
                 />
               </el-select>
-              <div class="assign-role-hint">仅显示当前账号允许分配的角色。</div>
+              <div class="assign-role-hint">{{ $t('system.user.onlyRolesCurrentAccountMay') }}</div>
             </el-form-item>
           </el-form>
           <template #footer>
             <div class="dialog-footer">
-              <el-button link @click="assignDialogVisible = false">取消</el-button>
-              <el-button :loading="assignLoading" type="primary" @click="submitAssignRoles">保存</el-button>
+              <el-button link @click="assignDialogVisible = false">{{ $t('common.cancel') }}</el-button>
+              <el-button :loading="assignLoading" type="primary" @click="submitAssignRoles">{{ $t('system.user.save') }}</el-button>
             </div>
           </template>
         </el-dialog>
         <!--表格渲染-->
         <el-table ref="table" v-loading="crud.loading" :data="crud.data" class="user-data-table" style="width: 100%;" @selection-change="crud.selectionChangeHandler">
           <el-table-column :selectable="checkboxT" type="selection" width="48" fixed="left" />
-          <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" fixed="left" />
-          <el-table-column :show-overflow-tooltip="true" prop="username" width="120" label="用户名" fixed="left" />
-          <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="120" label="昵称" />
-          <el-table-column prop="gender" width="60" align="center" label="性别" />
-          <el-table-column :show-overflow-tooltip="true" prop="phone" width="125" label="电话" />
-          <el-table-column :show-overflow-tooltip="true" min-width="190" prop="email" label="邮箱" />
-          <el-table-column :show-overflow-tooltip="true" prop="dept" min-width="100" label="部门">
+          <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" fixed="left" />
+          <el-table-column :show-overflow-tooltip="true" prop="username" width="120" :label="$t('common.username')" fixed="left" />
+          <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="120" :label="$t('common.nickname')" :formatter="$tvCell" />
+          <el-table-column prop="gender" width="70" align="center" :label="$t('common.gender')">
             <template #default="scope">
-              <span>{{ scope.row.dept ? scope.row.dept.name : '-' }}</span>
+              {{ scope.row.gender === '男' ? $t('common.male') : scope.row.gender === '女' ? $t('common.female') : scope.row.gender }}
             </template>
           </el-table-column>
-          <el-table-column width="90" align="center" label="角色">
+          <el-table-column :show-overflow-tooltip="true" prop="phone" width="125" :label="$t('system.user.phone')" />
+          <el-table-column :show-overflow-tooltip="true" min-width="190" prop="email" :label="$t('system.user.email')" />
+          <el-table-column :show-overflow-tooltip="true" prop="dept" min-width="100" :label="$t('common.department')">
+            <template #default="scope">
+              <span>{{ scope.row.dept ? $tv(scope.row.dept.name) : '-' }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column width="90" align="center" :label="$t('common.role')">
             <template #default="scope">
               <el-tooltip
                 v-if="getRoleNames(scope.row.roles).length > 0"
                 :content="formatRoleNames(scope.row.roles)"
                 placement="top"
               >
-                <span class="user-role-count">{{ getRoleNames(scope.row.roles).length }} 个</span>
+                <span class="user-role-count">{{ getRoleNames(scope.row.roles).length }} {{ $t('common.text2') }}</span>
               </el-tooltip>
-              <span v-else class="user-role-empty">未分配</span>
+              <span v-else class="user-role-empty">{{ $t('system.user.unassigned') }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="状态" align="center" width="72" prop="enabled">
+          <el-table-column :label="$t('common.status')" align="center" width="72" prop="enabled">
             <template #default="scope">
               <el-switch
                 v-model="scope.row.enabled"
@@ -321,10 +325,10 @@
               />
             </template>
           </el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="createTime" width="165" label="创建日期" />
+          <el-table-column :show-overflow-tooltip="true" prop="createTime" width="165" :label="$t('common.createdAt')" />
           <el-table-column
             v-if="checkPer(['user:edit','user:del','user:assignRole'])"
-            label="操作"
+            :label="$t('common.actions')"
             width="228"
             align="center"
             fixed="right"
@@ -340,7 +344,7 @@
                   icon="User"
                   class="user-action-btn"
                   @click.stop="openAssignRoleDialog(scope.row)"
-                >分配角色</el-button>
+                >{{ $t('system.user.assignRoles') }}</el-button>
                 <udOperation
                   :data="scope.row"
                   :permission="permission"
@@ -355,16 +359,16 @@
         <pagination />
         <el-dialog
           v-model="showResetPasswords"
-          title="密码重置结果"
+          :title="$t('system.user.passwordResetResult')"
           :close-on-click-modal="false"
           append-to-body
           width="520px"
           @close="resetPasswords = []"
         >
-          <p>新密码仅在此处显示。请分别通过安全渠道告知对应用户。</p>
+          <p>{{ $t('system.user.newPasswordsOnlyShownHere') }}</p>
           <el-table :data="resetPasswords" row-key="username" max-height="350">
-            <el-table-column prop="username" label="用户名" width="150" />
-            <el-table-column prop="password" label="新密码" />
+            <el-table-column prop="username" :label="$t('common.username')" width="150" />
+            <el-table-column prop="password" :label="$t('common.newPassword')" />
           </el-table>
         </el-dialog>
         <import-dialog
@@ -393,6 +397,7 @@ import DateRangePicker from '@/components/DateRangePicker/index.vue'
 import ImportDialog from './ImportDialog.vue'
 import { useUserStore } from '@/store'
 
+import { t as $t, tv } from '@/i18n'
 const defaultForm = {
   id: null,
   username: null,
@@ -409,7 +414,7 @@ export default {
   name: 'User',
   components: { crudOperation, rrOperation, udOperation, pagination, DateRangePicker, ImportDialog },
   cruds() {
-    return CRUD({ title: '用户', url: 'api/users', crudMethod: { ...crudUser }})
+    return CRUD({ title: $t('common.user'), url: 'api/users', crudMethod: { ...crudUser }})
   },
   mixins: [presenter(), header(), form(defaultForm), crud()],
   // 数据字典
@@ -418,9 +423,9 @@ export default {
     // 自定义验证
     const validPhone = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('请输入电话号码'))
+        callback(new Error($t('common.enterPhoneNumber')))
       } else if (!isvalidPhone(value)) {
-        callback(new Error('请输入正确的11位手机号码'))
+        callback(new Error($t('common.enterValid11DigitMobile')))
       } else {
         callback()
       }
@@ -444,7 +449,7 @@ export default {
       deptSelectKey: 0,
       deptTreeProps: {
         value: 'id',
-        label: 'label',
+        label: data => tv(data.label),
         children: 'children',
         isLeaf: 'isLeaf'
       },
@@ -462,34 +467,34 @@ export default {
         resetPwd: ['user:resetPwd']
       },
       enabledTypeOptions: [
-        { key: 'true', display_name: '激活' },
-        { key: 'false', display_name: '锁定' }
+        { key: 'true', display_name: $t('system.user.activate') },
+        { key: 'false', display_name: $t('system.user.lock') }
       ],
       rules: {
         username: [
-          { required: true, message: '请输入用户名', trigger: 'blur' },
-          { min: 2, max: 20, message: '长度在 2 到 20 个字符', trigger: 'blur' }
+          { required: true, message: $t('common.enterUsername'), trigger: 'blur' },
+          { min: 2, max: 20, message: $t('common.lengthMust220Characters'), trigger: 'blur' }
         ],
         nickName: [
-          { required: true, message: '请输入用户昵称', trigger: 'blur' },
-          { min: 2, max: 20, message: '长度在 2 到 20 个字符', trigger: 'blur' }
+          { required: true, message: $t('common.enterNickname'), trigger: 'blur' },
+          { min: 2, max: 20, message: $t('common.lengthMust220Characters'), trigger: 'blur' }
         ],
         email: [
-          { required: true, message: '请输入邮箱地址', trigger: 'blur' },
-          { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
+          { required: true, message: $t('system.user.enterEmailAddress'), trigger: 'blur' },
+          { type: 'email', message: $t('common.enterValidEmailAddress'), trigger: 'blur' }
         ],
         phone: [
           { required: true, trigger: 'blur', validator: validPhone }
         ],
         'dept.id': [
-          { required: true, message: '部门不能为空', trigger: 'blur' }
+          { required: true, message: $t('system.user.departmentRequired'), trigger: 'blur' }
         ],
         jobDatas: [
           {
             validator: (rule, value, callback) => {
               const currentJobs = this.jobDatas
               if (!currentJobs || currentJobs.length === 0) {
-                callback(new Error('请选择至少一个岗位'))
+                callback(new Error($t('system.user.selectAtLeastOneJob')))
               } else {
                 callback()
               }
@@ -524,19 +529,19 @@ export default {
     this.assignDialogVisible = false
   },
   created() {
-    this.crud.msg.add = '新增成功，已使用系统参数配置的初始密码（默认 123456）'
+    this.crud.msg.add = $t('system.user.addedSuccessfullyInitialPasswordFrom')
   },
   methods: {
     getRoleNames(roles) {
       if (!roles || !roles.length) {
         return []
       }
-      return roles.map(item => item.name).filter(Boolean)
+      return roles.map(item => tv(item.name)).filter(Boolean)
     },
     formatRoleNames(roles) {
       const names = this.getRoleNames(roles)
       if (!names.length) {
-        return '未分配'
+        return $t('system.user.unassigned')
       }
       return names.join('、')
     },
@@ -668,13 +673,13 @@ export default {
     },
     // 改变状态
     changeEnabled(data, val) {
-      this.$confirm('此操作将 "' + this.dict.label.user_status[val] + '" ' + data.username + ', 是否继续？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('system.user.confirmStatusChange', { action: this.dict.label.user_status[val], name: data.username }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         crudUser.edit(data).then(() => {
-          this.crud.notify(this.dict.label.user_status[val] + '成功', CRUD.NOTIFICATION_TYPE.SUCCESS)
+          this.crud.notify(this.dict.label.user_status[val] + $t('common.success'), CRUD.NOTIFICATION_TYPE.SUCCESS)
         }).catch(() => {
           data.enabled = !data.enabled
         })
@@ -703,7 +708,7 @@ export default {
       if (this.assignLoading || !this.assignTarget.id) return
       this.assignLoading = true
       crudUser.assignRoles(this.assignTarget.id, this.assignRoleIds).then(() => {
-        this.crud.notify('角色分配成功', CRUD.NOTIFICATION_TYPE.SUCCESS)
+        this.crud.notify($t('system.user.rolesAssignedSuccessfully'), CRUD.NOTIFICATION_TYPE.SUCCESS)
         this.assignDialogVisible = false
         this.crud.refresh()
       }).catch(() => {
@@ -726,9 +731,9 @@ export default {
       this.resetPwdLoading = true
       const route = this.$route
       try {
-        await this.$confirm(`确认重置 ${users.length} 位用户的密码吗？每位用户将获得不同的新密码。`, '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
+        await this.$confirm($t('system.user.resetPasswordsLengthUserS', { length: users.length }), $t('common.notice'), {
+          confirmButtonText: $t('common.ok'),
+          cancelButtonText: $t('common.cancel'),
           type: 'warning'
         })
         const results = await crudUser.resetPwd(users.map(user => user.id))

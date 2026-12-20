@@ -1,5 +1,5 @@
 <template>
-  <div v-loading="initialLoading" element-loading-text="正在采集缓存监控数据..." class="app-container monitor-page">
+  <div v-loading="initialLoading" :element-loading-text="$t('monitor.cache.collectingCacheMonitoringData')" class="app-container monitor-page">
     <div v-if="show" class="monitor-shell">
       <!-- 顶部 Redis 实例概览与采样控制条 -->
       <section class="monitor-panel host-bar">
@@ -10,23 +10,23 @@
               <span class="host-os">Redis {{ serverInfo.version || '-' }}</span>
               <span class="host-chip">{{ modeLabel }}</span>
               <span class="host-chip">{{ roleLabel }}</span>
-              <span v-if="serverInfo.port" class="host-chip">端口 {{ serverInfo.port }}</span>
+              <span v-if="serverInfo.port" class="host-chip">{{ $t('monitor.cache.port') }} {{ serverInfo.port }}</span>
             </div>
             <div class="host-meta-row">
               <span class="meta-item">
-                <span class="meta-label">运行</span>
+                <span class="meta-label">{{ $t('monitor.cache.uptime') }}</span>
                 <span class="meta-val tabular">{{ serverInfo.uptime || '-' }}</span>
               </span>
               <span class="meta-item">
                 <span class="meta-label">AOF</span>
-                <span class="meta-val">{{ serverInfo.aofEnabled ? '已开启' : '未开启' }}</span>
+                <span class="meta-val">{{ serverInfo.aofEnabled ? $t('monitor.cache.enabled') : $t('monitor.cache.disabled') }}</span>
               </span>
               <span class="meta-item">
-                <span class="meta-label">最近 RDB</span>
+                <span class="meta-label">{{ $t('monitor.cache.lastRdb') }}</span>
                 <span class="meta-val">{{ rdbStatusLabel }}</span>
               </span>
               <span class="meta-item">
-                <span class="meta-label">淘汰策略</span>
+                <span class="meta-label">{{ $t('monitor.cache.evictionPolicy') }}</span>
                 <span class="meta-val mono">{{ memoryInfo.policy || '-' }}</span>
               </span>
             </div>
@@ -34,17 +34,17 @@
         </div>
 
         <div class="host-controls">
-          <span class="update-time tabular">更新于 {{ data.time || '--:--:--' }}</span>
+          <span class="update-time tabular">{{ $t('common.updatedAt') }} {{ data.time || '--:--:--' }}</span>
           <el-select
             v-model="pollInterval"
             size="small"
             class="interval-select"
             @change="handleIntervalChange"
           >
-            <el-option :value="3000" label="每 3 秒" />
-            <el-option :value="5000" label="每 5 秒" />
-            <el-option :value="10000" label="每 10 秒" />
-            <el-option :value="0" label="仅手动" />
+            <el-option :value="3000" :label="$t('common.every3s')" />
+            <el-option :value="5000" :label="$t('common.every5s')" />
+            <el-option :value="10000" :label="$t('common.every10s')" />
+            <el-option :value="0" :label="$t('common.manualOnly')" />
           </el-select>
           <el-button
             v-if="pollInterval > 0"
@@ -53,7 +53,7 @@
             :icon="paused ? 'VideoPlay' : 'VideoPause'"
             @click="togglePause"
           >
-            {{ paused ? '继续' : '暂停' }}
+            {{ paused ? $t('common.resume') : $t('common.pause') }}
           </el-button>
           <el-button
             size="small"
@@ -63,7 +63,7 @@
             icon="Refresh"
             @click="handleManualRefresh"
           >
-            刷新
+            {{ $t('common.refresh') }}
           </el-button>
         </div>
       </section>
@@ -74,14 +74,14 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">Redis 内存</span>
+              <span class="kpi-title">{{ $t('monitor.cache.redisMemory') }}</span>
               <span class="health-badge" :class="memoryHealth.cls">{{ memoryHealth.label }}</span>
             </div>
             <div class="kpi-body">
               <div class="kpi-main">
                 <div class="kpi-value tabular">{{ memoryInfo.used || '-' }}</div>
                 <div class="kpi-sub tabular text-ellipsis">
-                  峰值 {{ memoryInfo.peak || '-' }} · 上限 {{ memoryInfo.max || '未限制' }}
+                  {{ $t('monitor.cache.peak') }} {{ memoryInfo.peak || '-' }} {{ $t('monitor.cache.limit') }} {{ memoryInfo.max || $t('monitor.cache.unlimited') }}
                 </div>
               </div>
               <el-progress
@@ -95,7 +95,7 @@
             </div>
             <div class="kpi-foot tabular">
               <span>RSS {{ memoryInfo.rss || '-' }}</span>
-              <span>碎片率 {{ formatDecimal(memoryInfo.fragmentationRatio) }}</span>
+              <span>{{ $t('monitor.cache.fragmentation') }} {{ formatDecimal(memoryInfo.fragmentationRatio) }}</span>
             </div>
           </div>
         </el-col>
@@ -104,20 +104,20 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">瞬时吞吐 (QPS)</span>
-              <span class="health-badge is-ok">实时</span>
+              <span class="kpi-title">{{ $t('monitor.cache.throughputQps') }}</span>
+              <span class="health-badge is-ok">{{ $t('monitor.cache.live') }}</span>
             </div>
             <div class="kpi-body">
               <div class="kpi-main">
                 <div class="kpi-value tabular">
                   {{ formatCount(statsInfo.instantaneousOpsPerSec) }}<span class="kpi-unit">ops/s</span>
                 </div>
-                <div class="kpi-sub tabular">累计命令 {{ formatCount(statsInfo.totalCommandsProcessed) }}</div>
+                <div class="kpi-sub tabular">{{ $t('monitor.cache.totalCommands') }} {{ formatCount(statsInfo.totalCommandsProcessed) }}</div>
               </div>
             </div>
             <div class="kpi-foot tabular">
-              <span>入网 {{ formatDecimal(statsInfo.inputKbps) }} KB/s</span>
-              <span>出网 {{ formatDecimal(statsInfo.outputKbps) }} KB/s</span>
+              <span>{{ $t('monitor.cache.in') }} {{ formatDecimal(statsInfo.inputKbps) }} KB/s</span>
+              <span>{{ $t('monitor.cache.out') }} {{ formatDecimal(statsInfo.outputKbps) }} KB/s</span>
             </div>
           </div>
         </el-col>
@@ -126,7 +126,7 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">缓存命中率</span>
+              <span class="kpi-title">{{ $t('monitor.cache.cacheHitRate') }}</span>
               <span class="health-badge" :class="hitRateHealth.cls">{{ hitRateHealth.label }}</span>
             </div>
             <div class="kpi-body">
@@ -135,7 +135,7 @@
                   {{ hasHitStats ? formatPercent(hitRate) : '--' }}<span v-if="hasHitStats" class="kpi-unit">%</span>
                 </div>
                 <div class="kpi-sub tabular text-ellipsis">
-                  命中 {{ formatCount(statsInfo.keyspaceHits) }} / 未命中 {{ formatCount(statsInfo.keyspaceMisses) }}
+                  {{ $t('monitor.cache.hits') }} {{ formatCount(statsInfo.keyspaceHits) }} {{ $t('monitor.cache.misses') }} {{ formatCount(statsInfo.keyspaceMisses) }}
                 </div>
               </div>
               <el-progress
@@ -148,8 +148,8 @@
               />
             </div>
             <div class="kpi-foot tabular">
-              <span>已过期 {{ formatCount(statsInfo.expiredKeys) }}</span>
-              <span>已淘汰 {{ formatCount(statsInfo.evictedKeys) }}</span>
+              <span>{{ $t('monitor.cache.expired') }} {{ formatCount(statsInfo.expiredKeys) }}</span>
+              <span>{{ $t('monitor.cache.evicted') }} {{ formatCount(statsInfo.evictedKeys) }}</span>
             </div>
           </div>
         </el-col>
@@ -158,9 +158,9 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">当前库 Key 总数</span>
+              <span class="kpi-title">{{ $t('monitor.cache.keysCurrentDb') }}</span>
               <span class="health-badge" :class="(statsInfo.blockedClients || 0) > 0 ? 'is-warn' : 'is-ok'">
-                {{ (statsInfo.blockedClients || 0) > 0 ? `阻塞 ${statsInfo.blockedClients}` : '连接正常' }}
+                {{ (statsInfo.blockedClients || 0) > 0 ? $t('monitor.cache.blockedBlockedClients', { blockedClients: statsInfo.blockedClients }) : $t('monitor.cache.healthy') }}
               </span>
             </div>
             <div class="kpi-body">
@@ -169,13 +169,13 @@
                   {{ formatCount(statsInfo.dbSize) }}<span class="kpi-unit">Keys</span>
                 </div>
                 <div class="kpi-sub tabular">
-                  连接 {{ statsInfo.connectedClients || 0 }} / {{ statsInfo.maxClients || '-' }}
+                  {{ $t('monitor.cache.connections') }} {{ statsInfo.connectedClients || 0 }} / {{ statsInfo.maxClients || '-' }}
                 </div>
               </div>
             </div>
             <div class="kpi-foot tabular">
-              <span>阻塞客户端 {{ statsInfo.blockedClients || 0 }}</span>
-              <span>累计连接 {{ formatCount(statsInfo.totalConnectionsReceived) }}</span>
+              <span>{{ $t('monitor.cache.blockedClients') }} {{ statsInfo.blockedClients || 0 }}</span>
+              <span>{{ $t('monitor.cache.totalConnections') }} {{ formatCount(statsInfo.totalConnectionsReceived) }}</span>
             </div>
           </div>
         </el-col>
@@ -187,8 +187,8 @@
           <div class="monitor-panel chart-card">
             <div class="panel-header">
               <div>
-                <span class="panel-title">实时 QPS 趋势</span>
-                <span class="panel-desc">最近 {{ historyTimestamps.length }} 次采样</span>
+                <span class="panel-title">{{ $t('monitor.cache.liveQpsTrend') }}</span>
+                <span class="panel-desc">{{ $t('common.last') }} {{ historyTimestamps.length }} {{ $t('common.samples') }}</span>
               </div>
               <span class="panel-kpi tabular" :style="{ color: themeColor }">
                 {{ formatCount(statsInfo.instantaneousOpsPerSec) }} ops/s
@@ -202,8 +202,8 @@
           <div class="monitor-panel chart-card">
             <div class="panel-header">
               <div>
-                <span class="panel-title">Redis 内存占用趋势</span>
-                <span class="panel-desc">单位 MB</span>
+                <span class="panel-title">{{ $t('monitor.cache.redisMemoryUsageTrend') }}</span>
+                <span class="panel-desc">{{ $t('monitor.cache.unitMb') }}</span>
               </div>
               <span class="panel-kpi tabular" :style="{ color: '#0d9488' }">
                 {{ memoryInfo.used || '-' }}
@@ -220,8 +220,8 @@
           <div class="monitor-panel detail-card">
             <div class="panel-header">
               <div>
-                <span class="panel-title">高频命令统计</span>
-                <span class="panel-desc">Top {{ commandStats.length }} 调用次数与均耗</span>
+                <span class="panel-title">{{ $t('monitor.cache.topCommands') }}</span>
+                <span class="panel-desc">Top {{ commandStats.length }} {{ $t('monitor.cache.callsAverageLatency') }}</span>
               </div>
             </div>
             <base-chart
@@ -230,7 +230,7 @@
               :option="commandChartOptions"
               height="245px"
             />
-            <div v-else class="empty-hint">暂无命令统计数据</div>
+            <div v-else class="empty-hint">{{ $t('monitor.cache.noCommandStatistics') }}</div>
           </div>
         </el-col>
 
@@ -238,32 +238,32 @@
           <div class="monitor-panel detail-card">
             <div class="panel-header">
               <div>
-                <span class="panel-title">数据库键空间 (Keyspace)</span>
-                <span class="panel-desc">共 {{ keyspaces.length }} 个非空逻辑库</span>
+                <span class="panel-title">{{ $t('monitor.cache.keyspace') }}</span>
+                <span class="panel-desc">{{ $t('common.total') }} {{ keyspaces.length }} {{ $t('monitor.cache.nonEmptyLogicalDbS') }}</span>
               </div>
             </div>
-            <el-table :data="keyspaces" size="small" class="ks-table" empty-text="当前 Redis 无键值数据">
-              <el-table-column prop="db" label="逻辑库" width="84">
+            <el-table :data="keyspaces" size="small" class="ks-table" :empty-text="$t('monitor.cache.redisCurrentlyHasNoKeys')">
+              <el-table-column prop="db" :label="$t('monitor.cache.logicalDb')" width="84">
                 <template #default="scope">
                   <span class="mono">{{ scope.row.db }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="Key 总数" min-width="96">
+              <el-table-column :label="$t('monitor.cache.totalKeys')" min-width="96">
                 <template #default="scope">
                   <span class="tabular">{{ formatCount(scope.row.keys) }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="带过期键" min-width="96">
+              <el-table-column :label="$t('monitor.cache.keysWithTtl')" min-width="96">
                 <template #default="scope">
                   <span class="tabular">{{ formatCount(scope.row.expires) }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="过期占比" width="90">
+              <el-table-column :label="$t('monitor.cache.expiringRatio')" width="90">
                 <template #default="scope">
                   <span class="tabular">{{ calcExpireRatio(scope.row) }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="平均 TTL" min-width="110">
+              <el-table-column :label="$t('monitor.cache.averageTtl')" min-width="110">
                 <template #default="scope">
                   <span class="tabular nowrap">{{ formatTtl(scope.row.avgTtlMs) }}</span>
                 </template>
@@ -277,10 +277,10 @@
     <!-- 首次采集失败兜底 -->
     <div v-else-if="loadError" class="monitor-panel error-state">
       <el-icon class="error-icon"><Warning /></el-icon>
-      <div class="error-title">缓存监控数据采集失败</div>
+      <div class="error-title">{{ $t('monitor.cache.failedCollectCacheMonitoringData') }}</div>
       <div class="error-desc">{{ loadError }}</div>
       <el-button size="small" type="primary" plain icon="Refresh" @click="handleManualRefresh">
-        重新采集
+        {{ $t('common.collectAgain') }}
       </el-button>
     </div>
   </div>
@@ -291,6 +291,7 @@ import BaseChart from '@/components/Echarts/BaseChart.vue'
 import { useSettingsStore } from '@/store/modules/settings'
 import { initData } from '@/api/data'
 
+import { t as $t, localizeServerData } from '@/i18n'
 const MAX_POINTS = 30
 
 function hexToRgba(hex, alpha) {
@@ -353,21 +354,21 @@ export default {
     },
     modeLabel() {
       const modeMap = {
-        standalone: '单机模式',
-        cluster: '集群模式',
-        sentinel: '哨兵模式'
+        standalone: $t('monitor.cache.standalone'),
+        cluster: $t('monitor.cache.cluster'),
+        sentinel: $t('monitor.cache.sentinel')
       }
-      return modeMap[this.serverInfo.mode] || this.serverInfo.mode || '单机模式'
+      return modeMap[this.serverInfo.mode] || this.serverInfo.mode || $t('monitor.cache.standalone')
     },
     roleLabel() {
       const roleMap = {
-        master: '主节点',
-        slave: '从节点'
+        master: $t('monitor.cache.master'),
+        slave: $t('monitor.cache.replica')
       }
-      return roleMap[this.serverInfo.role] || this.serverInfo.role || '主节点'
+      return roleMap[this.serverInfo.role] || this.serverInfo.role || $t('monitor.cache.master')
     },
     rdbStatusLabel() {
-      if (this.serverInfo.rdbLastStatus === 'ok') return '正常'
+      if (this.serverInfo.rdbLastStatus === 'ok') return $t('common.normal2')
       return this.serverInfo.rdbLastStatus || '-'
     },
     memoryUsageRate() {
@@ -375,9 +376,9 @@ export default {
     },
     memoryHealth() {
       const pct = this.memoryUsageRate
-      if (pct >= 80) return { label: '告警', cls: 'is-danger', color: '#ef4444' }
-      if (pct >= 60) return { label: '偏高', cls: 'is-warn', color: '#f59e0b' }
-      return { label: '正常', cls: 'is-ok', color: this.themeColor || '#1677ff' }
+      if (pct >= 80) return { label: $t('common.warning'), cls: 'is-danger', color: '#ef4444' }
+      if (pct >= 60) return { label: $t('common.high'), cls: 'is-warn', color: '#f59e0b' }
+      return { label: $t('common.normal2'), cls: 'is-ok', color: this.themeColor || '#1677ff' }
     },
     hasHitStats() {
       return ((this.statsInfo.keyspaceHits || 0) + (this.statsInfo.keyspaceMisses || 0)) > 0
@@ -386,18 +387,18 @@ export default {
       return this.clampPercent(this.statsInfo.hitRate)
     },
     hitRateHealth() {
-      if (!this.hasHitStats) return { label: '暂无数据', cls: 'is-muted', color: '#cbd5e1' }
+      if (!this.hasHitStats) return { label: $t('monitor.cache.noData'), cls: 'is-muted', color: '#cbd5e1' }
       const pct = this.hitRate
-      if (pct >= 80) return { label: '良好', cls: 'is-ok', color: '#10b981' }
-      if (pct >= 60) return { label: '一般', cls: 'is-warn', color: '#f59e0b' }
-      return { label: '偏低', cls: 'is-danger', color: '#ef4444' }
+      if (pct >= 80) return { label: $t('monitor.cache.good'), cls: 'is-ok', color: '#10b981' }
+      if (pct >= 60) return { label: $t('monitor.cache.fair'), cls: 'is-warn', color: '#f59e0b' }
+      return { label: $t('monitor.cache.low'), cls: 'is-danger', color: '#ef4444' }
     },
     qpsChartOptions() {
       const primary = this.themeColor || '#1677ff'
       return this.buildLineOption('QPS', 'ops/s', this.qpsSeries, primary)
     },
     memoryChartOptions() {
-      return this.buildLineOption('已用内存', 'MB', this.memoryMbSeries, '#0d9488')
+      return this.buildLineOption($t('monitor.cache.usedMemory'), 'MB', this.memoryMbSeries, '#0d9488')
     },
     commandChartOptions() {
       const primary = this.themeColor || '#1677ff'
@@ -420,8 +421,8 @@ export default {
             const item = params[0]
             const usec = item.data && item.data.usecPerCall !== undefined ? item.data.usecPerCall : 0
             return `<div style="margin-bottom:4px;font-weight:600">${item.name}</div>` +
-              `<div style="font-variant-numeric:tabular-nums">调用次数：<strong>${Number(item.value).toLocaleString()}</strong></div>` +
-              `<div style="font-variant-numeric:tabular-nums">平均耗时：<strong>${usec} μs</strong></div>`
+              $t('monitor.cache.callsP0', { p0: Number(item.value).toLocaleString() }) +
+              $t('monitor.cache.avgLatencyUsecS', { usec })
           }
         },
         grid: {
@@ -449,7 +450,7 @@ export default {
           }
         },
         series: [{
-          name: '调用次数',
+          name: $t('monitor.cache.calls'),
           type: 'bar',
           barMaxWidth: 14,
           data: values,
@@ -564,9 +565,9 @@ export default {
       if (this.refreshing) return
       this.clearPollTimer()
       this.refreshing = true
-      initData(this.url, {}).then(res => {
+      initData(this.url, {}).then(localizeServerData).then(res => {
         if (!res || !res.server) {
-          throw new Error('接口返回数据为空，请检查 Redis 与后端服务状态')
+          throw new Error($t('monitor.cache.apiReturnedNoDataCheck'))
         }
         this.data = res
         this.show = true
@@ -574,7 +575,7 @@ export default {
         this.appendHistory(res)
       }).catch(err => {
         if (!this.show) {
-          this.loadError = (err && err.message) ? err.message : '无法获取缓存监控数据，请检查后端服务'
+          this.loadError = (err && err.message) ? err.message : $t('monitor.cache.unableGetCacheMonitoringData')
         }
       }).finally(() => {
         this.initialLoading = false
@@ -662,12 +663,12 @@ export default {
     },
     formatTtl(ms) {
       const val = Number(ms || 0)
-      if (val <= 0) return '永久 / 无'
+      if (val <= 0) return $t('monitor.cache.permanentNone')
       const sec = Math.floor(val / 1000)
-      if (sec < 60) return `${sec} 秒`
-      if (sec < 3600) return `${Math.floor(sec / 60)} 分钟`
-      if (sec < 86400) return `${(sec / 3600).toFixed(1)} 小时`
-      return `${(sec / 86400).toFixed(1)} 天`
+      if (sec < 60) return $t('monitor.cache.secS', { sec })
+      if (sec < 3600) return $t('monitor.cache.p0Min', { p0: Math.floor(sec / 60) })
+      if (sec < 86400) return $t('monitor.cache.p0H', { p0: (sec / 3600).toFixed(1) })
+      return $t('monitor.cache.p0D', { p0: (sec / 86400).toFixed(1) })
     }
   }
 }

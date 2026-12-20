@@ -1,15 +1,15 @@
 <template>
   <div class="drawer-container">
     <div class="drawer-header">
-      <h3 class="drawer-title">界面风格设置</h3>
-      <span class="drawer-close-btn" title="关闭" @click="closeDrawer">
+      <h3 class="drawer-title">{{ $t('layout.settings.interfaceStyleSettings') }}</h3>
+      <span class="drawer-close-btn" :title="$t('common.close')" @click="closeDrawer">
         <el-icon><Close /></el-icon>
       </span>
     </div>
 
     <div class="drawer-body">
       <div class="setting-block">
-        <div class="setting-subtitle">侧边栏主题</div>
+        <div class="setting-subtitle">{{ $t('layout.settings.sidebarTheme') }}</div>
         <div class="side-theme-group">
           <div
             class="side-theme-card"
@@ -22,7 +22,7 @@
                 <span class="thumb-header" />
               </span>
             </div>
-            <span class="theme-label">深色侧栏</span>
+            <span class="theme-label">{{ $t('layout.settings.darkSidebar') }}</span>
             <span v-if="sideTheme === 'theme-dark'" class="theme-check"><el-icon><Check /></el-icon></span>
           </div>
           <div
@@ -36,14 +36,14 @@
                 <span class="thumb-header" />
               </span>
             </div>
-            <span class="theme-label">浅色侧栏</span>
+            <span class="theme-label">{{ $t('layout.settings.lightSidebar') }}</span>
             <span v-if="sideTheme === 'theme-light'" class="theme-check"><el-icon><Check /></el-icon></span>
           </div>
         </div>
       </div>
 
       <div class="setting-block">
-        <div class="setting-subtitle">主题颜色</div>
+        <div class="setting-subtitle">{{ $t('layout.settings.themeColor') }}</div>
         <div class="color-preset-row">
           <span
             v-for="color in presetColors"
@@ -60,37 +60,37 @@
 
       <el-divider />
 
-      <div class="setting-subtitle">界面显示</div>
+      <div class="setting-subtitle">{{ $t('layout.settings.display') }}</div>
 
       <div class="drawer-item">
-        <span>多页签栏</span>
+        <span>{{ $t('layout.settings.tabsBar') }}</span>
         <el-switch v-model="tagsView" class="drawer-switch" />
       </div>
 
       <div class="drawer-item" :class="{ 'is-disabled': !tagsView }">
-        <span>页签图标</span>
+        <span>{{ $t('layout.settings.tabIcons') }}</span>
         <el-switch v-model="tagsIcon" :disabled="!tagsView" class="drawer-switch" />
       </div>
 
       <div class="drawer-item">
-        <span>固定头部</span>
+        <span>{{ $t('layout.settings.fixedHeader') }}</span>
         <el-switch v-model="fixedHeader" class="drawer-switch" />
       </div>
 
       <div class="drawer-item">
-        <span>侧栏 Logo</span>
+        <span>{{ $t('layout.settings.sidebarLogo') }}</span>
         <el-switch v-model="sidebarLogo" class="drawer-switch" />
       </div>
 
       <div class="drawer-item">
-        <span>底部版权</span>
+        <span>{{ $t('layout.settings.footerCopyright') }}</span>
         <el-switch v-model="showFooter" class="drawer-switch" />
       </div>
     </div>
 
     <div class="drawer-footer">
       <el-button size="small" icon="RefreshLeft" class="reset-btn" @click="resetAll">
-        恢复默认设置
+        {{ $t('layout.settings.restoreDefaults') }}
       </el-button>
     </div>
   </div>
@@ -100,6 +100,7 @@
 import ThemePicker from '@/components/ThemePicker/index.vue'
 import { useSettingsStore } from '@/store'
 
+import { t as $t } from '@/i18n'
 export default {
   components: { ThemePicker },
   data() {
@@ -172,7 +173,7 @@ export default {
     },
     resetAll() {
       this.settingsStore.resetSettings()
-      this.$message.success('已恢复默认界面设置')
+      this.$message.success($t('layout.settings.defaultInterfaceSettingsRestored'))
     }
   }
 }

@@ -2,7 +2,7 @@
   <div class="app-container">
     <div class="head-container">
       <div v-if="crud.props.searchToggle">
-        <el-input v-model="query.username" clearable size="small" placeholder="输入用户名称查询" style="width: 200px;" class="filter-item" @keyup.enter="crud.toQuery" />
+        <el-input v-model="query.username" clearable size="small" :placeholder="$t('monitor.online.searchByUsername')" style="width: 200px;" class="filter-item" @keyup.enter="crud.toQuery" />
         <rrOperation />
       </div>
       <crudOperation>
@@ -18,7 +18,7 @@
             :disabled="crud.selections.length === 0"
             @click="doDelete(crud.selections)"
           >
-            强退
+            {{ $t('monitor.online.kickOut') }}
           </el-button>
         </template>
       </crudOperation>
@@ -26,16 +26,16 @@
     <!--表格渲染-->
     <el-table ref="table" v-loading="crud.loading" :data="crud.data" style="width: 100%;" @selection-change="crud.selectionChangeHandler">
       <el-table-column type="selection" width="48" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
-      <el-table-column :show-overflow-tooltip="true" prop="sessionId" :formatter="formatSessionId" min-width="180" label="会话编号" />
-      <el-table-column :show-overflow-tooltip="true" prop="userName" width="90" label="用户名" />
-      <el-table-column :show-overflow-tooltip="true" prop="nickName" width="90" label="用户昵称" />
-      <el-table-column :show-overflow-tooltip="true" prop="dept" min-width="80" label="部门" />
-      <el-table-column :show-overflow-tooltip="true" prop="ip" width="120" label="登录IP" />
-      <el-table-column :show-overflow-tooltip="true" prop="address" min-width="80" label="登录地点" />
-      <el-table-column :show-overflow-tooltip="true" prop="browser" width="185" label="浏览器" />
-      <el-table-column :show-overflow-tooltip="true" prop="loginTime" width="165" label="登录时间" />
-      <el-table-column v-if="checkPer(['online:del'])" label="操作" width="80" align="center" fixed="right">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" />
+      <el-table-column :show-overflow-tooltip="true" prop="sessionId" :formatter="formatSessionId" min-width="180" :label="$t('monitor.online.sessionId')" />
+      <el-table-column :show-overflow-tooltip="true" prop="userName" width="90" :label="$t('common.username')" />
+      <el-table-column :show-overflow-tooltip="true" prop="nickName" width="90" :label="$t('monitor.online.nickname')" />
+      <el-table-column :show-overflow-tooltip="true" prop="dept" min-width="80" :label="$t('common.department')" />
+      <el-table-column :show-overflow-tooltip="true" prop="ip" width="120" :label="$t('common.loginIp')" />
+      <el-table-column :show-overflow-tooltip="true" prop="address" min-width="80" :label="$t('common.loginLocation')" />
+      <el-table-column :show-overflow-tooltip="true" prop="browser" width="185" :label="$t('common.browser')" />
+      <el-table-column :show-overflow-tooltip="true" prop="loginTime" width="165" :label="$t('common.loginTime')" />
+      <el-table-column v-if="checkPer(['online:del'])" :label="$t('common.actions')" width="80" align="center" fixed="right">
         <template #default="scope">
           <el-popover
             :ref="el => setPopoverRef(scope.$index, el)"
@@ -45,14 +45,14 @@
           >
             <div class="confirm-popover-body">
               <el-icon class="confirm-popover-icon"><WarningFilled /></el-icon>
-              <span class="confirm-popover-msg">确定强制退出该用户吗？</span>
+              <span class="confirm-popover-msg">{{ $t('monitor.online.sureWantForceUserLog') }}</span>
             </div>
             <div class="confirm-popover-actions">
-              <el-button size="small" @click="closePopover(scope.$index)">取消</el-button>
-              <el-button :loading="delLoading" type="primary" size="small" @click="delMethod(scope.row.sessionId, scope.$index)">确定</el-button>
+              <el-button size="small" @click="closePopover(scope.$index)">{{ $t('common.cancel') }}</el-button>
+              <el-button :loading="delLoading" type="primary" size="small" @click="delMethod(scope.row.sessionId, scope.$index)">{{ $t('common.ok') }}</el-button>
             </div>
             <template #reference>
-              <el-button size="small" link icon="SwitchButton" style="color: #f53f3f;">强退</el-button>
+              <el-button size="small" link icon="SwitchButton" style="color: #f53f3f;">{{ $t('monitor.online.kickOut') }}</el-button>
             </template>
           </el-popover>
         </template>
@@ -70,11 +70,12 @@ import rrOperation from '@crud/RR.operation'
 import crudOperation from '@crud/CRUD.operation'
 import pagination from '@crud/Pagination'
 
+import { t as $t } from '@/i18n'
 export default {
   name: 'OnlineUser',
   components: { pagination, crudOperation, rrOperation },
   cruds() {
-    return CRUD({ url: 'auth/online', title: '在线用户' })
+    return CRUD({ url: 'auth/online', title: $t('monitor.online.onlineUsers') })
   },
   mixins: [presenter(), header(), crud()],
   data() {
@@ -85,7 +86,7 @@ export default {
   },
   created() {
     this.popoverRefs = {}
-    this.crud.msg.del = '强退成功！'
+    this.crud.msg.del = $t('monitor.online.kickedOutSuccessfully')
     this.crud.optShow = {
       add: false,
       edit: false,
@@ -118,9 +119,9 @@ export default {
       else if (typeof pop.doClose === 'function') pop.doClose()
     },
     doDelete(datas) {
-      this.$confirm(`确认强退选中的${datas.length}个用户?`, '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('monitor.online.forceLengthSelectedUserS', { length: datas.length }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.delMethod(datas)

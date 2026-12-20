@@ -23,6 +23,7 @@ import '@wangeditor-next/editor/dist/css/style.css'
 import { upload } from '@/utils/upload'
 import { useApiStore } from '@/store'
 
+import { t as $t } from '@/i18n'
 /**
  * 富文本编辑器组件（基于 WangEditor Next Vue 3 封装，支持 v-model 双向同步与本地图片上传）
  */
@@ -45,7 +46,7 @@ export default {
     return {
       toolbarConfig: {},
       editorConfig: {
-        placeholder: '请输入内容...',
+        placeholder: $t('components.wangEditor.enterContent'),
         MENU_CONF: {
           uploadImage: {
             allowedFileTypes: ['image/*'],
@@ -56,7 +57,7 @@ export default {
                 const url = _this.baseApi + data.url
                 insertFn(url, '', '')
               } catch (err) {
-                const msg = (err && err.response && err.response.data && err.response.data.message) || '图片上传失败'
+                const msg = (err && err.response && err.response.data && err.response.data.message) || $t('components.wangEditor.failedUploadImage')
                 _this.$notify({
                   title: '',
                   message: msg,

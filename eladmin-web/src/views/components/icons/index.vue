@@ -1,7 +1,7 @@
 <template>
   <div class="icons-container">
     <aside>
-      点击下方任意图标即可复制组件使用代码
+      {{ $t('components.icons.clickAnyIconBelowCopy') }}
     </aside>
     <el-tabs type="border-card">
       <el-tab-pane label="SVG Icons">

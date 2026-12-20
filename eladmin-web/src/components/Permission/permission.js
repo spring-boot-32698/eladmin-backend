@@ -2,6 +2,7 @@
  * 自定义按钮权限指令 v-permission，按当前用户菜单权限决定是否移除 DOM 节点（超级管理员默认放行）
  */
 import { useUserStore } from '@/store'
+import { t as $t } from '@/i18n'
 
 export default {
   mounted(el, binding) {
@@ -20,7 +21,7 @@ export default {
         }
       }
     } else {
-      throw new Error(`使用方式： v-permission="['user:add','user:edit']"`)
+      throw new Error($t('components.permission.permission.usageVPermissionUserAdd', {  }))
     }
   }
 }

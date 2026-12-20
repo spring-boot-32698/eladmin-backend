@@ -11,33 +11,35 @@
 
         <notice-bell class="right-menu-item hover-effect" />
 
-        <el-tooltip content="项目文档" effect="dark" placement="bottom">
+        <el-tooltip :content="$t('layout.navbar.documentation')" effect="dark" placement="bottom">
           <Doc class="right-menu-item hover-effect" />
         </el-tooltip>
 
-        <el-tooltip content="全屏缩放" effect="dark" placement="bottom">
+        <el-tooltip :content="$t('layout.navbar.fullScreen')" effect="dark" placement="bottom">
           <screenfull id="screenfull" class="right-menu-item hover-effect" />
         </el-tooltip>
 
         <size-select id="size-select" class="right-menu-item hover-effect" />
       </template>
 
+      <lang-select class="right-menu-item hover-effect" />
+
       <el-dropdown class="avatar-container hover-effect" trigger="click">
         <div class="avatar-wrapper">
           <img :src="user.avatarName ? baseApi + '/avatar/' + user.avatarName : Avatar" class="user-avatar">
-          <span v-if="device !== 'mobile'" class="user-name">{{ user.nickName || user.username || '管理员' }}</span>
+          <span v-if="device !== 'mobile'" class="user-name">{{ $tv(user.nickName) || user.username || $t('layout.navbar.administrator') }}</span>
           <el-icon class="avatar-arrow"><ArrowDown /></el-icon>
         </div>
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item icon="Setting" @click="show = true">
-              布局设置
+              {{ $t('layout.navbar.layoutSettings') }}
             </el-dropdown-item>
             <el-dropdown-item icon="User" @click="$router.push('/user/center')">
-              个人中心
+              {{ $t('common.profile') }}
             </el-dropdown-item>
             <el-dropdown-item divided icon="SwitchButton" @click="open">
-              退出登录
+              {{ $t('layout.navbar.logOut') }}
             </el-dropdown-item>
           </el-dropdown-menu>
         </template>
@@ -55,8 +57,10 @@ import Screenfull from '@/components/Screenfull/index.vue'
 import SizeSelect from '@/components/SizeSelect/index.vue'
 import Search from '@/components/HeaderSearch/index.vue'
 import NoticeBell from '@/components/NoticeBell/index.vue'
+import LangSelect from '@/components/LangSelect/index.vue'
 import Avatar from '@/assets/images/avatar.png'
 
+import { t as $t } from '@/i18n'
 export default {
   components: {
     Breadcrumb,
@@ -65,6 +69,7 @@ export default {
     SizeSelect,
     Search,
     NoticeBell,
+    LangSelect,
     Doc
   },
   data() {
@@ -102,9 +107,9 @@ export default {
       useAppStore().toggleSideBar()
     },
     open() {
-      this.$confirm('确定注销并退出系统吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('layout.navbar.sureWantLogOut'), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.logout()

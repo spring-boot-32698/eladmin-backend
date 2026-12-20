@@ -20,6 +20,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.Date;
+import vip.eladmin.common.i18n.I18nText;
 
 /**
  * Online Users
@@ -37,9 +38,11 @@ public class OnlineUserDto {
     private String userName;
 
     @ApiModelProperty(value = "Nickname")
+    @I18nText(I18nText.Kind.VALUE)
     private String nickName;
 
     @ApiModelProperty(value = "Job")
+    @I18nText(I18nText.Kind.VALUE)
     private String dept;
 
     @ApiModelProperty(value = "Browser")
@@ -49,6 +52,7 @@ public class OnlineUserDto {
     private String ip;
 
     @ApiModelProperty(value = "Address")
+    @I18nText(I18nText.Kind.ADDRESS)
     private String address;
 
     @ApiModelProperty(value = "登录时间")

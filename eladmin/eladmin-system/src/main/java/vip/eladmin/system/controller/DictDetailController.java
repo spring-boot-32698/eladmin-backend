@@ -15,6 +15,7 @@
  */
 package vip.eladmin.system.controller;
 
+import vip.eladmin.common.i18n.I18nUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -68,7 +69,12 @@ public class DictDetailController {
         for (String name : names) {
             String trimmed = name.trim();
             if (!trimmed.isEmpty()) {
-                dictMap.put(trimmed, dictDetailService.getDictByName(trimmed));
+                List<DictDetailDto> details = dictDetailService.getDictByName(trimmed);
+                // labels shown in lists and selects follow the request language; values stay unchanged
+                if (details != null) {
+                    details.forEach(d -> d.setLabel(I18nUtils.data("dict." + trimmed + "." + d.getValue(), d.getLabel())));
+                }
+                dictMap.put(trimmed, details);
             }
         }
         return new ResponseEntity<>(dictMap, HttpStatus.OK);

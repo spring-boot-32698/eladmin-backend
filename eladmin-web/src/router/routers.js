@@ -1,10 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Layout from '@/layout/index.vue'
+import { t as $t } from '@/i18n'
 
 export const constantRouterMap = [
   {
     path: '/login',
-    meta: { title: '登录', noCache: true },
+    meta: { title: $t('router.routers.login'), noCache: true },
     component: () => import('@/views/login.vue'),
     hidden: true
   },
@@ -38,7 +39,7 @@ export const constantRouterMap = [
         path: 'dashboard',
         component: () => import('@/views/home.vue'),
         name: 'Dashboard',
-        meta: { title: '首页', icon: 'index', affix: true }
+        meta: { title: $t('common.home'), icon: 'index', affix: true }
       }
     ]
   },
@@ -52,7 +53,7 @@ export const constantRouterMap = [
         path: 'center',
         component: () => import('@/views/system/user/center.vue'),
         name: '个人中心',
-        meta: { title: '个人中心' }
+        meta: { title: $t('common.profile') }
       }
     ]
   }

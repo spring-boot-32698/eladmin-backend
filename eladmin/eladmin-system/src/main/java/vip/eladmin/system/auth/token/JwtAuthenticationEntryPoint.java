@@ -15,6 +15,7 @@
  */
 package vip.eladmin.system.auth.token;
 
+import vip.eladmin.common.i18n.I18nUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import vip.eladmin.common.exception.ApiError;
@@ -40,7 +41,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setStatus(code);
         response.setContentType("application/json;charset=UTF-8");
         ObjectMapper objectMapper = new ObjectMapper();
-        String jsonResponse = objectMapper.writeValueAsString(ApiError.error(HttpStatus.UNAUTHORIZED.value(), "The login has expired, please log in again"));
+        String jsonResponse = objectMapper.writeValueAsString(ApiError.error(HttpStatus.UNAUTHORIZED.value(), I18nUtils.pick(request, "登录状态已过期，请重新登录", "The login has expired, please log in again")));
         response.getWriter().write(jsonResponse);
     }
 }

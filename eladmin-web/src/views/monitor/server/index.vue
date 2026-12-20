@@ -1,5 +1,5 @@
 <template>
-  <div v-loading="initialLoading" element-loading-text="正在采集服务监控数据..." class="app-container monitor-page">
+  <div v-loading="initialLoading" :element-loading-text="$t('monitor.server.collectingServerMonitoringData')" class="app-container monitor-page">
     <div v-if="show" class="monitor-shell">
       <!-- 顶部主机概览与采样控制条 -->
       <section class="monitor-panel host-bar">
@@ -7,7 +7,7 @@
           <span class="live-dot" :class="{ 'is-active': isAutoPolling }" />
           <div class="host-primary">
             <div class="host-title-row">
-              <span class="host-os">{{ sysInfo.os || '未知系统' }}</span>
+              <span class="host-os">{{ sysInfo.os || $t('monitor.server.unknownOs') }}</span>
               <span v-if="sysInfo.arch" class="host-chip">{{ sysInfo.arch }}</span>
             </div>
             <div class="host-meta-row">
@@ -16,15 +16,15 @@
                 <span class="meta-val tabular">{{ sysInfo.ip || '-' }}</span>
               </span>
               <span class="meta-item">
-                <span class="meta-label">应用运行</span>
+                <span class="meta-label">{{ $t('monitor.server.appUptime') }}</span>
                 <span class="meta-val tabular">{{ sysInfo.day || '-' }}</span>
               </span>
               <span v-if="sysInfo.osUptime" class="meta-item">
-                <span class="meta-label">宿主机运行</span>
+                <span class="meta-label">{{ $t('monitor.server.hostUptime') }}</span>
                 <span class="meta-val tabular">{{ sysInfo.osUptime }}</span>
               </span>
               <span v-if="formattedLoadAverage" class="meta-item">
-                <span class="meta-label">负载 (1/5/15m)</span>
+                <span class="meta-label">{{ $t('monitor.server.load1515m') }}</span>
                 <span class="meta-val tabular">{{ formattedLoadAverage }}</span>
               </span>
             </div>
@@ -32,17 +32,17 @@
         </div>
 
         <div class="host-controls">
-          <span class="update-time tabular">更新于 {{ data.time || '--:--:--' }}</span>
+          <span class="update-time tabular">{{ $t('common.updatedAt') }} {{ data.time || '--:--:--' }}</span>
           <el-select
             v-model="pollInterval"
             size="small"
             class="interval-select"
             @change="handleIntervalChange"
           >
-            <el-option :value="3000" label="每 3 秒" />
-            <el-option :value="5000" label="每 5 秒" />
-            <el-option :value="10000" label="每 10 秒" />
-            <el-option :value="0" label="仅手动" />
+            <el-option :value="3000" :label="$t('common.every3s')" />
+            <el-option :value="5000" :label="$t('common.every5s')" />
+            <el-option :value="10000" :label="$t('common.every10s')" />
+            <el-option :value="0" :label="$t('common.manualOnly')" />
           </el-select>
           <el-button
             v-if="pollInterval > 0"
@@ -51,7 +51,7 @@
             :icon="paused ? 'VideoPlay' : 'VideoPause'"
             @click="togglePause"
           >
-            {{ paused ? '继续' : '暂停' }}
+            {{ paused ? $t('common.resume') : $t('common.pause') }}
           </el-button>
           <el-button
             size="small"
@@ -61,7 +61,7 @@
             icon="Refresh"
             @click="handleManualRefresh"
           >
-            刷新
+            {{ $t('common.refresh') }}
           </el-button>
         </div>
       </section>
@@ -72,7 +72,7 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">CPU 使用率</span>
+              <span class="kpi-title">{{ $t('monitor.server.cpuUsage') }}</span>
               <span class="health-badge" :class="healthLevel(cpuPercent).cls">
                 {{ healthLevel(cpuPercent).label }}
               </span>
@@ -90,7 +90,7 @@
                     </div>
                   </template>
                   <div class="kpi-sub text-ellipsis">
-                    {{ cpuInfo.coreNumber || 0 }} 物理核 / {{ cpuInfo.logicNumber ? `${cpuInfo.logicNumber} 逻辑核` : (cpuInfo.logic || '-') }}
+                    {{ cpuInfo.coreNumber || 0 }} {{ $t('monitor.server.physicalCores') }} {{ cpuInfo.logicNumber ? $t('monitor.server.logicNumberLogicalCores', { logicNumber: cpuInfo.logicNumber }) : (cpuInfo.logic || '-') }}
                   </div>
                 </el-tooltip>
               </div>
@@ -105,12 +105,12 @@
             </div>
             <div class="kpi-foot tabular">
               <template v-if="hasCpuBreakdown">
-                <span>用户 {{ formatPercent(cpuInfo.user) }}%</span>
-                <span>内核 {{ formatPercent(cpuInfo.sys) }}%</span>
+                <span>{{ $t('common.user') }} {{ formatPercent(cpuInfo.user) }}%</span>
+                <span>{{ $t('monitor.server.kernel2') }} {{ formatPercent(cpuInfo.sys) }}%</span>
                 <span>IO {{ formatPercent(cpuInfo.iowait) }}%</span>
               </template>
               <template v-else>
-                <span>空闲 {{ formatPercent(cpuInfo.idle) }}%</span>
+                <span>{{ $t('monitor.server.idle') }} {{ formatPercent(cpuInfo.idle) }}%</span>
                 <span class="text-ellipsis">{{ cpuInfo.name || '-' }}</span>
               </template>
             </div>
@@ -121,7 +121,7 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">系统内存</span>
+              <span class="kpi-title">{{ $t('monitor.server.systemMemory') }}</span>
               <span class="health-badge" :class="healthLevel(memoryPercent).cls">
                 {{ healthLevel(memoryPercent).label }}
               </span>
@@ -141,8 +141,8 @@
               />
             </div>
             <div class="kpi-foot tabular">
-              <span>可用 {{ memoryInfo.available || '-' }}</span>
-              <span>交换区 {{ formatPercent(swapPercent) }}% ({{ swapInfo.used || '0' }})</span>
+              <span>{{ $t('monitor.server.available') }} {{ memoryInfo.available || '-' }}</span>
+              <span>{{ $t('monitor.server.swap2') }} {{ formatPercent(swapPercent) }}% ({{ swapInfo.used || '0' }})</span>
             </div>
           </div>
         </el-col>
@@ -151,11 +151,11 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">JVM 堆内存</span>
+              <span class="kpi-title">{{ $t('monitor.server.jvmHeap') }}</span>
               <span v-if="hasJvm" class="health-badge" :class="healthLevel(jvmHeapPercent).cls">
                 {{ healthLevel(jvmHeapPercent).label }}
               </span>
-              <span v-else class="health-badge is-muted">待重启后端</span>
+              <span v-else class="health-badge is-muted">{{ $t('monitor.server.backendRestartRequired') }}</span>
             </div>
             <div class="kpi-body">
               <div class="kpi-main">
@@ -163,7 +163,7 @@
                   {{ hasJvm ? formatPercent(jvmHeapPercent) : '--' }}<span v-if="hasJvm" class="kpi-unit">%</span>
                 </div>
                 <div class="kpi-sub tabular">
-                  {{ hasJvm ? `${jvmInfo.heapUsed} / ${jvmInfo.heapMax}` : '重启后端后展示 JVM 指标' }}
+                  {{ hasJvm ? `${jvmInfo.heapUsed} / ${jvmInfo.heapMax}` : $t('monitor.server.restartBackendShowJvmMetrics') }}
                 </div>
               </div>
               <el-progress
@@ -177,11 +177,11 @@
             </div>
             <div class="kpi-foot tabular">
               <template v-if="hasJvm">
-                <span>已分配 {{ jvmInfo.heapTotal }}</span>
-                <span>非堆 {{ jvmInfo.nonHeapUsed }}</span>
+                <span>{{ $t('monitor.server.committed2') }} {{ jvmInfo.heapTotal }}</span>
+                <span>{{ $t('monitor.server.nonHeap') }} {{ jvmInfo.nonHeapUsed }}</span>
               </template>
               <template v-else>
-                <span>交换区 {{ swapInfo.used || '-' }} / {{ swapInfo.total || '-' }}</span>
+                <span>{{ $t('monitor.server.swap2') }} {{ swapInfo.used || '-' }} / {{ swapInfo.total || '-' }}</span>
               </template>
             </div>
           </div>
@@ -191,7 +191,7 @@
         <el-col :xs="24" :sm="12" :lg="6">
           <div class="monitor-panel kpi-card">
             <div class="kpi-head">
-              <span class="kpi-title">磁盘使用率</span>
+              <span class="kpi-title">{{ $t('monitor.server.diskUsage') }}</span>
               <span class="health-badge" :class="healthLevel(diskPercent).cls">
                 {{ healthLevel(diskPercent).label }}
               </span>
@@ -211,8 +211,8 @@
               />
             </div>
             <div class="kpi-foot tabular">
-              <span>剩余 {{ diskInfo.available || '-' }}</span>
-              <span>{{ diskPartitions.length }} 个分区</span>
+              <span>{{ $t('monitor.server.free') }} {{ diskInfo.available || '-' }}</span>
+              <span>{{ diskPartitions.length }} {{ $t('monitor.server.partitionS') }}</span>
             </div>
           </div>
         </el-col>
@@ -224,8 +224,8 @@
           <div class="monitor-panel chart-card">
             <div class="panel-header">
               <div>
-                <span class="panel-title">CPU 实时趋势</span>
-                <span class="panel-desc">最近 {{ historyTimestamps.length }} 次采样</span>
+                <span class="panel-title">{{ $t('monitor.server.cpuLiveTrend') }}</span>
+                <span class="panel-desc">{{ $t('common.last') }} {{ historyTimestamps.length }} {{ $t('common.samples') }}</span>
               </div>
               <span class="panel-kpi tabular" :style="{ color: healthColor(cpuPercent) }">
                 {{ formatPercent(cpuPercent) }}%
@@ -239,8 +239,8 @@
           <div class="monitor-panel chart-card">
             <div class="panel-header">
               <div>
-                <span class="panel-title">内存与 JVM 堆趋势</span>
-                <span class="panel-desc">宿主机内存 vs JVM 堆上限占比</span>
+                <span class="panel-title">{{ $t('monitor.server.memoryJvmHeapTrend') }}</span>
+                <span class="panel-desc">{{ $t('monitor.server.hostMemoryVsJvmHeap') }}</span>
               </div>
               <span class="panel-kpi tabular" :style="{ color: healthColor(memoryPercent) }">
                 {{ formatPercent(memoryPercent) }}%
@@ -256,72 +256,72 @@
         <el-col :xs="24" :lg="12">
           <div class="monitor-panel detail-card">
             <div class="panel-header">
-              <span class="panel-title">JVM 运行时与线程 / GC</span>
+              <span class="panel-title">{{ $t('monitor.server.jvmRuntimeThreadsGc') }}</span>
               <span v-if="hasJvm" class="panel-desc tabular">JDK {{ jvmInfo.version }}</span>
             </div>
 
             <div v-if="hasJvm" class="jvm-body">
               <div class="mini-stat-grid">
                 <div class="mini-stat">
-                  <div class="mini-stat-label"><span>线程数</span></div>
+                  <div class="mini-stat-label"><span>{{ $t('monitor.server.threads') }}</span></div>
                   <div class="mini-stat-val tabular">{{ jvmInfo.threadCount }}</div>
                   <div class="mini-stat-sub tabular">
-                    守护 {{ jvmInfo.daemonThreadCount }} · 峰值 {{ jvmInfo.peakThreadCount }}
+                    {{ $t('monitor.server.daemon') }} {{ jvmInfo.daemonThreadCount }} {{ $t('monitor.server.peak') }} {{ jvmInfo.peakThreadCount }}
                   </div>
                 </div>
 
                 <div class="mini-stat">
-                  <div class="mini-stat-label"><span>垃圾回收 (GC)</span></div>
-                  <div class="mini-stat-val tabular">{{ jvmInfo.gcCount }}<span class="mini-stat-unit">次</span></div>
-                  <div class="mini-stat-sub tabular">累计耗时 {{ jvmInfo.gcTimeMs }} ms</div>
+                  <div class="mini-stat-label"><span>{{ $t('monitor.server.garbageCollectionGc') }}</span></div>
+                  <div class="mini-stat-val tabular">{{ jvmInfo.gcCount }}<span class="mini-stat-unit">{{ $t('monitor.server.times2') }}</span></div>
+                  <div class="mini-stat-sub tabular">{{ $t('monitor.server.totalTime') }} {{ jvmInfo.gcTimeMs }} ms</div>
                 </div>
 
                 <div class="mini-stat">
-                  <div class="mini-stat-label"><span>非堆内存</span></div>
+                  <div class="mini-stat-label"><span>{{ $t('monitor.server.nonHeapMemory') }}</span></div>
                   <div class="mini-stat-val tabular">{{ jvmInfo.nonHeapUsed }}</div>
-                  <div class="mini-stat-sub tabular">分配 {{ jvmInfo.nonHeapCommitted }} / {{ jvmInfo.nonHeapMax }}</div>
+                  <div class="mini-stat-sub tabular">{{ $t('monitor.server.committed') }} {{ jvmInfo.nonHeapCommitted }} / {{ jvmInfo.nonHeapMax }}</div>
                 </div>
               </div>
 
               <div v-if="jvmInfo.gcDetails && jvmInfo.gcDetails.length" class="gc-pills">
                 <div v-for="gc in jvmInfo.gcDetails" :key="gc.name" class="gc-pill tabular">
                   <span class="gc-name">{{ gc.name }}</span>
-                  <span class="gc-val">{{ gc.count }} 次 / {{ gc.timeMs }} ms</span>
+                  <span class="gc-val">{{ gc.count }} {{ $t('monitor.server.times') }} {{ gc.timeMs }} ms</span>
                 </div>
               </div>
 
               <div class="kv-grid">
                 <div class="kv-item">
-                  <span class="kv-key">虚拟机</span>
+                  <span class="kv-key">{{ $t('monitor.server.vm') }}</span>
                   <el-tooltip :content="jvmInfo.name" placement="top">
                     <span class="kv-val text-ellipsis">{{ jvmInfo.name || '-' }}</span>
                   </el-tooltip>
                 </div>
                 <div class="kv-item">
-                  <span class="kv-key">启动时间</span>
+                  <span class="kv-key">{{ $t('monitor.server.startTime') }}</span>
                   <span class="kv-val tabular">{{ jvmInfo.startTime || '-' }}</span>
                 </div>
                 <div class="kv-item">
-                  <span class="kv-key">堆分配/上限</span>
+                  <span class="kv-key">{{ $t('monitor.server.heapCommittedMax') }}</span>
                   <span class="kv-val tabular">{{ jvmInfo.heapTotal || '-' }} / {{ jvmInfo.heapMax || '-' }}</span>
                 </div>
                 <div class="kv-item">
-                  <span class="kv-key">堆剩余可用</span>
+                  <span class="kv-key">{{ $t('monitor.server.heapAvailable') }}</span>
                   <span class="kv-val tabular">{{ jvmInfo.heapFree || '-' }}</span>
                 </div>
                 <div class="kv-item">
-                  <span class="kv-key">JVM 运行</span>
+                  <span class="kv-key">{{ $t('monitor.server.jvmUptime') }}</span>
                   <span class="kv-val tabular">{{ jvmInfo.uptime || '-' }}</span>
                 </div>
                 <div class="kv-item">
-                  <span class="kv-key">Swap 交换区</span>
+                  <span class="kv-key">{{ $t('monitor.server.swap') }}</span>
                   <span class="kv-val tabular">{{ swapInfo.used || '-' }} / {{ swapInfo.total || '-' }}</span>
                 </div>
               </div>
             </div>
 
             <div v-else class="empty-hint">
-              当前后端接口暂未返回 JVM 监控字段，重启新版后端服务后即可查看堆内存、线程与 GC 统计。
+              {{ $t('monitor.server.backendApiDoesNotReturn') }}
             </div>
           </div>
         </el-col>
@@ -329,28 +329,28 @@
         <el-col :xs="24" :lg="12">
           <div class="monitor-panel detail-card">
             <div class="panel-header">
-              <span class="panel-title">磁盘分区明细</span>
-              <span class="panel-desc tabular">总容量 {{ diskInfo.total || '-' }} · 已用 {{ diskInfo.used || '-' }}</span>
+              <span class="panel-title">{{ $t('monitor.server.diskPartitions') }}</span>
+              <span class="panel-desc tabular">{{ $t('monitor.server.totalCapacity') }} {{ diskInfo.total || '-' }} {{ $t('monitor.server.used') }} {{ diskInfo.used || '-' }}</span>
             </div>
 
             <el-table :data="diskPartitions" size="small" class="disk-table">
-              <el-table-column prop="mount" label="挂载点" min-width="84" show-overflow-tooltip>
+              <el-table-column prop="mount" :label="$t('monitor.server.mountPoint')" min-width="84" show-overflow-tooltip>
                 <template #default="scope">
                   <span class="mono">{{ scope.row.mount }}</span>
                 </template>
               </el-table-column>
-              <el-table-column prop="type" label="类型" width="66" show-overflow-tooltip />
-              <el-table-column label="已用 / 总量" min-width="156">
+              <el-table-column prop="type" :label="$t('common.type')" width="66" show-overflow-tooltip />
+              <el-table-column :label="$t('monitor.server.usedTotal')" min-width="156">
                 <template #default="scope">
                   <span class="tabular nowrap">{{ scope.row.used }} / {{ scope.row.total }}</span>
                 </template>
               </el-table-column>
-              <el-table-column prop="available" label="可用" width="88">
+              <el-table-column prop="available" :label="$t('monitor.server.available')" width="88">
                 <template #default="scope">
                   <span class="tabular nowrap">{{ scope.row.available }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="使用率" width="124">
+              <el-table-column :label="$t('monitor.server.usage')" width="124">
                 <template #default="scope">
                   <div class="disk-bar-cell">
                     <el-progress
@@ -373,10 +373,10 @@
     <!-- 首次加载失败时的明确兜底提示 -->
     <div v-else-if="loadError" class="monitor-panel error-state">
       <el-icon class="error-icon"><Warning /></el-icon>
-      <div class="error-title">服务监控数据采集失败</div>
+      <div class="error-title">{{ $t('monitor.server.failedCollectServerMonitoringData') }}</div>
       <div class="error-desc">{{ loadError }}</div>
       <el-button size="small" type="primary" plain icon="Refresh" @click="handleManualRefresh">
-        重新采集
+        {{ $t('common.collectAgain') }}
       </el-button>
     </div>
   </div>
@@ -387,6 +387,7 @@ import BaseChart from '@/components/Echarts/BaseChart.vue'
 import { useSettingsStore } from '@/store/modules/settings'
 import { initData } from '@/api/data'
 
+import { t as $t, localizeServerData } from '@/i18n'
 const MAX_POINTS = 30
 
 function hexToRgba(hex, alpha) {
@@ -501,7 +502,7 @@ export default {
       const primary = this.themeColor || '#1677ff'
       const series = [
         {
-          name: '总使用率',
+          name: $t('monitor.server.totalUsage'),
           type: 'line',
           smooth: 0.35,
           showSymbol: this.historyTimestamps.length <= 2,
@@ -527,7 +528,7 @@ export default {
       if (this.hasCpuBreakdown) {
         series.push(
           {
-            name: '用户态',
+            name: $t('monitor.server.user'),
             type: 'line',
             smooth: 0.35,
             showSymbol: false,
@@ -536,7 +537,7 @@ export default {
             itemStyle: { color: '#0d9488' }
           },
           {
-            name: '内核态',
+            name: $t('monitor.server.kernel'),
             type: 'line',
             smooth: 0.35,
             showSymbol: false,
@@ -552,7 +553,7 @@ export default {
       const primary = this.themeColor || '#1677ff'
       const series = [
         {
-          name: '系统内存',
+          name: $t('monitor.server.systemMemory'),
           type: 'line',
           smooth: 0.35,
           showSymbol: this.historyTimestamps.length <= 2,
@@ -577,7 +578,7 @@ export default {
       ]
       if (this.hasJvm) {
         series.push({
-          name: 'JVM 堆内存',
+          name: $t('monitor.server.jvmHeap'),
           type: 'line',
           smooth: 0.35,
           showSymbol: this.historyTimestamps.length <= 2,
@@ -700,9 +701,9 @@ export default {
       if (this.refreshing) return
       this.clearPollTimer()
       this.refreshing = true
-      initData(this.url, {}).then(res => {
+      initData(this.url, {}).then(localizeServerData).then(res => {
         if (!res || !res.sys) {
-          throw new Error('接口返回数据为空，请检查后端服务状态')
+          throw new Error($t('monitor.server.apiReturnedNoDataCheck'))
         }
         this.data = res
         this.show = true
@@ -710,7 +711,7 @@ export default {
         this.appendHistory(res)
       }).catch(err => {
         if (!this.show) {
-          this.loadError = (err && err.message) ? err.message : '无法连接到服务监控接口'
+          this.loadError = (err && err.message) ? err.message : $t('monitor.server.unableConnectServerMonitoringApi')
         }
       }).finally(() => {
         this.initialLoading = false
@@ -792,9 +793,9 @@ export default {
       return this.themeColor || '#1677ff'
     },
     healthLevel(pct) {
-      if (pct >= 80) return { label: '告警', cls: 'is-danger' }
-      if (pct >= 60) return { label: '偏高', cls: 'is-warn' }
-      return { label: '正常', cls: 'is-ok' }
+      if (pct >= 80) return { label: $t('common.warning'), cls: 'is-danger' }
+      if (pct >= 60) return { label: $t('common.high'), cls: 'is-warn' }
+      return { label: $t('common.normal2'), cls: 'is-ok' }
     }
   }
 }

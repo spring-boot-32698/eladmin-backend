@@ -17,6 +17,7 @@
 <script>
 import { calendarShortcuts } from '@/utils/shortcuts'
 
+import { t as $t } from '@/i18n'
 const DEFAULT_RANGE_TIME = [
   new Date(2000, 1, 1, 0, 0, 0),
   new Date(2000, 1, 1, 23, 59, 59)
@@ -56,11 +57,11 @@ export default {
     },
     startPlaceholder: {
       type: String,
-      default: '开始日期'
+      default: $t('components.dateRangePicker.startDate')
     },
     endPlaceholder: {
       type: String,
-      default: '结束日期'
+      default: $t('components.dateRangePicker.endDate')
     }
   },
   emits: ['update:modelValue']

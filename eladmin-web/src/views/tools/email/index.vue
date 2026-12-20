@@ -1,75 +1,75 @@
 <template>
   <el-tabs v-model="activeName" style="padding: 8px 20px 16px;">
-    <el-tab-pane label="邮箱配置" name="first">
+    <el-tab-pane :label="$t('tools.email.emailConfig')" name="first">
       <Config />
     </el-tab-pane>
-    <el-tab-pane label="发送邮件" name="second">
+    <el-tab-pane :label="$t('common.sendEmail')" name="second">
       <Send />
     </el-tab-pane>
-    <el-tab-pane label="使用说明" name="third">
+    <el-tab-pane :label="$t('common.guide')" name="third">
       <div class="email-guide">
         <el-alert
           type="info"
-          title="启用前请先配置加密密钥"
+          :title="$t('tools.email.configureEncryptionKeyBeforeEnabling')"
           :closable="false"
           show-icon
           class="guide-alert"
         >
           <template #default>
             <span class="guide-alert-text">
-              后端进程环境变量须注入 16 字节 Base64 密钥
+              {{ $t('tools.email.backendProcessEnvironmentMustProvide') }}
               <code class="guide-code">SMTP_CREDENTIAL_KEY</code>
-              。保存后 SMTP 密码 / 授权码将通过 AES-GCM 加密入库，后续修改其他配置时留空密码即可沿用原凭据。
+              {{ $t('tools.email.afterSavingSmtpPasswordAuthorization') }}
             </span>
           </template>
         </el-alert>
 
         <div class="guide-section">
-          <div class="guide-title">常见加密方式与端口速查</div>
+          <div class="guide-title">{{ $t('tools.email.encryptionPortQuickReference') }}</div>
           <el-table :data="protocolRows" size="small" border class="guide-table">
-            <el-table-column label="加密方式" width="130">
+            <el-table-column :label="$t('common.encryption')" width="130">
               <template #default="{ row }">
                 <el-tag :type="row.tagType" size="small">{{ row.label }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="常用端口" width="100" align="center">
+            <el-table-column :label="$t('tools.email.commonPort')" width="100" align="center">
               <template #default="{ row }">
                 <code class="guide-code">{{ row.port }}</code>
               </template>
             </el-table-column>
-            <el-table-column prop="providers" label="常见服务商" min-width="240" />
-            <el-table-column prop="remark" label="说明" min-width="230" />
+            <el-table-column prop="providers" :label="$t('tools.email.commonProviders')" min-width="240" />
+            <el-table-column prop="remark" :label="$t('common.description2')" min-width="230" />
           </el-table>
         </div>
 
         <div class="guide-section">
-          <div class="guide-title">配置与发信要点</div>
+          <div class="guide-title">{{ $t('tools.email.configurationSendingNotes') }}</div>
           <div class="guide-card">
             <ul class="guide-list">
               <li>
-                <span class="guide-label">发件人头部：</span>
+                <span class="guide-label">{{ $t('tools.email.senderHeader') }}</span>
                 <span>
-                  「发件人名称」与「发件人邮箱」将自动组合为
-                  <code class="guide-code">名称&lt;邮箱&gt;</code>
-                  作为邮件 <code class="guide-code">From</code> 头部。
+                  {{ $t('tools.email.senderNameSenderEmailCombined') }}
+                  <code class="guide-code">{{ $t('tools.email.nameLtEmailGt') }}</code>
+                  {{ $t('tools.email.asMail') }} <code class="guide-code">From</code> {{ $t('tools.email.header') }}
                 </span>
               </li>
               <li>
-                <span class="guide-label">SMTP 账号：</span>
+                <span class="guide-label">{{ $t('tools.email.smtpAccount') }}</span>
                 <span>
-                  默认留空即可，系统会自动使用<strong>完整发件人邮箱</strong>认证；仅在使用 AWS SES、SendGrid 等独立账号服务时单独填写。
+                  {{ $t('tools.email.leaveEmptyByDefaultSystem') }}<strong>{{ $t('tools.email.fullSenderEmail') }}</strong>{{ $t('tools.email.onlyFillServicesWithSeparate') }}
                 </span>
               </li>
               <li>
-                <span class="guide-label">第三方授权码：</span>
+                <span class="guide-label">{{ $t('tools.email.thirdPartyAuthorizationCode') }}</span>
                 <span>
-                  QQ、163 等邮箱需先在邮箱设置中开启 SMTP 服务，并在「SMTP 密码」中填写生成的<strong>授权码</strong>，而非邮箱网页登录密码。
+                  {{ $t('tools.email.qq163SimilarMailboxesEnable') }}<strong>{{ $t('tools.email.authorizationCode') }}</strong>{{ $t('tools.email.smtpPasswordNotWebmailLogin') }}
                 </span>
               </li>
               <li>
-                <span class="guide-label">多收件人格式：</span>
+                <span class="guide-label">{{ $t('tools.email.multipleRecipients') }}</span>
                 <span>
-                  发信时多个收件地址支持使用英文/中文逗号或分号分隔，系统会自动去重校验（单次最多 50 个收件人）。
+                  {{ $t('tools.email.multipleRecipientAddressesCanSeparated') }}
                 </span>
               </li>
             </ul>
@@ -84,6 +84,7 @@
 import Config from './config'
 import Send from './send'
 
+import { t as $t } from '@/i18n'
 export default {
   name: 'Email',
   components: { Config, Send },
@@ -92,25 +93,25 @@ export default {
       activeName: 'second',
       protocolRows: [
         {
-          label: 'SSL（推荐）',
+          label: $t('tools.email.sslRecommended'),
           tagType: 'success',
           port: '465',
-          providers: 'QQ 邮箱、163 邮箱、阿里云企业邮、腾讯云企业邮',
-          remark: '隐式 SSL/TLS 连接，国内主流邮箱首选'
+          providers: $t('tools.email.qqMail163MailAlibaba'),
+          remark: $t('tools.email.implicitSslTlsConnectionPreferred')
         },
         {
           label: 'STARTTLS',
           tagType: 'primary',
           port: '587',
           providers: 'Gmail、Outlook / Microsoft 365、SendGrid、AWS SES',
-          remark: '明文握手后强制升级 TLS 1.2 / 1.3'
+          remark: $t('tools.email.plaintextHandshakeThenForcedUpgrade')
         },
         {
-          label: '不加密',
+          label: $t('tools.email.none'),
           tagType: 'info',
           port: '25',
-          providers: '内网自建 SMTP 中继',
-          remark: '仅限可信内网环境，公网不建议使用'
+          providers: $t('tools.email.selfHostedSmtpRelayIntranet'),
+          remark: $t('tools.email.onlyTrustedIntranetsNotRecommended')
         }
       ]
     }

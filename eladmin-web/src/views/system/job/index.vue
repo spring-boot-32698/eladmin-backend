@@ -8,15 +8,15 @@
     <!--表格渲染-->
     <el-table ref="table" v-loading="crud.loading" :data="crud.data" style="width: 100%;" @selection-change="crud.selectionChangeHandler">
       <el-table-column type="selection" width="55" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
-      <el-table-column prop="name" label="名称" />
-      <el-table-column :show-overflow-tooltip="true" prop="jobCode" min-width="115" label="岗位编码" />
-      <el-table-column prop="jobSort" label="排序">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" />
+      <el-table-column prop="name" :label="$t('common.name')" :formatter="$tvCell" />
+      <el-table-column :show-overflow-tooltip="true" prop="jobCode" min-width="115" :label="$t('common.jobCode')" />
+      <el-table-column prop="jobSort" :label="$t('common.sort')">
         <template #default="scope">
           {{ scope.row.jobSort }}
         </template>
       </el-table-column>
-      <el-table-column prop="status" label="状态" align="center">
+      <el-table-column prop="status" :label="$t('common.status')" align="center">
         <template #default="scope">
           <el-switch
             v-model="scope.row.enabled"
@@ -26,11 +26,11 @@
           />
         </template>
       </el-table-column>
-      <el-table-column prop="createTime" label="创建日期" />
+      <el-table-column prop="createTime" :label="$t('common.createdAt')" />
       <!--   编辑与删除   -->
       <el-table-column
         v-if="checkPer(['job:edit','job:del'])"
-        label="操作"
+        :label="$t('common.actions')"
         width="130px"
         align="center"
         fixed="right"
@@ -58,12 +58,13 @@ import CRUD, { presenter } from '@crud/crud'
 import crudOperation from '@crud/CRUD.operation'
 import pagination from '@crud/Pagination'
 import udOperation from '@crud/UD.operation'
+import { t as $t } from '@/i18n'
 export default {
   name: 'Job',
   components: { eHeader, eForm, crudOperation, pagination, udOperation },
   cruds() {
     return CRUD({
-      title: '岗位',
+      title: $t('common.job'),
       url: 'api/job',
       sort: ['jobSort,asc', 'id,desc'],
       crudMethod: { ...crudJob }
@@ -84,13 +85,13 @@ export default {
   methods: {
     // 改变状态
     changeEnabled(data, val) {
-      this.$confirm('此操作将 "' + this.dict.label.job_status[val] + '" ' + data.name + '岗位, 是否继续？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('system.job.confirmStatusChange', { action: this.dict.label.job_status[val], name: data.name }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         crudJob.edit(data).then(() => {
-          this.crud.notify(this.dict.label.job_status[val] + '成功', 'success')
+          this.crud.notify(this.dict.label.job_status[val] + $t('common.success'), 'success')
         }).catch(() => {
           data.enabled = !data.enabled
         })

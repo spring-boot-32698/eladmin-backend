@@ -5,9 +5,9 @@
         <div class="preview-header-bar">
           <div class="preview-header-title">
             <el-icon class="title-icon"><DocumentCopy /></el-icon>
-            <span class="title-text">代码预览</span>
+            <span class="title-text">{{ $t('generator.preview.codePreview') }}</span>
             <el-tag size="small" effect="plain" class="table-name-tag">{{ tableName }}</el-tag>
-            <span v-if="files.length" class="file-count">共 {{ files.length }} 个文件</span>
+            <span v-if="files.length" class="file-count">{{ $t('common.total') }} {{ files.length }} {{ $t('generator.preview.fileS') }}</span>
           </div>
           <div class="preview-header-actions">
             <el-button
@@ -17,7 +17,7 @@
               type="primary"
               plain
               @click="copyCurrent($event)"
-            >复制当前代码</el-button>
+            >{{ $t('generator.preview.copyCurrentCode') }}</el-button>
             <el-button
               :loading="downloadLoading"
               icon="Download"
@@ -25,11 +25,11 @@
               type="warning"
               plain
               @click="toDownload"
-            >打包下载</el-button>
+            >{{ $t('common.downloadPackage') }}</el-button>
             <router-link :to="'/sys-tools/generator/config/' + encodeURIComponent(tableName)" class="action-link">
-              <el-button icon="Setting" size="small">编辑配置</el-button>
+              <el-button icon="Setting" size="small">{{ $t('generator.preview.editConfig') }}</el-button>
             </router-link>
-            <el-button icon="Back" size="small" @click="goBack">返回</el-button>
+            <el-button icon="Back" size="small" @click="goBack">{{ $t('generator.preview.back') }}</el-button>
           </div>
         </div>
       </template>
@@ -46,7 +46,7 @@
           <Java :value="item.content" :mode="resolveMode(item.language)" :height="height" />
         </el-tab-pane>
       </el-tabs>
-      <el-empty v-else-if="!loading" description="暂无预览内容" />
+      <el-empty v-else-if="!loading" :description="$t('generator.preview.nothingPreview')" />
     </el-card>
   </div>
 </template>

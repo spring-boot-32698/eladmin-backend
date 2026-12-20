@@ -23,11 +23,11 @@
       </div>
       <div class="error-body">
         <div class="error-code">401</div>
-        <h1 class="error-title">当前账号无权访问此页面</h1>
-        <p class="error-desc">你缺少查看该页面所需的菜单或接口权限，如需开通请联系系统管理员。</p>
+        <h1 class="error-title">{{ $t('features.401.doNotHavePermissionAccess') }}</h1>
+        <p class="error-desc">{{ $t('features.401.missingMenuApiPermissionRequired') }}</p>
         <div class="error-actions">
-          <el-button type="primary" size="small" icon="HomeFilled" @click="goHome">返回首页</el-button>
-          <el-button size="small" icon="Back" @click="goBack">返回上一页</el-button>
+          <el-button type="primary" size="small" icon="HomeFilled" @click="goHome">{{ $t('common.backHome') }}</el-button>
+          <el-button size="small" icon="Back" @click="goBack">{{ $t('common.goBack') }}</el-button>
         </div>
       </div>
     </main>

@@ -1,9 +1,8 @@
 <template>
   <div class="app-container">
     <p class="warn-content">
-      Yaml编辑器 基于
-      <a href="https://github.com/codemirror/CodeMirror" target="_blank">CodeMirror</a>，
-      主题预览地址 <a href="https://codemirror.net/demo/theme.html#idea" target="_blank">Theme</a>
+      {{ $t('components.yamlEdit.yamlEditorBased') }}
+      <a href="https://github.com/codemirror/CodeMirror" target="_blank">CodeMirror</a>{{ $t('components.yamlEdit.themePreview') }} <a href="https://codemirror.net/demo/theme.html#idea" target="_blank">Theme</a>
     </p>
     <Yaml :value="value" :height="height" />
   </div>
@@ -11,13 +10,14 @@
 
 <script>
 import Yaml from '@/components/YamlEdit/index.vue'
+import { t as $t } from '@/i18n'
 export default {
   name: 'YamlEdit',
   components: { Yaml },
   data() {
     return {
       height: document.documentElement.clientHeight - 210 + 'px',
-      value: '# 展示数据，如需更换主题，请在src/components/YamlEdit 目录中搜索原主题名称进行替换\n' +
+      value: $t('components.yamlEdit.sampleDataChangeThemeSearch') +
         '\n' +
         '# ===================================================================\n' +
         '# Spring Boot configuration.\n' +

@@ -4,18 +4,18 @@
     <div class="head-container">
       <div v-if="crud.props.searchToggle">
         <!-- 搜索 -->
-        <el-input v-model="query.blurry" clearable size="small" placeholder="输入标题、权限标识或组件路径搜索" style="width: 260px;" class="filter-item" @keyup.enter="crud.toQuery" />
-        <el-select v-model="query.type" clearable size="small" placeholder="类型" style="width: 105px;" class="filter-item" @change="crud.toQuery">
-          <el-option :value="0" label="目录" />
-          <el-option :value="1" label="菜单" />
-          <el-option :value="2" label="按钮" />
+        <el-input v-model="query.blurry" clearable size="small" :placeholder="$t('system.menu.searchByTitlePermissionComponent')" style="width: 260px;" class="filter-item" @keyup.enter="crud.toQuery" />
+        <el-select v-model="query.type" clearable size="small" :placeholder="$t('common.type')" style="width: 105px;" class="filter-item" @change="crud.toQuery">
+          <el-option :value="0" :label="$t('common.directory')" />
+          <el-option :value="1" :label="$t('common.menu')" />
+          <el-option :value="2" :label="$t('common.button')" />
         </el-select>
         <date-range-picker v-model="query.createTime" class="date-item" />
         <rrOperation />
       </div>
       <el-alert
         v-if="!isAdmin"
-        title="菜单结构与权限标识定义仅超级管理员可维护（当前为只读视角）。"
+        :title="$t('system.menu.menuStructurePermissionDefinitionsCan')"
         type="info"
         show-icon
         :closable="false"
@@ -29,7 +29,7 @@
             plain
             icon="Sort"
             @click="toggleExpandAll"
-          >{{ isExpandAll ? '折叠全部' : '展开全部' }}</el-button>
+          >{{ isExpandAll ? $t('common.collapseAll') : $t('common.expandAll') }}</el-button>
         </template>
       </crudOperation>
     </div>
@@ -38,16 +38,16 @@
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="80px">
         <el-row :gutter="16" style="display: flex; flex-wrap: wrap;">
           <el-col :span="24">
-            <el-form-item label="菜单类型" prop="type">
+            <el-form-item :label="$t('system.menu.menuType')" prop="type">
               <el-radio-group v-model="form.type" size="small" @change="handleTypeOrFrameChange">
-                <el-radio-button :value="0">目录</el-radio-button>
-                <el-radio-button :value="1">菜单</el-radio-button>
-                <el-radio-button :value="2">按钮</el-radio-button>
+                <el-radio-button :value="0">{{ $t('common.directory') }}</el-radio-button>
+                <el-radio-button :value="1">{{ $t('common.menu') }}</el-radio-button>
+                <el-radio-button :value="2">{{ $t('common.button') }}</el-radio-button>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col v-if="form.type !== 2" :span="24">
-            <el-form-item label="菜单图标" prop="icon">
+            <el-form-item :label="$t('system.menu.menuIcon')" prop="icon">
               <el-popover
                 placement="bottom-start"
                 :width="480"
@@ -56,13 +56,13 @@
               >
                 <IconSelect ref="iconSelect" @selected="selected" />
                 <template #reference>
-                  <el-input v-model="form.icon" style="width: 100%;" placeholder="点击选择图标" readonly>
+                  <el-input v-model="form.icon" style="width: 100%;" :placeholder="$t('system.menu.clickChooseIcon')" readonly>
                     <template #prefix>
                       <svg-icon v-if="form.icon" :icon-class="form.icon" class="el-input__icon" style="height: 32px;width: 16px;" />
                       <el-icon v-else class="el-input__icon"><Search /></el-icon>
                     </template>
                     <template v-if="form.icon" #suffix>
-                      <el-icon class="el-input__icon menu-icon-clear" title="清空图标" @click.stop="form.icon = ''"><CircleClose /></el-icon>
+                      <el-icon class="el-input__icon menu-icon-clear" :title="$t('system.menu.clearIcon')" @click.stop="form.icon = ''"><CircleClose /></el-icon>
                     </template>
                   </el-input>
                 </template>
@@ -70,76 +70,76 @@
             </el-form-item>
           </el-col>
           <el-col v-if="form.type !== 2" :span="12">
-            <el-form-item label="外链菜单" prop="iFrame">
+            <el-form-item :label="$t('system.menu.externalLink')" prop="iFrame">
               <el-radio-group v-model="form.iFrame" size="small" @change="handleTypeOrFrameChange">
-                <el-radio-button :value="true">是</el-radio-button>
-                <el-radio-button :value="false">否</el-radio-button>
+                <el-radio-button :value="true">{{ $t('common.yes') }}</el-radio-button>
+                <el-radio-button :value="false">{{ $t('common.no2') }}</el-radio-button>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col v-if="form.type !== 2" :span="12">
-            <el-form-item label="菜单可见" prop="hidden">
+            <el-form-item :label="$t('system.menu.visible2')" prop="hidden">
               <el-radio-group v-model="form.hidden" size="small">
-                <el-radio-button :value="false">是</el-radio-button>
-                <el-radio-button :value="true">否</el-radio-button>
+                <el-radio-button :value="false">{{ $t('common.yes') }}</el-radio-button>
+                <el-radio-button :value="true">{{ $t('common.no2') }}</el-radio-button>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col v-if="form.type === 1 && !form.iFrame" :span="12">
-            <el-form-item label="菜单缓存" prop="cache">
+            <el-form-item :label="$t('system.menu.cache2')" prop="cache">
               <el-radio-group v-model="form.cache" size="small">
-                <el-radio-button :value="true">是</el-radio-button>
-                <el-radio-button :value="false">否</el-radio-button>
+                <el-radio-button :value="true">{{ $t('common.yes') }}</el-radio-button>
+                <el-radio-button :value="false">{{ $t('common.no2') }}</el-radio-button>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col v-if="form.type === 1 && !form.iFrame" :span="12">
-            <el-form-item label="菜单排序" prop="menuSort">
+            <el-form-item :label="$t('system.menu.sort')" prop="menuSort">
               <el-input-number v-model.number="form.menuSort" :min="0" :max="999" controls-position="right" style="width: 100%;" />
             </el-form-item>
           </el-col>
           <el-col :span="form.type === 0 || (form.type === 1 && form.iFrame) ? 24 : 12">
-            <el-form-item :label="form.type === 2 ? '按钮名称' : '菜单标题'" prop="title">
-              <el-input v-model="form.title" :placeholder="form.type === 2 ? '请输入按钮名称' : '请输入菜单标题'" />
+            <el-form-item :label="form.type === 2 ? $t('system.menu.buttonName') : $t('system.menu.menuTitle')" prop="title">
+              <el-input v-model="form.title" :placeholder="form.type === 2 ? $t('system.menu.enterButtonName') : $t('system.menu.enterMenuTitle')" />
             </el-form-item>
           </el-col>
           <el-col v-if="form.type === 2 || (form.type === 1 && !form.iFrame)" :span="12">
-            <el-form-item label="权限标识" prop="permission">
-              <el-input v-model="form.permission" placeholder="例如：user:list" />
+            <el-form-item :label="$t('system.menu.permission')" prop="permission">
+              <el-input v-model="form.permission" :placeholder="$t('system.menu.eGUserList')" />
             </el-form-item>
           </el-col>
           <el-col v-if="form.type !== 2" :span="12">
-            <el-form-item label="路由地址" prop="path">
-              <el-input v-model="form.path" :placeholder="form.iFrame ? '请输入 http:// 或 https:// 链接' : '请输入路由地址'" />
+            <el-form-item :label="$t('system.menu.routePath')" prop="path">
+              <el-input v-model="form.path" :placeholder="form.iFrame ? $t('system.menu.enterHttpHttpsLink') : $t('system.menu.enterRoutePath')" />
             </el-form-item>
           </el-col>
           <el-col v-if="form.type === 0 || (form.type === 1 && form.iFrame) || form.type === 2" :span="12">
-            <el-form-item :label="form.type === 2 ? '按钮排序' : '菜单排序'" prop="menuSort">
+            <el-form-item :label="form.type === 2 ? $t('system.menu.sort2') : $t('system.menu.sort')" prop="menuSort">
               <el-input-number v-model.number="form.menuSort" :min="0" :max="999" controls-position="right" style="width: 100%;" />
             </el-form-item>
           </el-col>
           <el-col v-if="form.type === 1 && !form.iFrame" :span="12">
-            <el-form-item label="组件名称" prop="componentName">
-              <el-input v-model="form.componentName" placeholder="匹配组件内 Name 字段" />
+            <el-form-item :label="$t('system.menu.componentName')" prop="componentName">
+              <el-input v-model="form.componentName" :placeholder="$t('system.menu.matchesNameFieldComponent')" />
             </el-form-item>
           </el-col>
           <el-col v-if="form.type === 1 && !form.iFrame" :span="24">
-            <el-form-item label="组件路径" prop="component">
-              <el-input v-model="form.component" placeholder="例如：system/user/index" />
+            <el-form-item :label="$t('system.menu.componentPath')" prop="component">
+              <el-input v-model="form.component" :placeholder="$t('system.menu.eGSystemUserIndex')" />
             </el-form-item>
           </el-col>
           <el-col :span="form.type === 2 ? 12 : 24">
-            <el-form-item label="上级类目" prop="pid" style="margin-bottom: 0;">
+            <el-form-item :label="$t('system.menu.parent')" prop="pid" style="margin-bottom: 0;">
               <el-tree-select
                 v-model="form.pid"
                 :data="superiorOptions"
-                :props="{ value: 'id', label: 'label', children: 'children' }"
+                :props="{ value: 'id', label: data => $tv(data.label), children: 'children' }"
                 node-key="id"
                 :default-expanded-keys="[0]"
                 check-strictly
                 :clearable="false"
                 style="width: 100%;"
-                placeholder="选择上级类目"
+                :placeholder="$t('common.selectParent')"
               />
             </el-form-item>
           </el-col>
@@ -147,8 +147,8 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -165,57 +165,57 @@
       @selection-change="crud.selectionChangeHandler"
     >
       <el-table-column :selectable="() => isAdmin" type="selection" width="48" />
-      <el-table-column :show-overflow-tooltip="true" label="菜单标题" min-width="180" prop="title" />
-      <el-table-column prop="type" label="类型" width="76" align="center">
+      <el-table-column :show-overflow-tooltip="true" :label="$t('system.menu.menuTitle')" min-width="180" prop="title" :formatter="$tvCell" />
+      <el-table-column prop="type" :label="$t('common.type')" width="76" align="center">
         <template #default="scope">
           <el-tag size="small" :type="getMenuTypeTag(scope.row.type)">
             {{ getMenuTypeLabel(scope.row.type) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="icon" label="图标" align="center" width="64">
+      <el-table-column prop="icon" :label="$t('system.menu.icon')" align="center" width="64">
         <template #default="scope">
           <svg-icon v-if="scope.row.type !== 2 && scope.row.icon" :icon-class="scope.row.icon" />
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column prop="menuSort" width="66" align="center" label="排序">
+      <el-table-column prop="menuSort" width="66" align="center" :label="$t('common.sort')">
         <template #default="scope">
           {{ scope.row.menuSort }}
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="permission" min-width="130" label="权限标识">
+      <el-table-column :show-overflow-tooltip="true" prop="permission" min-width="130" :label="$t('system.menu.permission')">
         <template #default="scope">
           {{ scope.row.permission || '-' }}
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="component" min-width="160" label="组件路径">
+      <el-table-column :show-overflow-tooltip="true" prop="component" min-width="160" :label="$t('system.menu.componentPath')">
         <template #default="scope">
           {{ scope.row.type === 1 && scope.row.component ? scope.row.component : '-' }}
         </template>
       </el-table-column>
-      <el-table-column prop="iFrame" align="center" label="外链" width="68">
+      <el-table-column prop="iFrame" align="center" :label="$t('system.menu.external')" width="68">
         <template #default="scope">
           <span v-if="scope.row.type === 2">-</span>
-          <span v-else>{{ scope.row.iFrame ? '是' : '否' }}</span>
+          <span v-else>{{ scope.row.iFrame ? $t('common.yes') : $t('common.no2') }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="cache" align="center" label="缓存" width="68">
+      <el-table-column prop="cache" align="center" :label="$t('system.menu.cache')" width="68">
         <template #default="scope">
           <span v-if="scope.row.type !== 1 || scope.row.iFrame">-</span>
-          <span v-else>{{ scope.row.cache ? '是' : '否' }}</span>
+          <span v-else>{{ scope.row.cache ? $t('common.yes') : $t('common.no2') }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="hidden" align="center" label="可见" width="72">
+      <el-table-column prop="hidden" align="center" :label="$t('system.menu.visible')" width="72">
         <template #default="scope">
           <span v-if="scope.row.type === 2">-</span>
           <el-tag v-else size="small" :type="scope.row.hidden ? 'info' : 'success'">
-            {{ scope.row.hidden ? '隐藏' : '显示' }}
+            {{ scope.row.hidden ? $t('system.menu.hidden') : $t('system.menu.shown') }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" label="创建日期" width="165" />
-      <el-table-column v-if="isAdmin && checkPer(['menu:add','menu:edit','menu:del'])" label="操作" width="216" align="center" fixed="right">
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" :label="$t('common.createdAt')" width="165" />
+      <el-table-column v-if="isAdmin && checkPer(['menu:add','menu:edit','menu:del'])" :label="$t('common.actions')" width="216" align="center" fixed="right">
         <template #default="scope">
           <div class="menu-row-actions">
             <el-button
@@ -227,11 +227,11 @@
               icon="Plus"
               class="menu-add-child-btn"
               @click.stop="handleAddChild(scope.row)"
-            >新增下级</el-button>
+            >{{ $t('common.addChild') }}</el-button>
             <udOperation
               :data="scope.row"
               :permission="permission"
-              msg="确定删除吗,如果存在下级节点则一并删除，此操作不能撤销！"
+              :msg="$t('common.sureWantDeleteChildNodes')"
             />
           </div>
         </template>
@@ -250,6 +250,7 @@ import udOperation from '@crud/UD.operation.vue'
 import DateRangePicker from '@/components/DateRangePicker/index.vue'
 import { useUserStore } from '@/store'
 
+import { t as $t } from '@/i18n'
 // crud交由presenter持有
 const defaultForm = { id: null, title: null, menuSort: 999, path: null, component: null, componentName: null, iFrame: false, roles: [], pid: 0, icon: null, cache: false, hidden: false, type: 0, permission: null }
 export default {
@@ -257,7 +258,7 @@ export default {
   components: { IconSelect, crudOperation, rrOperation, udOperation, DateRangePicker },
   cruds() {
     return CRUD({
-      title: '菜单',
+      title: $t('common.menu'),
       url: 'api/menus',
       query: { blurry: '', type: null, createTime: null },
       crudMethod: { ...crudMenu }
@@ -284,7 +285,7 @@ export default {
       },
       rules: {
         title: [
-          { required: true, message: '请输入标题或按钮名称', trigger: 'blur' }
+          { required: true, message: $t('system.menu.enterTitleButtonName'), trigger: 'blur' }
         ],
         path: [
           {
@@ -295,11 +296,11 @@ export default {
               }
               const trimmed = value ? value.trim() : ''
               if (!trimmed) {
-                callback(new Error('请输入地址'))
+                callback(new Error($t('system.menu.enterAddress')))
                 return
               }
               if (this.form.iFrame && !/^https?:\/\//i.test(trimmed)) {
-                callback(new Error('外链必须以 http:// 或 https:// 开头'))
+                callback(new Error($t('system.menu.externalLinksMustStartWith')))
                 return
               }
               callback()
@@ -317,7 +318,7 @@ export default {
               }
               const lower = trimmed.toLowerCase()
               if (lower === 'admin' || lower === 'super_admin' || lower.startsWith('role_')) {
-                callback(new Error('权限标识不能使用系统保留值或以 ROLE_ 开头'))
+                callback(new Error($t('system.menu.permissionCannotUseReservedValue')))
                 return
               }
               callback()
@@ -358,7 +359,7 @@ export default {
         })
         return res
       }
-      const root = { id: 0, label: '顶级类目' }
+      const root = { id: 0, label: $t('system.menu.topLevel') }
       const children = filterNodes(this.fullMenuTree)
       if (children.length > 0) {
         root.children = children
@@ -381,12 +382,12 @@ export default {
     },
     getMenuTypeLabel(type) {
       if (type === 0) {
-        return '目录'
+        return $t('common.directory')
       }
       if (type === 1) {
-        return '菜单'
+        return $t('common.menu')
       }
-      return '按钮'
+      return $t('common.button')
     },
     getMenuTypeTag(type) {
       if (type === 0) {

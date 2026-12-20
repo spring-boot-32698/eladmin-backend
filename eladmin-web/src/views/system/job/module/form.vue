@@ -15,18 +15,18 @@
       label-width="80px"
     >
       <el-form-item
-        label="名称"
+        :label="$t('common.name')"
         prop="name"
       >
         <el-input
           v-model="form.name"
         />
       </el-form-item>
-      <el-form-item label="岗位编码" prop="jobCode">
-        <el-input v-model.trim="form.jobCode" maxlength="32" placeholder="例如 hr" />
+      <el-form-item :label="$t('common.jobCode')" prop="jobCode">
+        <el-input v-model.trim="form.jobCode" maxlength="32" :placeholder="$t('system.job.module.form.eGHr')" />
       </el-form-item>
       <el-form-item
-        label="排序"
+        :label="$t('common.sort')"
         prop="jobSort"
       >
         <el-input-number
@@ -39,7 +39,7 @@
       </el-form-item>
       <el-form-item
         v-if="form.pid !== 0"
-        label="状态"
+        :label="$t('common.status')"
         prop="enabled"
       >
         <el-radio
@@ -58,14 +58,14 @@
           link
           @click="crud.cancelCU"
         >
-          取消
+          {{ $t('common.cancel') }}
         </el-button>
         <el-button
           :loading="crud.status.cu === 2"
           type="primary"
           @click="crud.submitCU"
         >
-          确认
+          {{ $t('common.confirm') }}
         </el-button>
       </div>
     </template>
@@ -75,6 +75,7 @@
 <script>
 import { form } from '@crud/crud'
 
+import { t as $t } from '@/i18n'
 const defaultForm = {
   id: null,
   name: '',
@@ -94,13 +95,13 @@ export default {
     return {
       rules: {
         name: [
-          { required: true, message: '请输入名称', trigger: 'blur' }
+          { required: true, message: $t('common.enterName'), trigger: 'blur' }
         ],
         jobCode: [
-          { pattern: /^[A-Za-z][A-Za-z0-9_-]{0,31}$/, message: '以字母开头，最多 32 位，可包含字母、数字、下划线和连字符', trigger: 'blur' }
+          { pattern: /^[A-Za-z][A-Za-z0-9_-]{0,31}$/, message: $t('system.job.module.form.startsWithLetterUp32'), trigger: 'blur' }
         ],
         jobSort: [
-          { required: true, message: '请输入序号', trigger: 'blur', type: 'number' }
+          { required: true, message: $t('common.enterSortNumber'), trigger: 'blur', type: 'number' }
         ]
       }
     }

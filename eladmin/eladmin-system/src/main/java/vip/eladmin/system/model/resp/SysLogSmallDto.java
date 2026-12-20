@@ -19,6 +19,7 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import java.io.Serializable;
 import java.sql.Timestamp;
+import vip.eladmin.common.i18n.I18nText;
 
 /**
  * @author Zheng Jie
@@ -28,6 +29,7 @@ import java.sql.Timestamp;
 public class SysLogSmallDto implements Serializable {
 
     @ApiModelProperty(value = "Description")
+    @I18nText
     private String description;
 
     @ApiModelProperty(value = "Request IP")
@@ -37,6 +39,7 @@ public class SysLogSmallDto implements Serializable {
     private Long time;
 
     @ApiModelProperty(value = "Address")
+    @I18nText(I18nText.Kind.ADDRESS)
     private String address;
 
     @ApiModelProperty(value = "Browser")

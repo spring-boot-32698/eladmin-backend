@@ -5,11 +5,11 @@
         <div class="card-header-bar">
           <div class="card-header-title">
             <el-icon class="title-icon"><Grid /></el-icon>
-            <span class="title-text">代码生成配置</span>
+            <span class="title-text">{{ $t('generator.config.codeGenerationConfig') }}</span>
             <el-tag size="small" effect="plain" class="table-name-tag">{{ tableName }}</el-tag>
           </div>
           <div class="card-header-actions">
-            <el-tooltip effect="dark" content="数据库中表字段变动时同步" placement="top">
+            <el-tooltip effect="dark" :content="$t('generator.config.syncWhenTableColumnsChange')" placement="top">
               <el-button
                 :loading="syncLoading"
                 icon="Refresh"
@@ -17,10 +17,10 @@
                 type="info"
                 plain
                 @click="sync"
-              >同步字段</el-button>
+              >{{ $t('generator.config.syncColumns') }}</el-button>
             </el-tooltip>
             <router-link :to="'/sys-tools/generator/preview/' + encodeURIComponent(tableName)" class="action-link">
-              <el-button icon="View" size="small">预览</el-button>
+              <el-button icon="View" size="small">{{ $t('common.preview') }}</el-button>
             </router-link>
             <el-button
               :loading="downloadLoading"
@@ -29,7 +29,7 @@
               type="warning"
               plain
               @click="toDownload"
-            >打包下载</el-button>
+            >{{ $t('common.downloadPackage') }}</el-button>
             <el-button
               :loading="activeName === 'column' ? columnLoading : configLoading"
               icon="Check"
@@ -37,14 +37,14 @@
               type="primary"
               plain
               @click="handleSaveCurrent"
-            >{{ activeName === 'column' ? '保存字段' : '保存配置' }}</el-button>
+            >{{ activeName === 'column' ? $t('generator.config.saveColumns') : $t('common.saveConfig') }}</el-button>
             <el-tooltip
               v-if="!generatorEnabled"
-              content="当前环境禁止直接生成到本地源码目录，请使用预览或打包下载"
+              :content="$t('generator.config.generatingDirectlyIntoLocalSource')"
               placement="top"
             >
               <span class="disabled-btn-wrap">
-                <el-button icon="Promotion" size="small" type="primary" disabled>保存并生成</el-button>
+                <el-button icon="Promotion" size="small" type="primary" disabled>{{ $t('generator.config.saveGenerate') }}</el-button>
               </span>
             </el-tooltip>
             <el-button
@@ -54,7 +54,7 @@
               size="small"
               type="primary"
               @click="toGen"
-            >保存并生成</el-button>
+            >{{ $t('generator.config.saveGenerate') }}</el-button>
           </div>
         </div>
       </template>
@@ -65,14 +65,14 @@
           <template #label>
             <span class="tab-label">
               <el-icon><Tickets /></el-icon>
-              <span>字段配置</span>
+              <span>{{ $t('generator.config.columnConfig') }}</span>
               <span class="tab-count">({{ columns.length }})</span>
             </span>
           </template>
           <el-form size="small">
             <el-table v-loading="loading" :data="columns" :max-height="tableHeight" size="small" style="width: 100%;">
-              <el-table-column type="index" label="序号" width="66" />
-              <el-table-column :show-overflow-tooltip="true" prop="columnName" min-width="140" label="字段名称">
+              <el-table-column type="index" :label="$t('common.no')" width="66" />
+              <el-table-column :show-overflow-tooltip="true" prop="columnName" min-width="140" :label="$t('generator.config.columnName')">
                 <template #default="scope">
                   <span class="column-name-cell">
                     <span>{{ scope.row.columnName }}</span>
@@ -80,10 +80,10 @@
                   </span>
                 </template>
               </el-table-column>
-              <el-table-column :show-overflow-tooltip="true" prop="columnType" width="110" label="字段类型" />
-              <el-table-column prop="remark" min-width="140" label="字段描述">
+              <el-table-column :show-overflow-tooltip="true" prop="columnType" width="110" :label="$t('generator.config.columnType')" />
+              <el-table-column prop="remark" min-width="140" :label="$t('generator.config.columnDescription')">
                 <template #default="scope">
-                  <el-input v-model="scope.row.remark" size="small" placeholder="输入字段描述" />
+                  <el-input v-model="scope.row.remark" size="small" :placeholder="$t('generator.config.enterColumnDescription')" />
                 </template>
               </el-table-column>
               <el-table-column align="center" width="76">
@@ -92,7 +92,7 @@
                     :model-value="isAllChecked('notNull')"
                     :indeterminate="isIndeterminate('notNull')"
                     @change="toggleAll('notNull', $event)"
-                  >必填</el-checkbox>
+                  >{{ $t('generator.config.required') }}</el-checkbox>
                 </template>
                 <template #default="scope">
                   <el-checkbox v-model="scope.row.notNull" />
@@ -104,7 +104,7 @@
                     :model-value="isAllChecked('listShow')"
                     :indeterminate="isIndeterminate('listShow')"
                     @change="toggleAll('listShow', $event)"
-                  >列表</el-checkbox>
+                  >{{ $t('generator.config.list') }}</el-checkbox>
                 </template>
                 <template #default="scope">
                   <el-checkbox v-model="scope.row.listShow" />
@@ -116,26 +116,26 @@
                     :model-value="isAllChecked('formShow')"
                     :indeterminate="isIndeterminate('formShow')"
                     @change="toggleAll('formShow', $event)"
-                  >表单</el-checkbox>
+                  >{{ $t('generator.config.form') }}</el-checkbox>
                 </template>
                 <template #default="scope">
                   <el-checkbox v-model="scope.row.formShow" />
                 </template>
               </el-table-column>
-              <el-table-column min-width="115" label="表单类型">
+              <el-table-column min-width="115" :label="$t('generator.config.formType')">
                 <template #default="scope">
-                  <el-select v-model="scope.row.formType" filterable clearable size="small" style="width: 100%;" placeholder="请选择">
-                    <el-option label="文本框" value="Input" />
-                    <el-option label="文本域" value="Textarea" />
-                    <el-option label="单选框" value="Radio" />
-                    <el-option label="下拉框" value="Select" />
-                    <el-option label="日期框" value="Date" />
+                  <el-select v-model="scope.row.formType" filterable clearable size="small" style="width: 100%;" :placeholder="$t('common.select')">
+                    <el-option :label="$t('generator.config.textInput')" value="Input" />
+                    <el-option :label="$t('generator.config.textarea')" value="Textarea" />
+                    <el-option :label="$t('generator.config.radio')" value="Radio" />
+                    <el-option :label="$t('generator.config.select')" value="Select" />
+                    <el-option :label="$t('generator.config.datePicker')" value="Date" />
                   </el-select>
                 </template>
               </el-table-column>
-              <el-table-column min-width="115" label="查询方式">
+              <el-table-column min-width="115" :label="$t('generator.config.queryType')">
                 <template #default="scope">
-                  <el-select v-model="scope.row.queryType" filterable clearable size="small" style="width: 100%;" placeholder="请选择">
+                  <el-select v-model="scope.row.queryType" filterable clearable size="small" style="width: 100%;" :placeholder="$t('common.select')">
                     <el-option label="=" value="=" />
                     <el-option label="!=" value="!=" />
                     <el-option label=">=" value=">=" />
@@ -146,17 +146,17 @@
                   </el-select>
                 </template>
               </el-table-column>
-              <el-table-column min-width="135" label="日期注解">
+              <el-table-column min-width="135" :label="$t('generator.config.dateAnnotation')">
                 <template #default="scope">
-                  <el-select v-model="scope.row.dateAnnotation" filterable clearable size="small" style="width: 100%;" placeholder="请选择">
-                    <el-option label="自动创建时间" value="CreationTimestamp" />
-                    <el-option label="自动更新时间" value="UpdateTimestamp" />
+                  <el-select v-model="scope.row.dateAnnotation" filterable clearable size="small" style="width: 100%;" :placeholder="$t('common.select')">
+                    <el-option :label="$t('generator.config.autoCreateTime')" value="CreationTimestamp" />
+                    <el-option :label="$t('generator.config.autoUpdateTime')" value="UpdateTimestamp" />
                   </el-select>
                 </template>
               </el-table-column>
-              <el-table-column min-width="125" label="关联字典">
+              <el-table-column min-width="125" :label="$t('generator.config.dictionary')">
                 <template #default="scope">
-                  <el-select v-model="scope.row.dictName" filterable clearable size="small" style="width: 100%;" placeholder="请选择">
+                  <el-select v-model="scope.row.dictName" filterable clearable size="small" style="width: 100%;" :placeholder="$t('common.select')">
                     <el-option v-for="item in dicts" :key="item.id" :label="item.remark === '' ? item.name : item.remark" :value="item.name" />
                   </el-select>
                 </template>
@@ -170,65 +170,65 @@
           <template #label>
             <span class="tab-label">
               <el-icon><Setting /></el-icon>
-              <span>生成配置</span>
-              <el-tag v-if="hasMissingGenConfig" size="small" type="warning" effect="plain" class="tab-badge">待完善</el-tag>
+              <span>{{ $t('generator.config.generationConfig') }}</span>
+              <el-tag v-if="hasMissingGenConfig" size="small" type="warning" effect="plain" class="tab-badge">{{ $t('generator.config.completed') }}</el-tag>
             </span>
           </template>
           <el-form ref="form" :model="form" :rules="rules" size="small" label-width="82px" class="gen-config-form">
             <el-row :gutter="28">
               <el-col :xs="24" :md="12">
-                <el-form-item label="作者名称" prop="author">
-                  <el-input v-model="form.author" placeholder="请输入作者名称" />
-                  <div class="config-hint">类注释上的作者名称</div>
+                <el-form-item :label="$t('generator.config.author')" prop="author">
+                  <el-input v-model="form.author" :placeholder="$t('generator.config.enterAuthorName')" />
+                  <div class="config-hint">{{ $t('generator.config.authorNameClassComments') }}</div>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :md="12">
-                <el-form-item label="模块名称" prop="moduleName">
+                <el-form-item :label="$t('generator.config.moduleName')" prop="moduleName">
                   <el-select
                     v-model="form.moduleName"
                     filterable
                     allow-create
                     default-first-option
-                    placeholder="选择或输入已存在的后端模块名"
+                    :placeholder="$t('generator.config.selectEnterExistingBackendModule')"
                     style="width: 100%;"
                   >
                     <el-option v-for="item in moduleOptions" :key="item" :label="item" :value="item" />
                   </el-select>
-                  <div class="config-hint">模块的名称，例如 eladmin-system 或 eladmin-modules/eladmin-biz</div>
+                  <div class="config-hint">{{ $t('generator.config.moduleNameEGEladmin') }}</div>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :md="12">
-                <el-form-item label="项目包名" prop="pack">
-                  <el-input v-model="form.pack" placeholder="例如：vip.eladmin.system" />
-                  <div class="config-hint">项目包的名称，如：vip.eladmin</div>
+                <el-form-item :label="$t('generator.config.packageName')" prop="pack">
+                  <el-input v-model="form.pack" :placeholder="$t('generator.config.eGVipEladminSystem')" />
+                  <div class="config-hint">{{ $t('generator.config.projectPackageNameEG') }}</div>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :md="12">
-                <el-form-item label="接口名称" prop="apiAlias">
-                  <el-input v-model="form.apiAlias" placeholder="请输入接口名称" />
-                  <div class="config-hint">用于控制器、接口文档与菜单名称</div>
+                <el-form-item :label="$t('generator.config.apiName')" prop="apiAlias">
+                  <el-input v-model="form.apiAlias" :placeholder="$t('generator.config.enterApiName')" />
+                  <div class="config-hint">{{ $t('generator.config.usedControllerApiDocsMenu') }}</div>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :md="12">
-                <el-form-item label="前端路径" prop="path">
-                  <el-input v-model="form.path" placeholder="例如：system/report" />
-                  <div class="config-hint">输入 src/views 下的相对目录，例如 system/report</div>
+                <el-form-item :label="$t('generator.config.frontendPath')" prop="path">
+                  <el-input v-model="form.path" :placeholder="$t('generator.config.eGSystemReport')" />
+                  <div class="config-hint">{{ $t('generator.config.relativeDirectoryUnderSrcViews') }}</div>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :md="12">
-                <el-form-item label="去表前缀" prop="prefix">
-                  <el-input v-model="form.prefix" placeholder="默认不去除表前缀" />
-                  <div class="config-hint">默认不去除表前缀，可自定义</div>
+                <el-form-item :label="$t('generator.config.tablePrefix')" prop="prefix">
+                  <el-input v-model="form.prefix" :placeholder="$t('generator.config.tablePrefixNotRemovedBy2')" />
+                  <div class="config-hint">{{ $t('generator.config.tablePrefixNotRemovedBy') }}</div>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :md="12">
-                <el-form-item label="是否覆盖" prop="cover">
+                <el-form-item :label="$t('generator.config.overwrite')" prop="cover">
                   <div class="cover-row">
                     <el-radio-group v-model="form.cover" size="small">
-                      <el-radio-button :value="true">是</el-radio-button>
-                      <el-radio-button :value="false">否</el-radio-button>
+                      <el-radio-button :value="true">{{ $t('common.yes') }}</el-radio-button>
+                      <el-radio-button :value="false">{{ $t('common.no2') }}</el-radio-button>
                     </el-radio-group>
-                    <span class="cover-hint">谨防误操作，请慎重选择</span>
+                    <span class="cover-hint">{{ $t('generator.config.bewareMistakesChooseCarefully') }}</span>
                   </div>
                 </el-form-item>
               </el-col>
@@ -237,24 +237,24 @@
             <div class="output-preview-box">
               <div class="preview-box-title">
                 <el-icon><FolderOpened /></el-icon>
-                <span>目标输出路径预览</span>
+                <span>{{ $t('generator.config.outputPathPreview') }}</span>
               </div>
               <div class="preview-path-grid">
                 <div class="preview-path-item">
-                  <span class="path-label">后端源码</span>
+                  <span class="path-label">{{ $t('generator.config.backendSource') }}</span>
                   <code>{{ outputPreview.javaDir }}</code>
                 </div>
                 <div class="preview-path-item">
-                  <span class="path-label">前端页面</span>
+                  <span class="path-label">{{ $t('generator.config.frontendPage') }}</span>
                   <code>{{ outputPreview.viewFile }}</code>
                 </div>
                 <div class="preview-path-item">
-                  <span class="path-label">前端接口</span>
+                  <span class="path-label">{{ $t('generator.config.frontendApi') }}</span>
                   <code>{{ outputPreview.apiFile }}</code>
                 </div>
                 <div class="preview-path-item">
-                  <span class="path-label">菜单脚本</span>
-                  <code>{{ outputPreview.menuSql }}（仅预览与下载包内包含）</code>
+                  <span class="path-label">{{ $t('generator.config.menuScript') }}</span>
+                  <code>{{ outputPreview.menuSql }}{{ $t('generator.config.onlyIncludedPreviewDownloadPackage') }}</code>
                 </div>
               </div>
             </div>
@@ -271,6 +271,7 @@ import { download, generate, getColumns, getMeta, save, sync } from '@/api/gener
 import { getDicts } from '@/api/system/dict'
 import { downloadFile } from '@/utils/index'
 
+import { t as $t } from '@/i18n'
 function toCamel(str) {
   return (str || '').replace(/_([a-zA-Z0-9])/g, (_, ch) => ch.toUpperCase())
 }
@@ -305,11 +306,11 @@ export default {
         apiAlias: ''
       },
       rules: {
-        author: [{ required: true, message: '作者不能为空', trigger: 'blur' }],
-        pack: [{ required: true, message: '包路径不能为空', trigger: 'blur' }],
-        moduleName: [{ required: true, message: '模块名称不能为空', trigger: 'change' }],
-        path: [{ required: true, message: '前端路径不能为空', trigger: 'blur' }],
-        apiAlias: [{ required: true, message: '接口名称不能为空', trigger: 'blur' }]
+        author: [{ required: true, message: $t('generator.config.authorRequired'), trigger: 'blur' }],
+        pack: [{ required: true, message: $t('generator.config.packagePathRequired'), trigger: 'blur' }],
+        moduleName: [{ required: true, message: $t('generator.config.moduleNameRequired'), trigger: 'change' }],
+        path: [{ required: true, message: $t('generator.config.frontendPathRequired'), trigger: 'blur' }],
+        apiAlias: [{ required: true, message: $t('generator.config.apiNameRequired'), trigger: 'blur' }]
       }
     }
   },
@@ -425,7 +426,7 @@ export default {
     saveColumnConfig() {
       this.columnLoading = true
       save(this.columns).then(() => {
-        this.$notify({ title: '字段配置保存成功', type: 'success', duration: 2500 })
+        this.$notify({ title: $t('generator.config.columnConfigSavedSuccessfully'), type: 'success', duration: 2500 })
       }).catch(() => {
         // 错误由响应拦截器提示
       }).finally(() => {
@@ -439,7 +440,7 @@ export default {
         }
         this.configLoading = true
         update(this.form).then(res => {
-          this.$notify({ title: '生成配置保存成功', type: 'success', duration: 2500 })
+          this.$notify({ title: $t('generator.config.generationConfigSavedSuccessfully'), type: 'success', duration: 2500 })
           this.form = { ...res, cover: Boolean(res.cover) }
         }).catch(() => {
           // 错误由响应拦截器提示
@@ -452,7 +453,7 @@ export default {
       this.syncLoading = true
       sync([this.tableName]).then(() => {
         this.loadColumns()
-        this.$notify({ title: '同步成功', type: 'success', duration: 2500 })
+        this.$notify({ title: $t('common.syncedSuccessfully'), type: 'success', duration: 2500 })
       }).catch(() => {
         // 错误由响应拦截器提示
       }).finally(() => {
@@ -484,15 +485,15 @@ export default {
       const valid = await this.validateConfigForm()
       if (!valid) {
         this.activeName = 'config'
-        this.$message.warning('请先完善「生成配置」中的必填项')
+        this.$message.warning($t('generator.config.completeRequiredFieldsGenerationConfig'))
         return
       }
       if (this.form.cover) {
         try {
           await this.$confirm(
-            '当前已开启「覆盖同名文件」，保存并生成将覆盖已存在的后端与前端代码，是否继续？',
-            '覆盖确认',
-            { confirmButtonText: '确定生成', cancelButtonText: '取消', type: 'warning' }
+            $t('generator.config.overwriteExistingFilesEnabledSave'),
+            $t('generator.config.confirmOverwrite'),
+            { confirmButtonText: $t('common.generate'), cancelButtonText: $t('common.cancel'), type: 'warning' }
           )
         } catch (e) {
           return
@@ -504,7 +505,7 @@ export default {
         this.form = { ...savedConfig, cover: Boolean(savedConfig.cover) }
         await save(this.columns)
         await generate(this.tableName)
-        this.$notify({ title: '保存并生成成功', type: 'success', duration: 2500 })
+        this.$notify({ title: $t('generator.config.savedGeneratedSuccessfully'), type: 'success', duration: 2500 })
       } catch (e) {
         // 错误由响应拦截器提示
       } finally {

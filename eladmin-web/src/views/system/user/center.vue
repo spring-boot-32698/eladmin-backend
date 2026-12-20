@@ -4,34 +4,34 @@
       <el-col :xs="24" :sm="24" :md="9" :lg="7" :xl="6" style="margin-bottom: 12px">
         <el-card class="profile-card" shadow="never" :body-style="{ padding: '0' }">
           <div class="profile-hero">
-            <div class="avatar-wrap" title="点击上传头像" @click="toggleShow">
-              <img :src="user.avatarName ? baseApi + '/avatar/' + user.avatarName : Avatar" alt="用户头像" class="avatar">
+            <div class="avatar-wrap" :title="$t('system.user.center.clickUploadAvatar')" @click="toggleShow">
+              <img :src="user.avatarName ? baseApi + '/avatar/' + user.avatarName : Avatar" :alt="$t('system.user.center.userAvatar')" class="avatar">
               <div class="avatar-mask">
                 <el-icon><Camera /></el-icon>
               </div>
             </div>
-            <div class="profile-name">{{ user.nickName || user.username || '-' }}</div>
+            <div class="profile-name">{{ $tv(user.nickName) || user.username || '-' }}</div>
             <div class="profile-sub">
               <span>@{{ user.username || '-' }}</span>
-              <el-tag v-if="user.dept && user.dept.name" size="small" effect="plain">{{ user.dept.name }}</el-tag>
+              <el-tag v-if="user.dept && user.dept.name" size="small" effect="plain">{{ $tv(user.dept.name) }}</el-tag>
             </div>
           </div>
 
           <ul class="user-info">
             <li>
-              <span class="user-label"><svg-icon icon-class="login" /> 登录账号</span>
+              <span class="user-label"><svg-icon icon-class="login" /> {{ $t('system.user.center.account') }}</span>
               <span class="user-right" :title="user.username || '-'">{{ user.username || '-' }}</span>
             </li>
             <li>
-              <span class="user-label"><svg-icon icon-class="phone" /> 手机号码</span>
+              <span class="user-label"><svg-icon icon-class="phone" /> {{ $t('system.user.center.phone') }}</span>
               <span class="user-right" :title="user.phone || '-'">{{ user.phone || '-' }}</span>
             </li>
             <li>
-              <span class="user-label"><svg-icon icon-class="email" /> 绑定邮箱</span>
+              <span class="user-label"><svg-icon icon-class="email" /> {{ $t('system.user.center.email') }}</span>
               <span class="user-right" :title="user.email || '-'">{{ user.email || '-' }}</span>
             </li>
             <li class="align-top-item">
-              <span class="user-label"><el-icon class="info-icon"><Clock /></el-icon> 最近登录</span>
+              <span class="user-label"><el-icon class="info-icon"><Clock /></el-icon> {{ $t('system.user.center.lastLogin') }}</span>
               <div class="user-right-stack" :title="latestLoginTitle">
                 <div class="user-right">{{ latestLogin ? (latestLogin.createTime || '-') : '-' }}</div>
                 <div v-if="latestLoginLocation" class="user-right-sub">{{ latestLoginLocation }}</div>
@@ -45,10 +45,10 @@
         <el-card class="content-card" shadow="never">
           <el-tabs v-model="activeName" @tab-click="handleClick">
             <!-- 基本资料 -->
-            <el-tab-pane label="基本资料" name="first">
+            <el-tab-pane :label="$t('system.user.center.basicInfo')" name="first">
               <div class="section-heading">
                 <span class="section-bar" />
-                <span class="section-title">基本资料</span>
+                <span class="section-title">{{ $t('system.user.center.basicInfo') }}</span>
               </div>
 
               <el-form
@@ -59,26 +59,26 @@
                 label-width="72px"
                 class="profile-form"
               >
-                <el-form-item label="昵称" prop="nickName">
+                <el-form-item :label="$t('common.nickname')" prop="nickName">
                   <div class="form-field-row">
                     <el-input v-model="form.nickName" class="field-input" />
-                    <span class="field-tip">用于系统内展示，不作为登录账号</span>
+                    <span class="field-tip">{{ $t('system.user.center.displayedWithinSystemNotUsed') }}</span>
                   </div>
                 </el-form-item>
-                <el-form-item label="手机号" prop="phone">
+                <el-form-item :label="$t('common.phone')" prop="phone">
                   <div class="form-field-row">
                     <el-input v-model="form.phone" class="field-input" />
-                    <span class="field-tip">用于账号识别，不可与其他账号重复</span>
+                    <span class="field-tip">{{ $t('system.user.center.usedIdentifyAccountMustUnique') }}</span>
                   </div>
                 </el-form-item>
-                <el-form-item label="性别">
+                <el-form-item :label="$t('common.gender')">
                   <el-radio-group v-model="form.gender">
-                    <el-radio value="男">男</el-radio>
-                    <el-radio value="女">女</el-radio>
+                    <el-radio value="男">{{ $t('common.male') }}</el-radio>
+                    <el-radio value="女">{{ $t('common.female') }}</el-radio>
                   </el-radio-group>
                 </el-form-item>
                 <el-form-item>
-                  <el-button :loading="saveLoading" size="small" type="primary" @click="doSubmit">保存资料</el-button>
+                  <el-button :loading="saveLoading" size="small" type="primary" @click="doSubmit">{{ $t('system.user.center.save') }}</el-button>
                 </el-form-item>
               </el-form>
 
@@ -86,7 +86,7 @@
 
               <div class="section-heading">
                 <span class="section-bar" />
-                <span class="section-title">账号安全</span>
+                <span class="section-title">{{ $t('system.user.center.accountSecurity') }}</span>
               </div>
 
               <div class="security-list">
@@ -96,13 +96,13 @@
                       <svg-icon icon-class="anq" />
                     </div>
                     <div class="security-info">
-                      <div class="security-title">登录密码</div>
+                      <div class="security-title">{{ $t('system.user.center.loginPassword') }}</div>
                       <div class="security-desc">
-                        {{ pwdResetDate ? '上次修改：' + pwdResetDate + '，建议定期更换高强度密码' : '建议定期更换高强度密码，保障账号安全' }}
+                        {{ pwdResetDate ? $t('system.user.center.lastChanged') + pwdResetDate + $t('system.user.center.changingStrongPasswordRegularlyRecommended') : $t('system.user.center.changeStrongPasswordRegularlyKeep') }}
                       </div>
                     </div>
                   </div>
-                  <el-button size="small" plain @click="$refs.pass.dialog = true">修改密码</el-button>
+                  <el-button size="small" plain @click="$refs.pass.dialog = true">{{ $t('common.changePassword') }}</el-button>
                 </div>
 
                 <div class="security-item">
@@ -111,30 +111,30 @@
                       <svg-icon icon-class="email" />
                     </div>
                     <div class="security-info">
-                      <div class="security-title">绑定邮箱</div>
+                      <div class="security-title">{{ $t('system.user.center.email') }}</div>
                       <div class="security-desc">
-                        {{ user.email ? '当前已绑定：' + user.email : '尚未绑定邮箱，建议绑定以便安全验证' }}
+                        {{ user.email ? $t('system.user.center.currentlyBound') + user.email : $t('system.user.center.noEmailBoundYetBinding') }}
                       </div>
                     </div>
                   </div>
-                  <el-button size="small" plain @click="$refs.email.dialog = true">修改邮箱</el-button>
+                  <el-button size="small" plain @click="$refs.email.dialog = true">{{ $t('common.changeEmail') }}</el-button>
                 </div>
               </div>
             </el-tab-pane>
 
             <!-- 操作日志 -->
-            <el-tab-pane label="操作日志" name="second">
+            <el-tab-pane :label="$t('system.user.center.operationLogs')" name="second">
               <el-table v-loading="loading" :data="data" size="small" style="width: 100%;">
-                <el-table-column type="index" :index="getRowIndex" label="序号" width="60" align="center" />
-                <el-table-column :show-overflow-tooltip="true" prop="description" min-width="120" label="行为" />
+                <el-table-column type="index" :index="getRowIndex" :label="$t('common.no')" width="60" align="center" />
+                <el-table-column :show-overflow-tooltip="true" prop="description" min-width="120" :label="$t('system.user.center.action')" />
                 <el-table-column :show-overflow-tooltip="true" prop="requestIp" width="130" label="IP" />
-                <el-table-column :show-overflow-tooltip="true" prop="address" min-width="110" label="IP来源">
+                <el-table-column :show-overflow-tooltip="true" prop="address" min-width="110" :label="$t('common.ipSource')">
                   <template #default="scope">
                     {{ scope.row.address || '-' }}
                   </template>
                 </el-table-column>
-                <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="120" label="浏览器" />
-                <el-table-column prop="time" width="100" label="请求耗时" align="center">
+                <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="120" :label="$t('common.browser')" />
+                <el-table-column prop="time" width="100" :label="$t('common.duration')" align="center">
                   <template #default="scope">
                     <el-tag v-if="scope.row.time <= 300" size="small">{{ scope.row.time }}ms</el-tag>
                     <el-tag v-else-if="scope.row.time <= 1000" size="small" type="warning">{{ scope.row.time }}ms</el-tag>
@@ -143,8 +143,8 @@
                 </el-table-column>
                 <el-table-column :show-overflow-tooltip="true" width="166">
                   <template #header>
-                    <div class="refresh-header" title="刷新操作日志" @click="init">
-                      <span>创建日期</span>
+                    <div class="refresh-header" :title="$t('system.user.center.refreshOperationLogs')" @click="init">
+                      <span>{{ $t('common.createdAt') }}</span>
                       <el-icon><Refresh /></el-icon>
                     </div>
                   </template>
@@ -168,33 +168,33 @@
             </el-tab-pane>
 
             <!-- 登录日志 -->
-            <el-tab-pane label="登录日志" name="third">
+            <el-tab-pane :label="$t('common.loginLogs')" name="third">
               <el-table v-loading="loginLogLoading" :data="loginLogList" size="small" style="width: 100%;">
-                <el-table-column type="index" :index="getLoginLogRowIndex" label="序号" width="60" align="center" />
-                <el-table-column prop="status" width="84" label="登录状态" align="center">
+                <el-table-column type="index" :index="getLoginLogRowIndex" :label="$t('common.no')" width="60" align="center" />
+                <el-table-column prop="status" width="84" :label="$t('common.loginStatus')" align="center">
                   <template #default="scope">
                     <el-tag :type="scope.row.status ? 'success' : 'danger'" size="small" effect="plain">
-                      {{ scope.row.status ? '成功' : '失败' }}
+                      {{ scope.row.status ? $t('common.success') : $t('common.failure') }}
                     </el-tag>
                   </template>
                 </el-table-column>
-                <el-table-column :show-overflow-tooltip="true" prop="requestIp" width="128" label="登录IP" />
-                <el-table-column :show-overflow-tooltip="true" prop="address" min-width="110" label="登录地点">
+                <el-table-column :show-overflow-tooltip="true" prop="requestIp" width="128" :label="$t('common.loginIp')" />
+                <el-table-column :show-overflow-tooltip="true" prop="address" min-width="110" :label="$t('common.loginLocation')">
                   <template #default="scope">
                     {{ scope.row.address || '-' }}
                   </template>
                 </el-table-column>
-                <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="115" label="浏览器" />
-                <el-table-column :show-overflow-tooltip="true" prop="os" min-width="100" label="操作系统" />
-                <el-table-column :show-overflow-tooltip="true" prop="msg" min-width="130" label="提示消息">
+                <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="115" :label="$t('common.browser')" />
+                <el-table-column :show-overflow-tooltip="true" prop="os" min-width="100" :label="$t('common.os')" />
+                <el-table-column :show-overflow-tooltip="true" prop="msg" min-width="130" :label="$t('common.message')">
                   <template #default="scope">
                     {{ scope.row.msg || '-' }}
                   </template>
                 </el-table-column>
                 <el-table-column :show-overflow-tooltip="true" width="166">
                   <template #header>
-                    <div class="refresh-header" title="刷新登录日志" @click="loadLoginLogs">
-                      <span>登录时间</span>
+                    <div class="refresh-header" :title="$t('system.user.center.refreshLoginLogs')" @click="loadLoginLogs">
+                      <span>{{ $t('common.loginTime') }}</span>
                       <el-icon><Refresh /></el-icon>
                     </div>
                   </template>
@@ -245,6 +245,7 @@ import { editUser } from '@/api/system/user'
 import { getUserLoginLogs } from '@/api/monitor/loginLog'
 import Avatar from '@/assets/images/avatar.png'
 
+import { t as $t } from '@/i18n'
 export default {
   name: 'Center',
   components: { updatePass, updateEmail, AvatarCropper },
@@ -252,9 +253,9 @@ export default {
   data() {
     const validPhone = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('请输入电话号码'))
+        callback(new Error($t('common.enterPhoneNumber')))
       } else if (!isvalidPhone(value)) {
-        callback(new Error('请输入正确的11位手机号码'))
+        callback(new Error($t('common.enterValid11DigitMobile')))
       } else {
         callback()
       }
@@ -283,8 +284,8 @@ export default {
       },
       rules: {
         nickName: [
-          { required: true, message: '请输入用户昵称', trigger: 'blur' },
-          { min: 2, max: 20, message: '长度在 2 到 20 个字符', trigger: 'blur' }
+          { required: true, message: $t('common.enterNickname'), trigger: 'blur' },
+          { min: 2, max: 20, message: $t('common.lengthMust220Characters'), trigger: 'blur' }
         ],
         phone: [
           { required: true, trigger: 'blur', validator: validPhone }

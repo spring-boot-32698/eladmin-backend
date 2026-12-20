@@ -15,6 +15,7 @@
  */
 package vip.eladmin.system.auth.token;
 
+import vip.eladmin.common.i18n.I18nUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import vip.eladmin.common.exception.ApiError;
 import org.springframework.http.HttpStatus;
@@ -37,7 +38,7 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
       response.setStatus(HttpStatus.FORBIDDEN.value());
       response.setContentType("application/json;charset=UTF-8");
       ObjectMapper objectMapper = new ObjectMapper();
-      String jsonResponse = objectMapper.writeValueAsString(ApiError.error(HttpStatus.FORBIDDEN.value(), "Access denied, you do not have permission to access this resource"));
+      String jsonResponse = objectMapper.writeValueAsString(ApiError.error(HttpStatus.FORBIDDEN.value(), I18nUtils.pick(request, "无访问权限，您没有权限访问该资源", "Access denied, you do not have permission to access this resource")));
       response.getWriter().write(jsonResponse);
    }
 }

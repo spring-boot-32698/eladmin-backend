@@ -1,9 +1,10 @@
 import { ElMessage } from 'element-plus'
 import Clipboard from 'clipboard'
+import { t as $t } from '@/i18n'
 
 function clipboardSuccess() {
   ElMessage({
-    message: '复制成功',
+    message: $t('utils.clipboard.copiedSuccessfully'),
     type: 'success',
     duration: 1500
   })
@@ -11,7 +12,7 @@ function clipboardSuccess() {
 
 function clipboardError() {
   ElMessage({
-    message: '复制失败',
+    message: $t('utils.clipboard.copyFailed'),
     type: 'error'
   })
 }

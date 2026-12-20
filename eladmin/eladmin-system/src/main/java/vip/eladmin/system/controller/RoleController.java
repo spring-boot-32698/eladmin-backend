@@ -44,6 +44,9 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import vip.eladmin.common.i18n.I18nUtils;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
 /**
  * 系统角色管理接口
@@ -96,7 +99,14 @@ public class RoleController {
     @GetMapping(value = "/data-scopes")
     @PreAuthorize("@el.check('roles:list')")
     public ResponseEntity<List<Map<String, String>>> getDataScopeOptions() {
-        return new ResponseEntity<>(DataScopePermissions.getDataScopeOptions(), HttpStatus.OK);
+        List<Map<String, String>> options = new ArrayList<>();
+        for (Map<String, String> option : DataScopePermissions.getDataScopeOptions()) {
+            // copy: labels follow the request language
+            Map<String, String> localized = new LinkedHashMap<>(option);
+            localized.replaceAll((k, v) -> "code".equals(k) ? v : I18nUtils.translate(v));
+            options.add(localized);
+        }
+        return new ResponseEntity<>(options, HttpStatus.OK);
     }
 
     @ApiOperation("Query roles")

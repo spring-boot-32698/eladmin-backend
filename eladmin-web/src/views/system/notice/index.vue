@@ -7,7 +7,7 @@
           v-model="query.blurry"
           clearable
           size="small"
-          placeholder="输入通知标题或内容搜索"
+          :placeholder="$t('system.notice.searchByTitleContent')"
           style="width: 210px;"
           class="filter-item"
           @keyup.enter="crud.toQuery"
@@ -16,39 +16,39 @@
           v-model="query.type"
           clearable
           size="small"
-          placeholder="类型"
+          :placeholder="$t('common.type')"
           class="filter-item"
           style="width: 100px;"
           @change="crud.toQuery"
         >
-          <el-option label="通知" value="NOTICE" />
-          <el-option label="公告" value="ANNOUNCEMENT" />
+          <el-option :label="$t('common.notification')" value="NOTICE" />
+          <el-option :label="$t('common.announcement')" value="ANNOUNCEMENT" />
         </el-select>
         <el-select
           v-model="query.level"
           clearable
           size="small"
-          placeholder="级别"
+          :placeholder="$t('common.level')"
           class="filter-item"
           style="width: 100px;"
           @change="crud.toQuery"
         >
-          <el-option label="普通" value="NORMAL" />
-          <el-option label="重要" value="IMPORTANT" />
-          <el-option label="紧急" value="URGENT" />
+          <el-option :label="$t('common.normal')" value="NORMAL" />
+          <el-option :label="$t('common.important')" value="IMPORTANT" />
+          <el-option :label="$t('common.urgent')" value="URGENT" />
         </el-select>
         <el-select
           v-model="query.status"
           clearable
           size="small"
-          placeholder="状态"
+          :placeholder="$t('common.status')"
           class="filter-item"
           style="width: 105px;"
           @change="crud.toQuery"
         >
-          <el-option label="草稿" value="DRAFT" />
-          <el-option label="已发布" value="PUBLISHED" />
-          <el-option label="已撤回" value="REVOKED" />
+          <el-option :label="$t('system.notice.draft')" value="DRAFT" />
+          <el-option :label="$t('system.notice.published')" value="PUBLISHED" />
+          <el-option :label="$t('system.notice.withdrawn')" value="REVOKED" />
         </el-select>
         <date-range-picker v-model="query.createTime" class="date-item" />
         <rrOperation />
@@ -67,35 +67,35 @@
       width="780px"
     >
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="84px">
-        <el-form-item label="标题" prop="title">
-          <el-input v-model.trim="form.title" placeholder="请输入通知或公告标题" maxlength="150" />
+        <el-form-item :label="$t('common.title')" prop="title">
+          <el-input v-model.trim="form.title" :placeholder="$t('system.notice.enterNotificationAnnouncementTitle')" maxlength="150" />
         </el-form-item>
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="类型" prop="type">
+            <el-form-item :label="$t('common.type')" prop="type">
               <el-radio-group v-model="form.type">
-                <el-radio value="NOTICE">通知</el-radio>
-                <el-radio value="ANNOUNCEMENT">公告</el-radio>
+                <el-radio value="NOTICE">{{ $t('common.notification') }}</el-radio>
+                <el-radio value="ANNOUNCEMENT">{{ $t('common.announcement') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="重要程度" prop="level">
-              <el-select v-model="form.level" style="width: 100%;" placeholder="请选择重要程度">
-                <el-option label="普通" value="NORMAL" />
-                <el-option label="重要" value="IMPORTANT" />
-                <el-option label="紧急" value="URGENT" />
+            <el-form-item :label="$t('system.notice.importance')" prop="level">
+              <el-select v-model="form.level" style="width: 100%;" :placeholder="$t('system.notice.selectImportance')">
+                <el-option :label="$t('common.normal')" value="NORMAL" />
+                <el-option :label="$t('common.important')" value="IMPORTANT" />
+                <el-option :label="$t('common.urgent')" value="URGENT" />
               </el-select>
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="推送范围" prop="targetType">
+        <el-form-item :label="$t('system.notice.audience')" prop="targetType">
           <el-radio-group v-model="form.targetType" @change="handleTargetTypeChange">
-            <el-radio value="ALL">全部用户</el-radio>
-            <el-radio value="USER">指定用户</el-radio>
+            <el-radio value="ALL">{{ $t('system.notice.allUsers') }}</el-radio>
+            <el-radio value="USER">{{ $t('system.notice.specificUsers') }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item v-if="form.targetType === 'USER'" label="接收用户" prop="targetUserIds">
+        <el-form-item v-if="form.targetType === 'USER'" :label="$t('system.notice.recipients2')" prop="targetUserIds">
           <el-select
             v-model="form.targetUserIds"
             multiple
@@ -105,7 +105,7 @@
             :loading="userSearchLoading"
             :remote-method="handleSearchUsers"
             style="width: 100%;"
-            placeholder="请输入用户名或昵称搜索并选择接收人"
+            :placeholder="$t('system.notice.searchByUsernameNicknameSelect')"
           >
             <el-option
               v-for="item in userOptions"
@@ -115,7 +115,7 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="正文内容" prop="content" style="margin-bottom: 0;">
+        <el-form-item :label="$t('system.notice.content')" prop="content" style="margin-bottom: 0;">
           <div class="notice-editor-wrap">
             <wang-editor
               v-if="crud.status.cu > 0"
@@ -128,21 +128,21 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :disabled="crud.status.cu === 2 || savePublishLoading" link @click="crud.cancelCU">取消</el-button>
+          <el-button :disabled="crud.status.cu === 2 || savePublishLoading" link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
           <el-button
             :loading="crud.status.cu === 2"
             :disabled="savePublishLoading"
             :plain="canSaveAndPublish"
             type="primary"
             @click="crud.submitCU"
-          >保存草稿</el-button>
+          >{{ $t('system.notice.saveDraft') }}</el-button>
           <el-button
             v-if="canSaveAndPublish"
             :loading="savePublishLoading"
             :disabled="crud.status.cu === 2"
             type="primary"
             @click="handleSaveAndPublish"
-          >保存并发布</el-button>
+          >{{ $t('system.notice.savePublish') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -150,7 +150,7 @@
     <!--预览弹窗-->
     <el-dialog
       v-model="previewVisible"
-      :title="previewData ? previewData.title : '通知预览'"
+      :title="previewData ? previewData.title : $t('system.notice.notificationPreview')"
       width="680px"
       append-to-body
     >
@@ -166,11 +166,11 @@
             <el-tag :type="statusTagType(previewData.status)" size="small" effect="plain">
               {{ statusLabel(previewData.status) }}
             </el-tag>
-            <span class="meta-item">范围：{{ targetLabel(previewData) }}</span>
-            <span class="meta-item">发布时间：{{ previewData.publishTime || '-' }}</span>
+            <span class="meta-item">{{ $t('system.notice.audience2') }}{{ targetLabel(previewData) }}</span>
+            <span class="meta-item">{{ $t('system.notice.publishedAt') }}{{ previewData.publishTime || '-' }}</span>
           </div>
           <div v-if="previewData.targetType === 'USER' && previewData.targetUsers && previewData.targetUsers.length" class="preview-receivers">
-            <span class="receiver-label">接收人：</span>
+            <span class="receiver-label">{{ $t('system.notice.recipients') }}</span>
             <el-tag
               v-for="u in previewData.targetUsers"
               :key="u.id"
@@ -182,12 +182,12 @@
               {{ formatUserOption(u) }}
             </el-tag>
           </div>
-          <div class="preview-content notice-rich-content" v-html="sanitizeRichHtml(previewData.content)" />
+          <div class="preview-content notice-rich-content" v-html="sanitizeRichHtml($tv(previewData.content))" />
         </template>
       </div>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" size="small" @click="previewVisible = false">关闭</el-button>
+          <el-button type="primary" size="small" @click="previewVisible = false">{{ $t('common.close') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -201,9 +201,9 @@
     >
       <template #header>
         <div class="readers-dialog-title">
-          <span class="readers-title-main">已读用户</span>
+          <span class="readers-title-main">{{ $t('system.notice.readBy') }}</span>
           <span v-if="readersNotice" class="readers-title-notice" :title="readersNotice.title">
-            {{ readersNotice.title }}
+            {{ $tv(readersNotice.title) }}
           </span>
           <span v-if="readersNotice && !readersHistory" class="readers-title-count">
             {{ readersHeaderCountText }}
@@ -215,42 +215,42 @@
           v-model.trim="readersQuery.blurry"
           clearable
           size="small"
-          placeholder="输入用户名或昵称搜索"
+          :placeholder="$t('system.notice.searchByUsernameNickname')"
           style="width: 240px;"
           @keyup.enter="handleReadersSearch"
           @clear="handleReadersSearch"
         />
-        <el-button size="small" type="primary" icon="Search" @click="handleReadersSearch">搜索</el-button>
-        <el-button size="small" icon="RefreshLeft" @click="resetReadersQuery">重置</el-button>
-        <el-checkbox v-model="readersHistory" @change="handleReadersSearch">包含历史阅读</el-checkbox>
+        <el-button size="small" type="primary" icon="Search" @click="handleReadersSearch">{{ $t('common.search') }}</el-button>
+        <el-button size="small" icon="RefreshLeft" @click="resetReadersQuery">{{ $t('common.reset') }}</el-button>
+        <el-checkbox v-model="readersHistory" @change="handleReadersSearch">{{ $t('system.notice.includePreviousReads') }}</el-checkbox>
       </div>
       <el-table
         v-loading="readersLoading"
         :data="readersList"
         max-height="380"
-        empty-text="暂无已读用户"
+        :empty-text="$t('system.notice.noOneHasReadYet')"
         style="width: 100%;"
       >
-        <el-table-column type="index" :index="getReaderRowIndex" label="序号" width="56" />
-        <el-table-column :show-overflow-tooltip="true" prop="username" min-width="120" label="用户名">
+        <el-table-column type="index" :index="getReaderRowIndex" :label="$t('common.no')" width="56" />
+        <el-table-column :show-overflow-tooltip="true" prop="username" min-width="120" :label="$t('common.username')">
           <template #default="scope">
-            {{ scope.row.username || (scope.row.userId ? `用户#${scope.row.userId}` : '-') }}
+            {{ scope.row.username || (scope.row.userId ? $t('system.notice.userUserId', { userId: scope.row.userId }) : '-') }}
           </template>
         </el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="110" label="昵称">
+        <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="110" :label="$t('common.nickname')">
           <template #default="scope">
-            {{ scope.row.nickName || '-' }}
+            {{ $tv(scope.row.nickName) || '-' }}
           </template>
         </el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="deptName" min-width="110" label="所属部门">
+        <el-table-column :show-overflow-tooltip="true" prop="deptName" min-width="110" :label="$t('system.notice.department')">
           <template #default="scope">
-            {{ scope.row.deptName || '-' }}
+            {{ $tv(scope.row.deptName) || '-' }}
           </template>
         </el-table-column>
-        <el-table-column v-if="readersHistory" prop="publishVersion" width="85" label="发布轮次">
-          <template #default="scope">{{ scope.row.publishVersion || '初始版本' }}</template>
+        <el-table-column v-if="readersHistory" prop="publishVersion" width="85" :label="$t('system.notice.round')">
+          <template #default="scope">{{ scope.row.publishVersion || $t('system.notice.initialVersion') }}</template>
         </el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="readTime" width="165" label="阅读时间">
+        <el-table-column :show-overflow-tooltip="true" prop="readTime" width="165" :label="$t('system.notice.readAt')">
           <template #default="scope">
             {{ scope.row.readTime || '-' }}
           </template>
@@ -270,7 +270,7 @@
       </div>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" size="small" @click="readersVisible = false">关闭</el-button>
+          <el-button type="primary" size="small" @click="readersVisible = false">{{ $t('common.close') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -284,46 +284,46 @@
       @selection-change="crud.selectionChangeHandler"
     >
       <el-table-column type="selection" width="48" :selectable="checkboxT" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="54" />
-      <el-table-column :show-overflow-tooltip="true" prop="title" min-width="180" label="标题">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="54" />
+      <el-table-column :show-overflow-tooltip="true" prop="title" min-width="180" :label="$t('common.title')">
         <template #default="scope">
           <span class="notice-title-link" @click="openPreview(scope.row.id)">
-            {{ scope.row.title }}
+            {{ $tv(scope.row.title) }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column prop="type" width="72" label="类型" align="center">
+      <el-table-column prop="type" width="72" :label="$t('common.type')" align="center">
         <template #default="scope">
           <el-tag :type="scope.row.type === 'ANNOUNCEMENT' ? 'primary' : 'info'" size="small" effect="plain">
             {{ typeLabel(scope.row.type) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="level" width="72" label="级别" align="center">
+      <el-table-column prop="level" width="72" :label="$t('common.level')" align="center">
         <template #default="scope">
           <el-tag :type="levelTagType(scope.row.level)" size="small" effect="plain">
             {{ levelLabel(scope.row.level) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column width="92" label="推送范围" align="center">
+      <el-table-column width="92" :label="$t('system.notice.audience')" align="center">
         <template #default="scope">
           <span>{{ targetLabel(scope.row) }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="status" width="80" label="状态" align="center">
+      <el-table-column prop="status" width="80" :label="$t('common.status')" align="center">
         <template #default="scope">
           <el-tag :type="statusTagType(scope.row.status)" size="small" effect="plain">
             {{ statusLabel(scope.row.status) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="readCount" width="86" label="已读数" align="center">
+      <el-table-column prop="readCount" width="86" :label="$t('system.notice.reads')" align="center">
         <template #default="scope">
           <span
             v-if="scope.row.status !== 'DRAFT' || (scope.row.readCount || 0) > 0"
             :class="(scope.row.readCount || 0) > 0 ? 'read-count-link' : 'read-count-empty'"
-            title="点击查看已读用户"
+            :title="$t('system.notice.clickViewUsersWhoHave')"
             @click.stop="openReadersDialog(scope.row)"
           >
             {{ formatReadCountText(scope.row) }}
@@ -333,22 +333,22 @@
           </span>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="createBy" width="84" label="创建人" />
-      <el-table-column :show-overflow-tooltip="true" prop="publishTime" width="160" label="发布时间">
+      <el-table-column :show-overflow-tooltip="true" prop="createBy" width="84" :label="$t('system.notice.createdBy')" />
+      <el-table-column :show-overflow-tooltip="true" prop="publishTime" width="160" :label="$t('common.publishedAt')">
         <template #default="scope">
           {{ scope.row.publishTime || '-' }}
         </template>
       </el-table-column>
       <el-table-column
         v-if="checkPer(['notice:list', 'notice:edit', 'notice:del', 'notice:publish'])"
-        label="操作"
+        :label="$t('common.actions')"
         width="248"
         align="center"
         fixed="right"
       >
         <template #default="scope">
           <div class="table-action-group">
-            <el-button size="small" link icon="View" @click="openPreview(scope.row.id)">预览</el-button>
+            <el-button size="small" link icon="View" @click="openPreview(scope.row.id)">{{ $t('common.preview') }}</el-button>
             <el-popover
               v-if="scope.row.status !== 'PUBLISHED'"
               :ref="el => setPopoverRef('pub-' + scope.row.id, el)"
@@ -358,21 +358,21 @@
             >
               <div class="confirm-popover-body">
                 <el-icon class="confirm-popover-icon"><WarningFilled /></el-icon>
-                <span class="confirm-popover-msg">确定发布并实时推送「{{ scope.row.title }}」吗？</span>
+                <span class="confirm-popover-msg">{{ $t('system.notice.publishPush') }}{{ $tv(scope.row.title) }}{{ $t('system.notice.now') }}</span>
               </div>
               <div class="confirm-popover-actions">
-                <el-button size="small" @click="closePopover('pub-' + scope.row.id)">取消</el-button>
+                <el-button size="small" @click="closePopover('pub-' + scope.row.id)">{{ $t('common.cancel') }}</el-button>
                 <el-button
                   :loading="actionRowId === scope.row.id"
                   type="primary"
                   size="small"
                   @click="handlePublish(scope.row)"
                 >
-                  确定
+                  {{ $t('common.ok') }}
                 </el-button>
               </div>
               <template #reference>
-                <el-button size="small" link icon="Promotion">发布</el-button>
+                <el-button size="small" link icon="Promotion">{{ $t('system.notice.publish') }}</el-button>
               </template>
             </el-popover>
             <el-popover
@@ -384,21 +384,21 @@
             >
               <div class="confirm-popover-body">
                 <el-icon class="confirm-popover-icon"><WarningFilled /></el-icon>
-                <span class="confirm-popover-msg">确定撤回通知「{{ scope.row.title }}」吗？撤回后用户端将不再显示。</span>
+                <span class="confirm-popover-msg">{{ $t('system.notice.withdrawNotification') }}{{ $tv(scope.row.title) }}{{ $t('system.notice.usersWillNoLongerSee') }}</span>
               </div>
               <div class="confirm-popover-actions">
-                <el-button size="small" @click="closePopover('rev-' + scope.row.id)">取消</el-button>
+                <el-button size="small" @click="closePopover('rev-' + scope.row.id)">{{ $t('common.cancel') }}</el-button>
                 <el-button
                   :loading="actionRowId === scope.row.id"
                   type="primary"
                   size="small"
                   @click="handleRevoke(scope.row)"
                 >
-                  确定
+                  {{ $t('common.ok') }}
                 </el-button>
               </div>
               <template #reference>
-                <el-button size="small" link icon="RefreshLeft" style="color: #d97706;">撤回</el-button>
+                <el-button size="small" link icon="RefreshLeft" style="color: #d97706;">{{ $t('system.notice.withdraw') }}</el-button>
               </template>
             </el-popover>
             <el-button
@@ -408,7 +408,7 @@
               icon="Edit"
               :disabled="scope.row.status === 'PUBLISHED'"
               @click="crud.toEdit(scope.row)"
-            >编辑</el-button>
+            >{{ $t('common.edit2') }}</el-button>
             <el-popover
               :ref="el => setPopoverRef('del-' + scope.row.id, el)"
               v-permission="['notice:del']"
@@ -417,17 +417,17 @@
             >
               <div class="confirm-popover-body">
                 <el-icon class="confirm-popover-icon"><WarningFilled /></el-icon>
-                <span class="confirm-popover-msg">确定删除该条通知公告吗？</span>
+                <span class="confirm-popover-msg">{{ $t('system.notice.sureWantDeleteNotification') }}</span>
               </div>
               <div class="confirm-popover-actions">
-                <el-button size="small" @click="closePopover('del-' + scope.row.id)">取消</el-button>
+                <el-button size="small" @click="closePopover('del-' + scope.row.id)">{{ $t('common.cancel') }}</el-button>
                 <el-button
                   :loading="crud.dataStatus[crud.getDataId(scope.row)].delete === 2"
                   type="primary"
                   size="small"
                   @click="handleRowDelete(scope.row)"
                 >
-                  确定
+                  {{ $t('common.ok') }}
                 </el-button>
               </div>
               <template #reference>
@@ -437,7 +437,7 @@
                   icon="Delete"
                   :disabled="scope.row.status === 'PUBLISHED'"
                   :style="scope.row.status === 'PUBLISHED' ? '' : 'color: #f53f3f;'"
-                >删除</el-button>
+                >{{ $t('common.delete') }}</el-button>
               </template>
             </el-popover>
           </div>
@@ -460,6 +460,7 @@ import crudOperation from '@crud/CRUD.operation'
 import pagination from '@crud/Pagination'
 import rrOperation from '@crud/RR.operation'
 
+import { t as $t } from '@/i18n'
 const defaultForm = {
   id: null,
   title: null,
@@ -475,7 +476,7 @@ export default {
   components: { DateRangePicker, WangEditor, crudOperation, pagination, rrOperation },
   cruds() {
     return CRUD({
-      title: '通知公告',
+      title: $t('system.notice.notifications'),
       url: 'api/notices',
       sort: 'id,desc',
       crudMethod: { ...crudNotice }
@@ -485,14 +486,14 @@ export default {
   data() {
     const validateTargetUsers = (rule, value, callback) => {
       if (this.form.targetType === 'USER' && (!Array.isArray(value) || value.length === 0)) {
-        callback(new Error('请至少选择一位接收用户'))
+        callback(new Error($t('system.notice.selectAtLeastOneRecipient')))
       } else {
         callback()
       }
     }
     const validateContent = (rule, value, callback) => {
       if (!hasRichTextContent(value)) {
-        callback(new Error('请输入正文内容'))
+        callback(new Error($t('system.notice.enterContent')))
       } else {
         callback()
       }
@@ -521,16 +522,16 @@ export default {
       },
       rules: {
         title: [
-          { required: true, message: '请输入通知标题', trigger: 'blur' }
+          { required: true, message: $t('system.notice.enterNotificationTitle'), trigger: 'blur' }
         ],
         type: [
-          { required: true, message: '请选择通知类型', trigger: 'change' }
+          { required: true, message: $t('system.notice.selectNotificationType'), trigger: 'change' }
         ],
         level: [
-          { required: true, message: '请选择重要程度', trigger: 'change' }
+          { required: true, message: $t('system.notice.selectImportance'), trigger: 'change' }
         ],
         targetType: [
-          { required: true, message: '请选择推送范围', trigger: 'change' }
+          { required: true, message: $t('system.notice.selectAudience'), trigger: 'change' }
         ],
         targetUserIds: [
           { validator: validateTargetUsers, trigger: 'change' }
@@ -559,9 +560,9 @@ export default {
       }
       const read = this.readersNotice.readCount || 0
       if (this.readersNotice.targetType === 'USER') {
-        return `已读 ${read} / ${this.readersNotice.targetCount || 0} 人`
+        return $t('system.notice.readReadP1', { read, p1: this.readersNotice.targetCount || 0 })
       }
-      return `已读 ${read} 人`
+      return $t('system.notice.readByRead', { read })
     }
   },
   created() {
@@ -619,16 +620,16 @@ export default {
       return row.status !== 'PUBLISHED'
     },
     typeLabel(type) {
-      return type === 'ANNOUNCEMENT' ? '公告' : '通知'
+      return type === 'ANNOUNCEMENT' ? $t('common.announcement') : $t('common.notification')
     },
     levelLabel(level) {
       if (level === 'URGENT') {
-        return '紧急'
+        return $t('common.urgent')
       }
       if (level === 'IMPORTANT') {
-        return '重要'
+        return $t('common.important')
       }
-      return '普通'
+      return $t('common.normal')
     },
     levelTagType(level) {
       if (level === 'URGENT') {
@@ -641,12 +642,12 @@ export default {
     },
     statusLabel(status) {
       if (status === 'PUBLISHED') {
-        return '已发布'
+        return $t('system.notice.published')
       }
       if (status === 'REVOKED') {
-        return '已撤回'
+        return $t('system.notice.withdrawn')
       }
-      return '草稿'
+      return $t('system.notice.draft')
     },
     statusTagType(status) {
       if (status === 'PUBLISHED') {
@@ -663,9 +664,9 @@ export default {
       }
       if (row.targetType === 'USER') {
         const cnt = row.targetCount || (Array.isArray(row.targetUserIdList) ? row.targetUserIdList.length : 0)
-        return `指定 ${cnt} 人`
+        return $t('system.notice.cntSpecificUserS', { cnt })
       }
-      return '全部用户'
+      return $t('system.notice.allUsers')
     },
     formatUserOption(item) {
       if (!item) {
@@ -841,7 +842,7 @@ export default {
           this.savePublishLoading = false
           this.crud.cancelCU()
           this.$notify({
-            title: '发布成功',
+            title: $t('system.notice.publishedSuccessfully'),
             type: 'success',
             duration: 2500
           })
@@ -879,7 +880,7 @@ export default {
         this.actionRowId = null
         this.closePopover('pub-' + row.id)
         this.$notify({
-          title: '发布成功',
+          title: $t('system.notice.publishedSuccessfully'),
           type: 'success',
           duration: 2500
         })
@@ -897,7 +898,7 @@ export default {
         this.actionRowId = null
         this.closePopover('rev-' + row.id)
         this.$notify({
-          title: '撤回成功',
+          title: $t('system.notice.withdrawnSuccessfully'),
           type: 'success',
           duration: 2500
         })

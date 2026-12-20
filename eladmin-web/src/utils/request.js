@@ -5,12 +5,13 @@ import { useUserStore } from '@/store'
 import { getToken } from '@/utils/auth'
 import Config from '@/settings'
 import Cookies from 'js-cookie'
+import { t as $t, getLocale } from '@/i18n'
 
 // 401 登出并发锁，避免多接口同时 401 时重复触发登出与刷新
 let isLoggingOut = false
 
 // 统一以无标题正文展示接口错误，保持单行紧凑与多行清晰折行
-function notifyError(rawMessage, fallbackMessage = '操作失败') {
+function notifyError(rawMessage, fallbackMessage = $t('utils.request.operationFailed')) {
   const text = rawMessage === undefined || rawMessage === null ? '' : String(rawMessage).trim()
   ElNotification.error({
     title: '',
@@ -31,6 +32,7 @@ service.interceptors.request.use(
     if (getToken()) {
       config.headers['Authorization'] = getToken()
     }
+    config.headers['Accept-Language'] = getLocale()
     if (config.data instanceof FormData) {
       delete config.headers['Content-Type']
     } else if (!config.headers['Content-Type']) {
@@ -56,9 +58,9 @@ service.interceptors.response.use(
       reader.onload = function() {
         try {
           const errorMsg = JSON.parse(reader.result).message
-          notifyError(errorMsg, '文件下载失败')
+          notifyError(errorMsg, $t('utils.request.fileDownloadFailed'))
         } catch (e) {
-          notifyError('', '文件下载失败')
+          notifyError('', $t('utils.request.fileDownloadFailed'))
         }
       }
       return Promise.reject(error)
@@ -67,9 +69,9 @@ service.interceptors.response.use(
     const code = error.response && error.response.data ? error.response.data.status : 0
     if (!code) {
       if (error.code === 'ECONNABORTED' || String(error).indexOf('timeout') !== -1) {
-        notifyError('网络请求超时')
+        notifyError($t('utils.request.requestTimedOut'))
       } else {
-        notifyError('接口请求失败')
+        notifyError($t('utils.request.requestFailed'))
       }
       return Promise.reject(error)
     }

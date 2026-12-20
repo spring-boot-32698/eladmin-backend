@@ -9,8 +9,8 @@
             <img :src="logo" :alt="siteTitle" class="brand-logo-img">
             <span class="brand-logo-text">{{ siteTitle }}</span>
           </div>
-          <h1 class="brand-heading">企业级后台管理系统</h1>
-          <p class="brand-desc">开箱即用的权限治理、组织架构与研发运维平台，让团队专注核心业务交付。</p>
+          <h1 class="brand-heading">{{ $t('login.enterpriseAdminSystem') }}</h1>
+          <p class="brand-desc">{{ $t('login.outBoxPermissionGovernanceOrganization') }}</p>
 
           <!-- 微缩 ELADMIN 控制台矢量示意图 -->
           <div class="console-preview" aria-hidden="true">
@@ -105,15 +105,15 @@
           <div class="brand-tags">
             <span class="brand-tag">
               <el-icon><Lock /></el-icon>
-              <span>RBAC 权限</span>
+              <span>{{ $t('login.rbacPermissions') }}</span>
             </span>
             <span class="brand-tag">
               <el-icon><Cpu /></el-icon>
-              <span>代码生成</span>
+              <span>{{ $t('common.codeGenerator') }}</span>
             </span>
             <span class="brand-tag">
               <el-icon><Monitor /></el-icon>
-              <span>服务监控</span>
+              <span>{{ $t('login.serverMonitor') }}</span>
             </span>
           </div>
         </div>
@@ -122,14 +122,15 @@
 
     <!-- 右侧认证表单区 -->
     <div class="login-panel">
+      <lang-select class="login-lang" show-label />
       <div class="login-card">
         <div class="mobile-brand">
           <img :src="logo" alt="ELADMIN" class="mobile-logo-img">
           <span>ELADMIN</span>
         </div>
         <div class="login-header">
-          <h2 class="login-title">欢迎登录</h2>
-          <p class="login-subtitle">请输入账号与验证码以进入管理控制台</p>
+          <h2 class="login-title">{{ $t('login.welcome') }}</h2>
+          <p class="login-subtitle">{{ $t('login.enterAccountCaptchaAccessAdmin') }}</p>
         </div>
 
         <el-form
@@ -140,12 +141,12 @@
           hide-required-asterisk
           class="login-form"
         >
-          <el-form-item label="账号" prop="username">
+          <el-form-item :label="$t('login.account')" prop="username">
             <el-input
               v-model="loginForm.username"
               type="text"
               autocomplete="username"
-              placeholder="请输入账号"
+              :placeholder="$t('login.enterAccount')"
             >
               <template #prefix>
                 <svg-icon icon-class="user" class="el-input__icon input-icon" />
@@ -153,13 +154,13 @@
             </el-input>
           </el-form-item>
 
-          <el-form-item label="密码" prop="password">
+          <el-form-item :label="$t('login.password')" prop="password">
             <el-input
               v-model="loginForm.password"
               type="password"
               show-password
               autocomplete="current-password"
-              placeholder="请输入密码"
+              :placeholder="$t('login.enterPassword')"
               @keyup.enter="handleLogin"
             >
               <template #prefix>
@@ -168,13 +169,13 @@
             </el-input>
           </el-form-item>
 
-          <el-form-item v-if="captchaEnabled" label="验证码" prop="code">
+          <el-form-item v-if="captchaEnabled" :label="$t('common.captcha')" prop="code">
             <div class="captcha-row">
               <el-input
                 ref="codeInput"
                 v-model="loginForm.code"
                 autocomplete="off"
-                placeholder="请输入验证码"
+                :placeholder="$t('login.enterCaptcha')"
                 class="captcha-input"
                 @keyup.enter="handleLogin"
               >
@@ -186,28 +187,28 @@
                 class="login-code"
                 role="button"
                 tabindex="0"
-                title="点击刷新验证码"
+                :title="$t('login.clickRefreshCaptcha')"
                 @click="getCode"
                 @keydown.enter.prevent="getCode"
               >
-                <img v-if="codeUrl" :src="codeUrl" alt="验证码">
+                <img v-if="codeUrl" :src="codeUrl" :alt="$t('common.captcha')">
                 <span v-else-if="codeLoading" class="code-placeholder">
                   <el-icon class="is-loading"><Loading /></el-icon>
                 </span>
                 <span v-else class="code-placeholder">
                   <el-icon><Refresh /></el-icon>
-                  <span>重试</span>
+                  <span>{{ $t('login.retry') }}</span>
                 </span>
                 <span v-if="codeUrl" class="code-refresh-hint">
                   <el-icon><Refresh /></el-icon>
-                  <span>换一张</span>
+                  <span>{{ $t('login.refresh') }}</span>
                 </span>
               </div>
             </div>
           </el-form-item>
 
           <div class="login-extra">
-            <el-checkbox v-model="loginForm.rememberMe" size="default">记住我</el-checkbox>
+            <el-checkbox v-model="loginForm.rememberMe" size="default">{{ $t('login.rememberMe') }}</el-checkbox>
           </div>
 
           <el-form-item class="submit-item">
@@ -217,8 +218,8 @@
               class="login-submit-btn"
               @click.prevent="handleLogin"
             >
-              <span v-if="!loading">登 录</span>
-              <span v-else>登 录 中...</span>
+              <span v-if="!loading">{{ $t('login.log') }}</span>
+              <span v-else>{{ $t('login.logging') }}</span>
             </el-button>
           </el-form-item>
         </el-form>
@@ -242,8 +243,11 @@ import { getCodeImg } from '@/api/login'
 import { useSettingsStore, useUserStore } from '@/store'
 import Cookies from 'js-cookie'
 import Logo from '@/assets/images/logo.png'
+import { t as $t } from '@/i18n'
+import LangSelect from '@/components/LangSelect/index.vue'
 export default {
   name: 'Login',
+  components: { LangSelect },
   data() {
     return {
       logo: Logo,
@@ -271,11 +275,11 @@ export default {
     },
     loginRules() {
       const rules = {
-        username: [{ required: true, trigger: 'blur', message: '用户名不能为空' }],
-        password: [{ required: true, trigger: 'blur', message: '密码不能为空' }]
+        username: [{ required: true, trigger: 'blur', message: $t('login.usernameRequired') }],
+        password: [{ required: true, trigger: 'blur', message: $t('login.passwordRequired') }]
       }
       if (this.captchaEnabled) {
-        rules.code = [{ required: true, trigger: 'blur', message: '验证码不能为空' }]
+        rules.code = [{ required: true, trigger: 'blur', message: $t('common.captchaRequired') }]
       }
       return rules
     }
@@ -390,7 +394,7 @@ export default {
       if (point) {
         this.$notify({
           title: '',
-          message: '当前登录状态已过期，请重新登录！',
+          message: $t('login.sessionHasExpiredLogAgain'),
           type: 'warning',
           duration: 5000
         })
@@ -562,6 +566,15 @@ export default {
       }
     }
   }
+}
+
+.login-lang {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 3;
+  height: 32px;
+  color: #606266;
 }
 
 .login-panel {

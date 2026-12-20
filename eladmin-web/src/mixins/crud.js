@@ -6,6 +6,7 @@ import {
   parseTime,
   downloadFile
 } from '@/utils'
+import { t as $t } from '@/i18n'
 
 export default {
   data() {
@@ -129,28 +130,28 @@ export default {
      */
     submitSuccessNotify() {
       this.$notify({
-        title: '提交成功',
+        title: $t('common.submittedSuccessfully'),
         type: 'success',
         duration: 2500
       })
     },
     addSuccessNotify() {
       this.$notify({
-        title: '新增成功',
+        title: $t('common.addedSuccessfully'),
         type: 'success',
         duration: 2500
       })
     },
     editSuccessNotify() {
       this.$notify({
-        title: '编辑成功',
+        title: $t('common.updatedSuccessfully'),
         type: 'success',
         duration: 2500
       })
     },
     delSuccessNotify() {
       this.$notify({
-        title: '删除成功',
+        title: $t('common.deletedSuccessfully'),
         type: 'success',
         duration: 2500
       })
@@ -211,9 +212,9 @@ export default {
      * 多选删除提示
      */
     beforeDelAllMethod() {
-      this.$confirm('你确定删除选中的数据吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('mixins.crud.sureWantDeleteSelectedData'), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.delAllMethod()
@@ -234,7 +235,7 @@ export default {
         this.dleChangePage(ids.length)
         this.init()
         this.$notify({
-          title: '删除成功',
+          title: $t('common.deletedSuccessfully'),
           type: 'success',
           duration: 2500
         })
@@ -350,7 +351,7 @@ export default {
      * 获取弹窗的标题
      */
     getFormTitle() {
-      return this.isAdd ? `新增${this.title}` : `编辑${this.title}`
+      return this.isAdd ? $t('common.addTitle', { title: this.title }) : $t('common.editTitle', { title: this.title })
     },
     /**
      * 通用导出
@@ -359,7 +360,7 @@ export default {
       this.beforeInit()
       this.downloadLoading = true
       download(this.url + '/download', this.params).then(result => {
-        this.downloadFile(result, this.title + '数据', 'xlsx')
+        this.downloadFile(result, this.title + $t('common.data'), 'xlsx')
         this.downloadLoading = false
       }).catch(() => {
         this.downloadLoading = false

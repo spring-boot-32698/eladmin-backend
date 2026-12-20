@@ -15,6 +15,7 @@
  */
 package vip.eladmin.system.controller;
 
+import vip.eladmin.common.i18n.I18nUtils;
 import cn.hutool.core.collection.CollectionUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -67,7 +68,9 @@ public class MenuController {
     public ResponseEntity<List<MenuVo>> buildMenus(){
         List<MenuDto> menuDtoList = menuService.findByUser(SecurityUtils.getCurrentUserId());
         List<MenuDto> menus = menuService.buildTree(menuDtoList);
-        return new ResponseEntity<>(menuService.buildMenus(menus),HttpStatus.OK);
+        List<MenuVo> menuVos = menuService.buildMenus(menus);
+        localizeMenuVos(menuVos);
+        return new ResponseEntity<>(menuVos,HttpStatus.OK);
     }
 
     @ApiOperation("返回全部菜单树")
@@ -75,7 +78,10 @@ public class MenuController {
     @PreAuthorize("@el.check('menu:list','roles:list')")
     public ResponseEntity<List<MenuDto>> queryMenuTree() throws Exception {
         List<MenuDto> menuDtoList = menuService.queryAll(new MenuQueryCriteria(), false);
-        return new ResponseEntity<>(menuService.buildTree(menuDtoList), HttpStatus.OK);
+        List<MenuDto> tree = menuService.buildTree(menuDtoList);
+        // read-only tree (role permissions, parent picker): show titles in the request language
+        localizeMenuDtos(tree);
+        return new ResponseEntity<>(tree, HttpStatus.OK);
     }
 
     @ApiOperation("返回全部的菜单")
@@ -180,5 +186,27 @@ public class MenuController {
             menuService.delete(menuSet);
         }
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    private static void localizeMenuVos(List<MenuVo> menus) {
+        if (menus == null || !I18nUtils.isEnglish()) {
+            return;
+        }
+        for (MenuVo menu : menus) {
+            if (menu.getMeta() != null) {
+                menu.getMeta().setTitle(I18nUtils.data("menu." + menu.getMeta().getTitle(), menu.getMeta().getTitle()));
+            }
+            localizeMenuVos(menu.getChildren());
+        }
+    }
+
+    private static void localizeMenuDtos(List<MenuDto> menus) {
+        if (menus == null || !I18nUtils.isEnglish()) {
+            return;
+        }
+        for (MenuDto menu : menus) {
+            menu.setTitle(I18nUtils.data("menu." + menu.getTitle(), menu.getTitle()));
+            localizeMenuDtos(menu.getChildren());
+        }
     }
 }

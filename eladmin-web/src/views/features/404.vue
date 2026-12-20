@@ -24,11 +24,11 @@
       </div>
       <div class="error-body">
         <div class="error-code">404</div>
-        <h1 class="error-title">找不到这个页面</h1>
-        <p class="error-desc">当前访问的地址不存在，可能已被移除、调整路径，或链接拼写有误。</p>
+        <h1 class="error-title">{{ $t('features.404.pageNotFound') }}</h1>
+        <p class="error-desc">{{ $t('features.404.pageRequestedDoesNotExist') }}</p>
         <div class="error-actions">
-          <el-button type="primary" size="small" icon="HomeFilled" @click="goHome">返回首页</el-button>
-          <el-button size="small" icon="Back" @click="goBack">返回上一页</el-button>
+          <el-button type="primary" size="small" icon="HomeFilled" @click="goHome">{{ $t('common.backHome') }}</el-button>
+          <el-button size="small" icon="Back" @click="goBack">{{ $t('common.goBack') }}</el-button>
         </div>
       </div>
     </main>

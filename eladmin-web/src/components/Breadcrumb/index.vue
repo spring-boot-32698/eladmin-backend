@@ -12,6 +12,7 @@
 <script>
 import { compile } from 'path-to-regexp'
 
+import { t as $t } from '@/i18n'
 export default {
   data() {
     return {
@@ -37,7 +38,7 @@ export default {
       const first = matched[0]
 
       if (!this.isDashboard(first)) {
-        matched = [{ path: '/dashboard', meta: { title: '首页' }}].concat(matched)
+        matched = [{ path: '/dashboard', meta: { title: $t('common.home') }}].concat(matched)
       }
 
       this.levelList = matched.filter(item => item.meta && item.meta.title && item.meta.breadcrumb !== false)

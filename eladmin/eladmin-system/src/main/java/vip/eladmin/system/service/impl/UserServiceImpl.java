@@ -620,7 +620,7 @@ public class UserServiceImpl implements UserService {
         sample.setJobNames("全栈开发");
         sample.setEnabled("启用");
         sample.setRoleNames("普通用户");
-        ExcelUtil.exportExcel(Collections.singletonList(sample), UserImportVo.class, "用户导入模板", "用户导入模板", response);
+        ExcelUtil.exportTemplate(Collections.singletonList(sample), UserImportVo.class, "用户导入模板", "用户导入模板", response);
     }
 
     /**

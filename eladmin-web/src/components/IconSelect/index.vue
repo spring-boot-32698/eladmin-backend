@@ -1,7 +1,7 @@
 <!-- @author zhengjie -->
 <template>
   <div class="icon-body">
-    <el-input v-model="name" style="position: relative;" clearable placeholder="请输入图标名称" @clear="filterIcons" @input="filterIcons">
+    <el-input v-model="name" style="position: relative;" clearable :placeholder="$t('components.iconSelect.enterIconName')" @clear="filterIcons" @input="filterIcons">
       <template #suffix>
         <el-icon class="el-input__icon"><Search /></el-icon>
       </template>

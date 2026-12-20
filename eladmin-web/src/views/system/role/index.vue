@@ -4,13 +4,13 @@
     <div class="head-container">
       <div v-if="crud.props.searchToggle">
         <!-- 搜索 -->
-        <el-input v-model="query.blurry" size="small" clearable placeholder="输入名称、编码或者描述搜索" style="width: 220px;" class="filter-item" @keyup.enter="crud.toQuery" />
+        <el-input v-model="query.blurry" size="small" clearable :placeholder="$t('system.role.searchByNameCodeDescription')" style="width: 220px;" class="filter-item" @keyup.enter="crud.toQuery" />
         <date-range-picker v-model="query.createTime" class="date-item" />
         <rrOperation />
       </div>
       <el-alert
         v-if="!isAdmin"
-        title="首版角色定义、数据范围、可分配白名单与菜单权限仅超级管理员可维护（当前为只读视角）。"
+        :title="$t('system.role.roleDefinitionsDataScopeAssignable')"
         type="info"
         show-icon
         :closable="false"
@@ -35,34 +35,34 @@
       <el-form ref="form" v-loading="dialogLoading" :model="form" :rules="rules" size="small" label-width="84px" class="role-dialog-form">
         <el-tabs v-model="activeDialogTab" class="role-dialog-tabs">
           <!-- 基本信息与权限范围 -->
-          <el-tab-pane label="基础与数据权限" name="basic">
+          <el-tab-pane :label="$t('system.role.basicsDataPermission')" name="basic">
             <el-alert
               v-if="isBuiltInSuperAdminForm"
-              title="内置超级管理员默认拥有全部权限，仅支持修改名称与描述。"
+              :title="$t('system.role.builtSuperAdministratorHasAll2')"
               type="info"
               show-icon
               :closable="false"
               style="margin-bottom: 14px;"
             />
-            <el-form-item label="角色名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入角色名称" />
+            <el-form-item :label="$t('system.role.roleName')" prop="name">
+              <el-input v-model="form.name" :placeholder="$t('system.role.enterRoleName')" />
             </el-form-item>
-            <el-form-item label="角色编码" prop="code">
+            <el-form-item :label="$t('system.role.roleCode')" prop="code">
               <el-input
                 v-model="form.code"
                 :disabled="isBuiltInSuperAdminForm"
-                placeholder="如 finance_auditor（字母开头，允许字母、数字、下划线和连字符）"
+                :placeholder="$t('system.role.eGFinanceAuditorStarts')"
               />
               <div class="form-field-hint">
-                后端可用 @el.hasRole('角色编码') 鉴权，内置超管编码固定为 super_admin。
+                {{ $t('system.role.backendCanAuthorizeWithEl') }}
               </div>
             </el-form-item>
-            <el-form-item label="数据范围" prop="dataScope">
+            <el-form-item :label="$t('system.role.dataScope')" prop="dataScope">
               <el-select
                 v-model="form.dataScope"
                 :disabled="isBuiltInSuperAdminForm"
                 style="width: 100%;"
-                placeholder="请选择数据范围"
+                :placeholder="$t('system.role.selectDataScope')"
                 @change="handleScopeChange"
               >
                 <el-option
@@ -78,13 +78,13 @@
                 </el-option>
               </el-select>
               <div class="form-field-hint">
-                控制此角色可查看和操作的数据范围；账号有多个角色时，各角色权限互不影响。
+                {{ $t('system.role.controlsDataRoleCanView') }}
               </div>
             </el-form-item>
-            <el-form-item v-if="form.dataScope === 'CUSTOM'" label="指定部门" prop="deptIds" class="is-required">
+            <el-form-item v-if="form.dataScope === 'CUSTOM'" :label="$t('system.role.specificDepartments')" prop="deptIds" class="is-required">
               <div class="custom-dept-toolbar">
-                <span class="custom-dept-tip">仅对明确勾选的部门生效</span>
-                <el-checkbox v-model="cascadeDeptChildren">父子联动</el-checkbox>
+                <span class="custom-dept-tip">{{ $t('system.role.onlyAppliesExplicitlyCheckedDepartments') }}</span>
+                <el-checkbox v-model="cascadeDeptChildren">{{ $t('system.role.cascadeParentChild') }}</el-checkbox>
               </div>
               <el-tree-select
                 ref="deptSelect"
@@ -102,39 +102,39 @@
                 check-strictly
                 clearable
                 style="width: 100%;"
-                placeholder="请选择部门"
+                :placeholder="$t('system.role.selectDepartments')"
                 @check="handleDeptCheck"
               />
             </el-form-item>
-            <el-form-item v-if="!isBuiltInSuperAdminForm" label="可分配角色" prop="assignableRoleIds">
+            <el-form-item v-if="!isBuiltInSuperAdminForm" :label="$t('system.role.assignableRoles')" prop="assignableRoleIds">
               <el-select
                 v-model="assignableRoleDatas"
                 multiple
                 clearable
                 style="width: 100%;"
-                placeholder="选填，不需要给别人分角色时留空"
+                :placeholder="$t('system.role.optionalLeaveEmptyIfRole')"
               >
                 <el-option
                   v-for="role in assignableRoleOptions"
                   :key="role.id"
-                  :label="role.name"
+                  :label="$tv(role.name)"
                   :value="role.id"
                 />
               </el-select>
               <div class="form-field-hint">
-                限制该角色最多只能把所选角色分配给其他用户；普通角色留空即可。
+                {{ $t('system.role.limitsWhichRolesRoleCan') }}
               </div>
             </el-form-item>
-            <el-form-item label="描述信息" prop="description" style="margin-bottom: 0;">
-              <el-input v-model="form.description" rows="3" type="textarea" placeholder="选填，简述该角色的业务职责" />
+            <el-form-item :label="$t('system.role.description')" prop="description" style="margin-bottom: 0;">
+              <el-input v-model="form.description" rows="3" type="textarea" :placeholder="$t('system.role.optionalBrieflyDescribeBusinessResponsibility')" />
             </el-form-item>
           </el-tab-pane>
 
           <!-- 菜单权限 -->
-          <el-tab-pane :label="isBuiltInSuperAdminForm ? '菜单权限 (全部)' : (dialogLoading ? `菜单权限 (${form.menuCount != null ? form.menuCount : '...'})` : `菜单权限 (${menuIds.length})`)" name="menu">
+          <el-tab-pane :label="isBuiltInSuperAdminForm ? $t('system.role.menuPermissionsAll') : (dialogLoading ? $t('system.role.menuPermissionsP0', { p0: form.menuCount != null ? form.menuCount : '...' }) : $t('system.role.menuPermissionsLength', { length: menuIds.length }))" name="menu">
             <el-alert
               v-if="isBuiltInSuperAdminForm"
-              title="内置超级管理员默认拥有全部菜单权限，当前仅支持只读查看。"
+              :title="$t('system.role.builtSuperAdministratorHasAll')"
               type="info"
               show-icon
               :closable="false"
@@ -145,14 +145,14 @@
               size="small"
               clearable
               prefix-icon="Search"
-              placeholder="搜索菜单名称或权限标识"
+              :placeholder="$t('system.role.searchByMenuNamePermission')"
               style="margin-bottom: 8px;"
             />
             <div class="menu-tab-toolbar">
               <div class="menu-tree-controls">
-                <el-checkbox v-model="menuExpandAll" @change="handleMenuExpandAll">展开/折叠</el-checkbox>
-                <el-checkbox v-if="!isBuiltInSuperAdminForm" v-model="menuSelectAll" @change="handleMenuSelectAll">全选/全不选</el-checkbox>
-                <el-checkbox v-if="!isBuiltInSuperAdminForm" v-model="menuCascade">父子联动</el-checkbox>
+                <el-checkbox v-model="menuExpandAll" @change="handleMenuExpandAll">{{ $t('system.role.expandCollapse') }}</el-checkbox>
+                <el-checkbox v-if="!isBuiltInSuperAdminForm" v-model="menuSelectAll" @change="handleMenuSelectAll">{{ $t('system.role.selectAllNone') }}</el-checkbox>
+                <el-checkbox v-if="!isBuiltInSuperAdminForm" v-model="menuCascade">{{ $t('system.role.cascadeParentChild') }}</el-checkbox>
               </div>
               <el-button
                 v-if="!isBuiltInSuperAdminForm && menuIds.length > 0"
@@ -160,7 +160,7 @@
                 type="primary"
                 size="small"
                 @click="clearMenuSelection"
-              >清空已选</el-button>
+              >{{ $t('system.role.clearSelection') }}</el-button>
             </div>
             <div class="menu-tree-box">
               <el-tree
@@ -194,8 +194,8 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button :loading="crud.status.cu === 2" :disabled="dialogLoading" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="crud.status.cu === 2" :disabled="dialogLoading" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -209,54 +209,54 @@
       @selection-change="crud.selectionChangeHandler"
     >
       <el-table-column :selectable="checkboxT" type="selection" width="48" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="58" />
-      <el-table-column :show-overflow-tooltip="true" prop="name" min-width="120" label="名称" />
-      <el-table-column :show-overflow-tooltip="true" prop="code" min-width="110" label="角色编码" />
-      <el-table-column prop="dataScope" min-width="104" align="center" label="数据权限">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="58" />
+      <el-table-column :show-overflow-tooltip="true" prop="name" min-width="120" :label="$t('common.name')" :formatter="$tvCell" />
+      <el-table-column :show-overflow-tooltip="true" prop="code" min-width="110" :label="$t('system.role.roleCode')" />
+      <el-table-column prop="dataScope" min-width="104" align="center" :label="$t('system.role.dataPermission')">
         <template #default="scope">
           <el-tag size="small" :type="getScopeTagType(scope.row.dataScope)">
             {{ getScopeLabel(scope.row.dataScope) }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column min-width="88" align="center" label="菜单权限">
+      <el-table-column min-width="88" align="center" :label="$t('system.role.menuPermissions')">
         <template #default="scope">
-          <el-tag v-if="scope.row.code === 'super_admin'" size="small">全部</el-tag>
-          <span v-else>{{ scope.row.menuCount != null ? scope.row.menuCount : (scope.row.menuIds ? scope.row.menuIds.length : 0) }} 项</span>
+          <el-tag v-if="scope.row.code === 'super_admin'" size="small">{{ $t('common.all') }}</el-tag>
+          <span v-else>{{ scope.row.menuCount != null ? scope.row.menuCount : (scope.row.menuIds ? scope.row.menuIds.length : 0) }} {{ $t('common.items') }}</span>
         </template>
       </el-table-column>
-      <el-table-column min-width="96" align="center" label="可分配角色">
+      <el-table-column min-width="96" align="center" :label="$t('system.role.assignableRoles')">
         <template #default="scope">
-          <el-tag v-if="scope.row.code === 'super_admin'" size="small">全部</el-tag>
+          <el-tag v-if="scope.row.code === 'super_admin'" size="small">{{ $t('common.all') }}</el-tag>
           <el-tooltip
             v-else-if="scope.row.assignableRoleNames && scope.row.assignableRoleNames.length > 0"
             :content="formatAssignableNames(scope.row.assignableRoleNames)"
             placement="top"
           >
-            <span class="assignable-count-tip">{{ scope.row.assignableRoleNames.length }} 个</span>
+            <span class="assignable-count-tip">{{ scope.row.assignableRoleNames.length }} {{ $t('common.text2') }}</span>
           </el-tooltip>
           <span v-else>-</span>
         </template>
       </el-table-column>
-      <el-table-column min-width="88" align="center" label="关联用户">
+      <el-table-column min-width="88" align="center" :label="$t('system.role.users')">
         <template #default="scope">
           <span
             v-if="canViewRoleUsers"
             :class="(scope.row.userCount || 0) > 0 ? 'user-count-link' : 'user-count-empty'"
             @click.stop="openUsersDrawer(scope.row)"
-          >{{ scope.row.userCount != null ? scope.row.userCount : 0 }} 人</span>
-          <span v-else>{{ scope.row.userCount != null ? scope.row.userCount : 0 }} 人</span>
+          >{{ scope.row.userCount != null ? scope.row.userCount : 0 }} {{ $t('common.text') }}</span>
+          <span v-else>{{ scope.row.userCount != null ? scope.row.userCount : 0 }} {{ $t('common.text') }}</span>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="160" label="描述">
+      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="160" :label="$t('common.description')">
         <template #default="scope">
-          {{ scope.row.description == null || scope.row.description === '' ? '-' : scope.row.description }}
+          {{ scope.row.description == null || scope.row.description === '' ? '-' : $tv(scope.row.description) }}
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" min-width="156" prop="createTime" label="创建日期" />
+      <el-table-column :show-overflow-tooltip="true" min-width="156" prop="createTime" :label="$t('common.createdAt')" />
       <el-table-column
         v-if="canViewRoleUsers || (isAdmin && checkPer(['roles:edit','roles:del']))"
-        label="操作"
+        :label="$t('common.actions')"
         :width="(isAdmin && checkPer(['roles:edit','roles:del'])) ? 218 : 112"
         align="center"
         fixed="right"
@@ -271,7 +271,7 @@
               icon="User"
               class="role-action-btn"
               @click.stop="openUsersDrawer(scope.row)"
-            >{{ canManageRoleUsers(scope.row) ? '分配用户' : '关联用户' }}</el-button>
+            >{{ canManageRoleUsers(scope.row) ? $t('system.role.assignUsers') : $t('system.role.users') }}</el-button>
             <udOperation
               v-if="isAdmin && checkPer(['roles:edit','roles:del'])"
               :data="scope.row"
@@ -309,6 +309,7 @@ import pagination from '@crud/Pagination.vue'
 import DateRangePicker from '@/components/DateRangePicker/index.vue'
 import { useUserStore } from '@/store'
 
+import { t as $t, tv } from '@/i18n'
 const defaultForm = {
   id: null,
   name: null,
@@ -321,11 +322,11 @@ const defaultForm = {
 }
 
 const DEFAULT_SCOPE_OPTIONS = [
-  { code: 'ALL', label: '全部', description: '可访问全部数据' },
-  { code: 'DEPT_AND_CHILD', label: '本部门及以下', description: '可访问本部门及所有下属部门数据' },
-  { code: 'DEPT', label: '仅本部门', description: '仅可访问本人所属部门数据' },
-  { code: 'CUSTOM', label: '自定义部门', description: '按明确勾选的部门范围访问' },
-  { code: 'SELF', label: '仅本人', description: '仅可访问与本人直接关联的数据' }
+  { code: 'ALL', label: $t('common.all'), description: $t('system.role.accessAllData') },
+  { code: 'DEPT_AND_CHILD', label: $t('system.role.ownDepartmentBelow'), description: $t('system.role.accessDataOwnDepartmentAll') },
+  { code: 'DEPT', label: $t('system.role.ownDepartmentOnly'), description: $t('system.role.accessOnlyDataOwnDepartment') },
+  { code: 'CUSTOM', label: $t('system.role.customDepartments'), description: $t('system.role.accessByExplicitlyCheckedDepartments') },
+  { code: 'SELF', label: $t('system.role.selfOnly'), description: $t('system.role.accessOnlyDataDirectlyRelated') }
 ]
 
 const SCOPE_TAG_TYPE = {
@@ -343,7 +344,7 @@ export default {
   name: 'Role',
   components: { pagination, crudOperation, rrOperation, udOperation, DateRangePicker, roleUsersDrawer },
   cruds() {
-    return CRUD({ title: '角色', url: 'api/roles', sort: 'id,asc', crudMethod: { ...crudRoles }})
+    return CRUD({ title: $t('common.role'), url: 'api/roles', sort: 'id,asc', crudMethod: { ...crudRoles }})
   },
   mixins: [presenter(), header(), form(defaultForm), crud()],
   data() {
@@ -372,7 +373,7 @@ export default {
       deptSelectKey: 0,
       deptTreeProps: {
         value: 'id',
-        label: 'label',
+        label: data => tv(data.label),
         children: 'children',
         isLeaf: 'isLeaf'
       },
@@ -390,19 +391,19 @@ export default {
       },
       rules: {
         name: [
-          { required: true, message: '请输入角色名称', trigger: 'blur' }
+          { required: true, message: $t('system.role.enterRoleName'), trigger: 'blur' }
         ],
         code: [
-          { required: true, message: '请输入角色编码', trigger: 'blur' },
-          { pattern: /^[A-Za-z][A-Za-z0-9_-]{0,63}$/, message: '须以字母开头，最多 64 位，可包含字母、数字、下划线和连字符', trigger: 'blur' },
+          { required: true, message: $t('system.role.enterRoleCode'), trigger: 'blur' },
+          { pattern: /^[A-Za-z][A-Za-z0-9_-]{0,63}$/, message: $t('system.role.mustStartWithLetterUp'), trigger: 'blur' },
           {
             validator: (rule, value, callback) => {
               if (!this.isBuiltInSuperAdminForm && value && value.trim().toLowerCase() === 'super_admin') {
-                callback(new Error('内置超级管理员编码不允许新建或复用'))
+                callback(new Error($t('system.role.builtSuperAdministratorCodeCannot')))
                 return
               }
               if (value && value.trim().toUpperCase().startsWith('ROLE_')) {
-                callback(new Error('角色编码不能以 ROLE_ 开头'))
+                callback(new Error($t('system.role.roleCodeCannotStartWith')))
               } else {
                 callback()
               }
@@ -411,7 +412,7 @@ export default {
           }
         ],
         dataScope: [
-          { required: true, message: '请选择数据范围', trigger: 'change' }
+          { required: true, message: $t('system.role.selectDataScope'), trigger: 'change' }
         ]
       }
     }
@@ -429,7 +430,7 @@ export default {
     menuTreeProps() {
       return {
         children: 'children',
-        label: 'label',
+        label: data => tv(data.label),
         isLeaf: 'leaf',
         disabled: () => this.isBuiltInSuperAdminForm
       }
@@ -580,12 +581,12 @@ export default {
     },
     getMenuTypeText(type) {
       if (type === 0) {
-        return '目录'
+        return $t('common.directory')
       }
       if (type === 1) {
-        return '菜单'
+        return $t('common.menu')
       }
-      return '按钮'
+      return $t('common.button')
     },
     getMenuTypeTag(type) {
       if (type === 0) {
@@ -750,7 +751,7 @@ export default {
       if (!this.isBuiltInSuperAdminForm && crud.form.dataScope === 'CUSTOM' && this.deptDatas.length === 0) {
         this.activeDialogTab = 'basic'
         this.$message({
-          message: '自定义数据权限至少需要选择一个部门',
+          message: $t('system.role.customDataPermissionRequiresAt'),
           type: 'warning'
         })
         return false

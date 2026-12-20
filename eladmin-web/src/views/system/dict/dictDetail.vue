@@ -10,9 +10,9 @@
     >
       <template #header>
         <div class="drawer-title-bar">
-          <span class="drawer-title-text">{{ dict ? (dict.description || dict.name) : '字典项管理' }}</span>
+          <span class="drawer-title-text">{{ dict ? (dict.description || dict.name) : $t('system.dict.dictDetail.dictionaryItems') }}</span>
           <span v-if="dict && dict.name" class="drawer-code-pill">{{ dict.name }}</span>
-          <span class="drawer-count-text">共 {{ crud.page.total }} 项</span>
+          <span class="drawer-count-text">{{ $t('common.total') }} {{ crud.page.total }} {{ $t('common.items') }}</span>
         </div>
       </template>
 
@@ -24,7 +24,7 @@
               v-model="query.label"
               clearable
               size="small"
-              placeholder="输入字典标签搜索"
+              :placeholder="$t('system.dict.dictDetail.searchByLabel')"
               style="width: 200px;"
               @keyup.enter="crud.toQuery"
             />
@@ -32,15 +32,15 @@
               v-model="query.enabled"
               clearable
               size="small"
-              placeholder="状态"
+              :placeholder="$t('common.status')"
               style="width: 105px;"
               @change="crud.toQuery"
             >
-              <el-option label="启用" :value="true" />
-              <el-option label="停用" :value="false" />
+              <el-option :label="$t('common.enable')" :value="true" />
+              <el-option :label="$t('common.disable')" :value="false" />
             </el-select>
-            <el-button size="small" type="primary" icon="Search" @click="crud.toQuery">搜索</el-button>
-            <el-button size="small" icon="RefreshLeft" @click="resetDrawerQuery">重置</el-button>
+            <el-button size="small" type="primary" icon="Search" @click="crud.toQuery">{{ $t('common.search') }}</el-button>
+            <el-button size="small" icon="RefreshLeft" @click="resetDrawerQuery">{{ $t('common.reset') }}</el-button>
           </div>
           <el-button
             v-permission="permission.add"
@@ -49,7 +49,7 @@
             plain
             icon="Plus"
             @click="crud.toAdd()"
-          >新增字典项</el-button>
+          >{{ $t('system.dict.dictDetail.addItem') }}</el-button>
         </div>
 
         <!--字典项表格-->
@@ -59,25 +59,25 @@
           :data="crud.data"
           style="width: 100%;"
         >
-          <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
-          <el-table-column :show-overflow-tooltip="true" prop="label" min-width="150" label="字典标签">
+          <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" />
+          <el-table-column :show-overflow-tooltip="true" prop="label" min-width="150" :label="$t('system.dict.dictDetail.label')">
             <template #default="scope">
               <el-tag
                 v-if="scope.row.tagType"
                 size="small"
                 :type="resolveTagType(scope.row.tagType)"
                 :class="{ 'is-disabled-label': scope.row.enabled === false }"
-              >{{ scope.row.label }}</el-tag>
-              <span v-else :class="{ 'is-disabled-label': scope.row.enabled === false }">{{ scope.row.label }}</span>
+              >{{ $tv(scope.row.label) }}</el-tag>
+              <span v-else :class="{ 'is-disabled-label': scope.row.enabled === false }">{{ $tv(scope.row.label) }}</span>
             </template>
           </el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="value" min-width="160" label="字典值">
+          <el-table-column :show-overflow-tooltip="true" prop="value" min-width="160" :label="$t('system.dict.dictDetail.value')">
             <template #default="scope">
               <span class="dict-value-code">{{ scope.row.value }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="dictSort" width="70" align="center" label="排序" />
-          <el-table-column prop="enabled" width="90" align="center" label="状态">
+          <el-table-column prop="dictSort" width="70" align="center" :label="$t('common.sort')" />
+          <el-table-column prop="enabled" width="90" align="center" :label="$t('common.status')">
             <template #default="scope">
               <el-switch
                 v-if="checkPer(['dict:edit'])"
@@ -86,13 +86,13 @@
                 @change="val => handleToggleEnabled(scope.row, val)"
               />
               <el-tag v-else size="small" :type="scope.row.enabled === false ? 'info' : 'success'">
-                {{ scope.row.enabled === false ? '停用' : '启用' }}
+                {{ scope.row.enabled === false ? $t('common.disable') : $t('common.enable') }}
               </el-tag>
             </template>
           </el-table-column>
           <el-table-column
             v-if="checkPer(['dict:edit','dict:del'])"
-            label="操作"
+            :label="$t('common.actions')"
             width="132"
             align="center"
             fixed="right"
@@ -121,14 +121,14 @@
       width="500px"
     >
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="80px">
-        <el-form-item label="字典标签" prop="label">
-          <el-input v-model.trim="form.label" placeholder="例如：启用" />
+        <el-form-item :label="$t('system.dict.dictDetail.label')" prop="label">
+          <el-input v-model.trim="form.label" :placeholder="$t('system.dict.dictDetail.eGEnabled')" />
         </el-form-item>
-        <el-form-item label="字典值" prop="value">
-          <el-input v-model.trim="form.value" placeholder="例如：true" />
+        <el-form-item :label="$t('system.dict.dictDetail.value')" prop="value">
+          <el-input v-model.trim="form.value" :placeholder="$t('system.dict.dictDetail.eGTrue')" />
         </el-form-item>
-        <el-form-item label="标签样式" prop="tagType">
-          <el-select v-model="form.tagType" clearable style="width: 100%;" placeholder="默认（纯文本）">
+        <el-form-item :label="$t('system.dict.dictDetail.tagStyle')" prop="tagType">
+          <el-select v-model="form.tagType" clearable style="width: 100%;" :placeholder="$t('system.dict.dictDetail.defaultPlainText')">
             <el-option
               v-for="item in tagTypeOptions"
               :key="item.value"
@@ -144,15 +144,15 @@
         </el-form-item>
         <el-row :gutter="16" class="detail-dialog-row">
           <el-col :span="12">
-            <el-form-item label="排序" prop="dictSort" style="margin-bottom: 0;">
+            <el-form-item :label="$t('common.sort')" prop="dictSort" style="margin-bottom: 0;">
               <el-input-number v-model.number="form.dictSort" :min="0" :max="999" controls-position="right" style="width: 100%;" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="状态" prop="enabled" label-width="56px" style="margin-bottom: 0;">
+            <el-form-item :label="$t('common.status')" prop="enabled" label-width="56px" style="margin-bottom: 0;">
               <el-radio-group v-model="form.enabled">
-                <el-radio :value="true">启用</el-radio>
-                <el-radio :value="false">停用</el-radio>
+                <el-radio :value="true">{{ $t('common.enable') }}</el-radio>
+                <el-radio :value="false">{{ $t('common.disable') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -160,8 +160,8 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -174,14 +174,15 @@ import CRUD, { presenter, header, form } from '@crud/crud'
 import pagination from '@crud/Pagination'
 import udOperation from '@crud/UD.operation'
 
+import { t as $t } from '@/i18n'
 const defaultForm = { id: null, label: null, value: null, tagType: '', dictSort: 1, enabled: true }
 
 const TAG_TYPE_OPTIONS = [
-  { value: 'primary', label: '主要' },
-  { value: 'success', label: '成功' },
-  { value: 'warning', label: '警告' },
-  { value: 'danger', label: '危险' },
-  { value: 'info', label: '信息' }
+  { value: 'primary', label: $t('system.dict.dictDetail.primary') },
+  { value: 'success', label: $t('common.success') },
+  { value: 'warning', label: $t('system.dict.dictDetail.warning') },
+  { value: 'danger', label: $t('system.dict.dictDetail.danger') },
+  { value: 'info', label: $t('system.dict.dictDetail.info') }
 ]
 
 /**
@@ -193,7 +194,7 @@ export default {
   cruds() {
     return [
       CRUD({
-        title: '字典项',
+        title: $t('common.dictionaryItem'),
         url: 'api/dictDetail',
         query: { dictName: '', label: '', enabled: null },
         sort: ['dictSort,asc', 'id,asc'],
@@ -241,13 +242,13 @@ export default {
       tagTypeOptions: TAG_TYPE_OPTIONS,
       rules: {
         label: [
-          { required: true, message: '请输入字典标签', trigger: 'blur' }
+          { required: true, message: $t('system.dict.dictDetail.enterLabel'), trigger: 'blur' }
         ],
         value: [
-          { required: true, message: '请输入字典值', trigger: 'blur' }
+          { required: true, message: $t('system.dict.dictDetail.enterValue'), trigger: 'blur' }
         ],
         dictSort: [
-          { required: true, message: '请输入序号', trigger: 'blur', type: 'number' }
+          { required: true, message: $t('common.enterSortNumber'), trigger: 'blur', type: 'number' }
         ]
       }
     }
@@ -325,7 +326,7 @@ export default {
         dictSort: row.dictSort,
         enabled
       }).then(() => {
-        this.$message.success(enabled ? '已启用该字典项' : '已停用该字典项')
+        this.$message.success(enabled ? $t('system.dict.dictDetail.dictionaryItemEnabled') : $t('system.dict.dictDetail.dictionaryItemDisabled'))
         this.$emit('changed')
       }).catch(() => {
         row.enabled = previous

@@ -14,7 +14,7 @@
             :loading="crud.delAllLoading"
             @click="confirmDelAll()"
           >
-            清空
+            {{ $t('common.clear') }}
           </el-button>
         </template>
       </crudOperation>
@@ -24,31 +24,31 @@
       <el-table-column type="expand" width="48">
         <template #default="props">
           <el-form label-position="left" class="demo-table-expand">
-            <el-form-item label="请求方法">
+            <el-form-item :label="$t('common.method')">
               <span>{{ props.row.method }}</span>
             </el-form-item>
-            <el-form-item label="请求参数">
+            <el-form-item :label="$t('common.parameters')">
               <span>{{ props.row.params }}</span>
             </el-form-item>
           </el-form>
         </template>
       </el-table-column>
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
-      <el-table-column :show-overflow-tooltip="true" prop="username" min-width="100" label="用户名" />
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" />
+      <el-table-column :show-overflow-tooltip="true" prop="username" min-width="100" :label="$t('common.username')" />
       <el-table-column :show-overflow-tooltip="true" prop="requestIp" min-width="125" label="IP" />
-      <el-table-column :show-overflow-tooltip="true" prop="address" min-width="120" label="IP来源" />
-      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="180" label="描述" />
-      <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="175" label="浏览器" />
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" min-width="175" label="创建日期" />
-      <el-table-column label="异常详情" width="105" align="center" fixed="right">
+      <el-table-column :show-overflow-tooltip="true" prop="address" min-width="120" :label="$t('common.ipSource')" />
+      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="180" :label="$t('common.description')" />
+      <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="175" :label="$t('common.browser')" />
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" min-width="175" :label="$t('common.createdAt')" />
+      <el-table-column :label="$t('common.exceptionDetails')" width="105" align="center" fixed="right">
         <template #default="scope">
-          <el-button size="small" link icon="View" @click="info(scope.row.id)">查看详情</el-button>
+          <el-button size="small" link icon="View" @click="info(scope.row.id)">{{ $t('common.viewDetails') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
-    <el-dialog v-model="dialog" title="异常详情" append-to-body top="5vh" width="82%">
+    <el-dialog v-model="dialog" :title="$t('common.exceptionDetails')" append-to-body top="5vh" width="82%">
       <div v-loading="detailLoading" class="error-stack-wrap">
-        <pre class="error-stack">{{ errorInfo || '暂无异常堆栈信息' }}</pre>
+        <pre class="error-stack">{{ errorInfo || $t('monitor.log.errorLog.noExceptionStackTrace') }}</pre>
       </div>
     </el-dialog>
     <!--分页组件-->
@@ -63,11 +63,12 @@ import CRUD, { presenter } from '@crud/crud'
 import crudOperation from '@crud/CRUD.operation'
 import pagination from '@crud/Pagination'
 
+import { t as $t } from '@/i18n'
 export default {
   name: 'ErrorLog',
   components: { Search, crudOperation, pagination },
   cruds() {
-    return CRUD({ title: '异常日志', url: 'api/logs/error' })
+    return CRUD({ title: $t('monitor.log.errorLog.errorLogs'), url: 'api/logs/error' })
   },
   mixins: [presenter()],
   data() {
@@ -97,9 +98,9 @@ export default {
       })
     },
     confirmDelAll() {
-      this.$confirm(`确认清空所有异常日志吗?`, '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('monitor.log.errorLog.sureWantClearAllError', {  }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.crud.delAllLoading = true

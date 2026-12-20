@@ -11,7 +11,7 @@
       type="primary"
       icon="Edit"
       @click.stop="toEdit"
-    >修改</el-button>
+    >{{ $t('common.edit') }}</el-button>
     <el-button
       v-if="permission.del && !popoverMounted"
       v-permission="permission.del"
@@ -22,7 +22,7 @@
       icon="Delete"
       class="ud-btn-delete"
       @click.stop="toDelete"
-    >删除</el-button>
+    >{{ $t('common.delete') }}</el-button>
     <el-popover
       v-else-if="permission.del"
       ref="popover"
@@ -40,13 +40,13 @@
         <span class="confirm-popover-msg">{{ msg }}</span>
       </div>
       <div class="confirm-popover-actions">
-        <el-button size="small" @click="doCancel">取消</el-button>
+        <el-button size="small" @click="doCancel">{{ $t('common.cancel') }}</el-button>
         <el-button
           :loading="(crud.dataStatus[crud.getDataId(data)] || {}).delete === 2"
           type="primary"
           size="small"
           @click="crud.doDelete(data)"
-        >确定</el-button>
+        >{{ $t('common.ok') }}</el-button>
       </div>
       <template #reference>
         <el-button
@@ -57,7 +57,7 @@
           icon="Delete"
           class="ud-btn-delete"
           @click.stop="toDelete"
-        >删除</el-button>
+        >{{ $t('common.delete') }}</el-button>
       </template>
     </el-popover>
   </div>
@@ -65,6 +65,7 @@
 <script>
 import CRUD, { crud } from '@crud/crud'
 
+import { t as $t } from '@/i18n'
 // 全局唯一激活中的删除确认弹层，保证表格多行之间互斥展示
 let activePopoverInstance = null
 
@@ -92,7 +93,7 @@ export default {
     },
     msg: {
       type: String,
-      default: '确定删除本条数据吗？'
+      default: $t('components.crud.udOperation.sureWantDeleteRecord')
     }
   },
   data() {

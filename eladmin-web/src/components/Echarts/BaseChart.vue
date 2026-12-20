@@ -8,6 +8,7 @@ import * as echarts from 'echarts'
 import { debounce } from '@/utils'
 import { useAppStore } from '@/store'
 
+import { t as $t } from '@/i18n'
 export default {
   name: 'BaseChart',
   props: {
@@ -62,7 +63,7 @@ export default {
       if (!this.chart) return
       if (val) {
         this.chart.showLoading({
-          text: '加载中...',
+          text: $t('components.echarts.baseChart.loading'),
           color: '#2563eb',
           textColor: '#64748b',
           maskColor: 'rgba(255, 255, 255, 0.72)'

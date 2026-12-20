@@ -4,7 +4,7 @@
       v-model="query.blurry"
       clearable
       size="small"
-      placeholder="请输入你要搜索的内容"
+      :placeholder="$t('monitor.log.search.enterWhatWantSearch')"
       style="width: 200px;"
       class="filter-item"
       @keyup.enter="crud.toQuery"

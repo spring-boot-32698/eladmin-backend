@@ -13,7 +13,7 @@
         icon="Plus"
         @click="crud.toAdd"
       >
-        新增
+        {{ $t('components.crud.crudOperation.add') }}
       </el-button>
       <el-button
         v-if="crud.optShow.edit"
@@ -26,7 +26,7 @@
         :disabled="crud.selections.length !== 1"
         @click="crud.toEdit(crud.selections[0])"
       >
-        修改
+        {{ $t('common.edit') }}
       </el-button>
       <el-button
         v-if="crud.optShow.del"
@@ -40,7 +40,7 @@
         :disabled="crud.selections.length === 0"
         @click="toDelete(crud.selections)"
       >
-        删除
+        {{ $t('common.delete') }}
       </el-button>
       <!--导出前插槽-->
       <slot name="beforeDownload" />
@@ -54,12 +54,12 @@
         plain
         icon="Download"
         @click="crud.doExport"
-      >导出</el-button>
+      >{{ $t('common.export') }}</el-button>
       <!--右侧-->
       <slot name="right" />
     </span>
     <div class="crud-opts-right">
-      <el-tooltip :content="crud.props.searchToggle ? '隐藏搜索' : '显示搜索'" placement="top">
+      <el-tooltip :content="crud.props.searchToggle ? $t('components.crud.crudOperation.hideSearch') : $t('components.crud.crudOperation.showSearch')" placement="top">
         <el-button
           size="small"
           circle
@@ -67,7 +67,7 @@
           @click="toggleSearch()"
         />
       </el-tooltip>
-      <el-tooltip content="刷新" placement="top">
+      <el-tooltip :content="$t('common.refresh')" placement="top">
         <el-button
           size="small"
           circle
@@ -83,7 +83,7 @@
       >
         <template #reference>
           <span class="crud-columns-trigger">
-            <el-tooltip content="显隐列" placement="top">
+            <el-tooltip :content="$t('components.crud.crudOperation.columns')" placement="top">
               <el-button
                 size="small"
                 circle
@@ -98,7 +98,7 @@
             :indeterminate="allColumnsSelectedIndeterminate"
             @change="handleCheckAllChange"
           >
-            全选
+            {{ $t('components.crud.crudOperation.selectAll') }}
           </el-checkbox>
         </div>
         <div class="crud-columns-list">
@@ -120,6 +120,7 @@
 import { markRaw } from 'vue'
 import CRUD, { crud } from '@crud/crud'
 
+import { t as $t } from '@/i18n'
 export default {
   mixins: [crud()],
   props: {
@@ -201,9 +202,9 @@ export default {
       }
     },
     toDelete(datas) {
-      this.$confirm(`确认删除选中的${datas.length}条数据?`, '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('components.crud.crudOperation.sureWantDeleteLengthSelected', { length: datas.length }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.crud.doDelete(datas)
@@ -231,7 +232,7 @@ export default {
         selectedCount += column.visible ? 1 : 0
       })
       if (selectedCount === 0) {
-        this.crud.notify('请至少选择一列', CRUD.NOTIFICATION_TYPE.WARNING)
+        this.crud.notify($t('components.crud.crudOperation.selectAtLeastOneColumn'), CRUD.NOTIFICATION_TYPE.WARNING)
         this.$nextTick(() => {
           item.visible = true
         })

@@ -3,9 +3,9 @@
     <div class="charts-shell">
       <section class="panel-card gallery-header">
         <div class="header-main">
-          <h2 class="gallery-title">图表库示例</h2>
+          <h2 class="gallery-title">{{ $t('components.echarts.chartExamples') }}</h2>
           <p class="gallery-desc">
-            基于 <code>BaseChart</code> 与 <code>chartTheme</code> 封装，升级至 ECharts 6 并支持窗口缩放与侧边栏折叠自适应。
+            {{ $t('components.echarts.built') }} <code>BaseChart</code> {{ $t('common.and') }} <code>chartTheme</code> {{ $t('components.echarts.upgradedECharts6WithAutomatic') }}
           </p>
         </div>
         <el-button
@@ -15,7 +15,7 @@
           icon="Refresh"
           @click="refreshMockData"
         >
-          刷新示例数据
+          {{ $t('components.echarts.refreshSampleData') }}
         </el-button>
       </section>
 
@@ -58,6 +58,7 @@ import {
   createHorizontalGradient
 } from '@/components/Echarts/chartTheme'
 
+import { t as $t } from '@/i18n'
 function randomInRange(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min
 }
@@ -69,11 +70,11 @@ function createInitialState() {
     quarterRevenue: [320, 412, 486, 548],
     quarterCost: [215, 268, 304, 336],
     sourceValues: [
-      { value: 3350, name: '直接访问' },
-      { value: 2480, name: '搜索引擎' },
-      { value: 1960, name: '内部系统' },
-      { value: 1240, name: '合作伙伴' },
-      { value: 820, name: '邮件推广' }
+      { value: 3350, name: $t('components.echarts.direct') },
+      { value: 2480, name: $t('components.echarts.searchEngine') },
+      { value: 1960, name: $t('components.echarts.internalSystem') },
+      { value: 1240, name: $t('components.echarts.partners') },
+      { value: 820, name: $t('components.echarts.emailMarketing') }
     ],
     moduleRanks: [1420, 1890, 2360, 2840, 3420, 4180],
     requestCounts: [42, 56, 51, 64, 72, 34, 29],
@@ -104,7 +105,7 @@ export default {
           ...BASE_LEGEND,
           top: 0,
           right: 4,
-          data: ['页面浏览 (PV)', '独立访客 (UV)']
+          data: [$t('components.echarts.pageViewsPv'), $t('components.echarts.uniqueVisitorsUv')]
         },
         grid: {
           top: 38,
@@ -116,7 +117,7 @@ export default {
         xAxis: {
           type: 'category',
           boundaryGap: false,
-          data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+          data: [$t('common.mon'), $t('common.tue'), $t('common.wed'), $t('common.thu'), $t('common.fri'), $t('common.sat'), $t('common.sun')],
           axisLine: BASE_AXIS_LINE,
           axisTick: { show: false },
           axisLabel: BASE_AXIS_LABEL
@@ -130,7 +131,7 @@ export default {
         },
         series: [
           {
-            name: '页面浏览 (PV)',
+            name: $t('components.echarts.pageViewsPv'),
             type: 'line',
             smooth: true,
             symbol: 'circle',
@@ -143,7 +144,7 @@ export default {
             data: this.mock.pvList
           },
           {
-            name: '独立访客 (UV)',
+            name: $t('components.echarts.uniqueVisitorsUv'),
             type: 'line',
             smooth: true,
             symbol: 'circle',
@@ -170,7 +171,7 @@ export default {
           ...BASE_LEGEND,
           top: 0,
           right: 4,
-          data: ['营业收入', '运营成本']
+          data: [$t('components.echarts.revenue'), $t('components.echarts.operatingCost')]
         },
         grid: {
           top: 38,
@@ -181,7 +182,7 @@ export default {
         },
         xAxis: {
           type: 'category',
-          data: ['第一季度', '第二季度', '第三季度', '第四季度'],
+          data: [$t('components.echarts.q1'), $t('components.echarts.q2'), $t('components.echarts.q3'), $t('components.echarts.q4')],
           axisLine: BASE_AXIS_LINE,
           axisTick: { show: false },
           axisLabel: BASE_AXIS_LABEL
@@ -192,13 +193,13 @@ export default {
           axisTick: { show: false },
           axisLabel: {
             ...BASE_AXIS_LABEL,
-            formatter: '{value} 万'
+            formatter: $t('components.echarts.value10k')
           },
           splitLine: BASE_SPLIT_LINE
         },
         series: [
           {
-            name: '营业收入',
+            name: $t('components.echarts.revenue'),
             type: 'bar',
             barMaxWidth: 22,
             itemStyle: {
@@ -207,7 +208,7 @@ export default {
             data: this.mock.quarterRevenue
           },
           {
-            name: '运营成本',
+            name: $t('components.echarts.operatingCost'),
             type: 'bar',
             barMaxWidth: 22,
             itemStyle: {
@@ -224,7 +225,7 @@ export default {
         color: CHART_COLORS,
         title: {
           text: total.toLocaleString(),
-          subtext: '总访问次数',
+          subtext: $t('components.echarts.totalVisits'),
           left: 'center',
           top: '35%',
           itemGap: 4,
@@ -252,7 +253,7 @@ export default {
         },
         series: [
           {
-            name: '访问来源',
+            name: $t('components.echarts.trafficSource'),
             type: 'pie',
             radius: ['52%', '74%'],
             center: ['50%', '43%'],
@@ -291,7 +292,7 @@ export default {
         },
         yAxis: {
           type: 'category',
-          data: ['缓存监控', '定时任务', '代码生成', '字典管理', '角色管理', '用户管理'],
+          data: [$t('common.cacheMonitor'), $t('common.scheduledJobs'), $t('common.codeGenerator'), $t('common.dictionaries'), $t('common.roles'), $t('common.users')],
           axisLine: BASE_AXIS_LINE,
           axisTick: { show: false },
           axisLabel: {
@@ -301,7 +302,7 @@ export default {
         },
         series: [
           {
-            name: '访问次数',
+            name: $t('components.echarts.visits'),
             type: 'bar',
             barWidth: 14,
             itemStyle: {
@@ -331,7 +332,7 @@ export default {
           ...BASE_LEGEND,
           top: 0,
           left: 'center',
-          data: ['请求量 (千次)', '平均耗时 (ms)']
+          data: [$t('components.echarts.requestsThousands'), $t('components.echarts.avgLatencyMs')]
         },
         grid: {
           top: 52,
@@ -342,7 +343,7 @@ export default {
         },
         xAxis: {
           type: 'category',
-          data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+          data: [$t('common.mon'), $t('common.tue'), $t('common.wed'), $t('common.thu'), $t('common.fri'), $t('common.sat'), $t('common.sun')],
           axisLine: BASE_AXIS_LINE,
           axisTick: { show: false },
           axisLabel: BASE_AXIS_LABEL
@@ -350,7 +351,7 @@ export default {
         yAxis: [
           {
             type: 'value',
-            name: '千次',
+            name: $t('components.echarts.thousands'),
             nameTextStyle: {
               color: PALETTE.textMuted,
               fontSize: 11
@@ -362,7 +363,7 @@ export default {
           },
           {
             type: 'value',
-            name: '耗时(ms)',
+            name: $t('components.echarts.latencyMs'),
             min: 0,
             max: 80,
             nameTextStyle: {
@@ -377,7 +378,7 @@ export default {
         ],
         series: [
           {
-            name: '请求量 (千次)',
+            name: $t('components.echarts.requestsThousands'),
             type: 'bar',
             barMaxWidth: 20,
             itemStyle: {
@@ -386,7 +387,7 @@ export default {
             data: this.mock.requestCounts
           },
           {
-            name: '平均耗时 (ms)',
+            name: $t('components.echarts.avgLatencyMs'),
             type: 'line',
             yAxisIndex: 1,
             smooth: true,
@@ -408,7 +409,7 @@ export default {
         },
         series: [
           {
-            name: '任务达成率',
+            name: $t('components.echarts.taskCompletion'),
             type: 'gauge',
             radius: '86%',
             center: ['50%', '55%'],
@@ -464,7 +465,7 @@ export default {
             data: [
               {
                 value: rate,
-                name: '本月目标达成率'
+                name: $t('components.echarts.monthlyTargetCompletionRate')
               }
             ]
           }
@@ -475,44 +476,44 @@ export default {
       return [
         {
           key: 'trend',
-          title: '流量趋势面积图',
-          subtitle: '近 7 日页面浏览量与独立访客趋势',
-          tag: '折线面积图',
+          title: $t('components.echarts.trafficTrendAreaChart'),
+          subtitle: $t('components.echarts.pageViewsUniqueVisitorsOver'),
+          tag: $t('components.echarts.lineAreaChart'),
           option: this.trendAreaOption
         },
         {
           key: 'bar',
-          title: '季度营收与成本对比',
-          subtitle: '按季度统计营业收入与运营支出',
-          tag: '分组柱状图',
+          title: $t('components.echarts.quarterlyRevenueVsCost'),
+          subtitle: $t('components.echarts.quarterlyRevenueOperatingExpenses'),
+          tag: $t('components.echarts.groupedBarChart'),
           option: this.groupedBarOption
         },
         {
           key: 'pie',
-          title: '业务流量来源占比',
-          subtitle: '各访问来源渠道贡献明细',
-          tag: '环形占比图',
+          title: $t('components.echarts.trafficSourceShare'),
+          subtitle: $t('components.echarts.contributionBreakdownByTrafficSource'),
+          tag: $t('components.echarts.donutChart'),
           option: this.ringPieOption
         },
         {
           key: 'rank',
-          title: '热门功能模块访问排行',
-          subtitle: '后台各主要模块累计访问次数对比',
-          tag: '水平条形图',
+          title: $t('components.echarts.mostVisitedModules'),
+          subtitle: $t('components.echarts.cumulativeVisitsMainAdminModules'),
+          tag: $t('components.echarts.horizontalBarChart'),
           option: this.rankingBarOption
         },
         {
           key: 'combo',
-          title: '接口请求量与平均耗时',
-          subtitle: '双 Y 轴联动观察吞吐量与响应延迟',
-          tag: '柱线混合图',
+          title: $t('components.echarts.apiRequestsAverageLatency'),
+          subtitle: $t('components.echarts.dualYAxesThroughputResponse'),
+          tag: $t('components.echarts.barLineComboChart'),
           option: this.mixedComboOption
         },
         {
           key: 'gauge',
-          title: '月度任务达成率',
-          subtitle: '当月计划任务完成进度指标',
-          tag: '仪表盘',
+          title: $t('components.echarts.monthlyTaskCompletion'),
+          subtitle: $t('components.echarts.progressPlannedTasksMonth'),
+          tag: $t('components.echarts.gauge'),
           option: this.gaugeOption
         }
       ]
@@ -532,11 +533,11 @@ export default {
         quarterRevenue: rev,
         quarterCost: cost,
         sourceValues: [
-          { value: randomInRange(2600, 3800), name: '直接访问' },
-          { value: randomInRange(1800, 2800), name: '搜索引擎' },
-          { value: randomInRange(1400, 2200), name: '内部系统' },
-          { value: randomInRange(900, 1500), name: '合作伙伴' },
-          { value: randomInRange(500, 1000), name: '邮件推广' }
+          { value: randomInRange(2600, 3800), name: $t('components.echarts.direct') },
+          { value: randomInRange(1800, 2800), name: $t('components.echarts.searchEngine') },
+          { value: randomInRange(1400, 2200), name: $t('components.echarts.internalSystem') },
+          { value: randomInRange(900, 1500), name: $t('components.echarts.partners') },
+          { value: randomInRange(500, 1000), name: $t('components.echarts.emailMarketing') }
         ],
         moduleRanks: rankVals,
         requestCounts: Array.from({ length: 7 }, () => randomInRange(28, 86)),

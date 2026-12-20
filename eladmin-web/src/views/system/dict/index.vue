@@ -7,7 +7,7 @@
           v-model="query.blurry"
           clearable
           size="small"
-          placeholder="输入字典编码或名称搜索"
+          :placeholder="$t('system.dict.searchByCodeName')"
           style="width: 220px;"
           class="filter-item"
           @keyup.enter="crud.toQuery"
@@ -27,18 +27,18 @@
       width="500px"
     >
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="80px">
-        <el-form-item label="字典编码" prop="name">
-          <el-input v-model.trim="form.name" placeholder="例如：user_status" />
-          <div class="dict-form-hint">供业务代码引用，建议使用小写下划线命名</div>
+        <el-form-item :label="$t('system.dict.dictionaryCode')" prop="name">
+          <el-input v-model.trim="form.name" :placeholder="$t('system.dict.eGUserStatus2')" />
+          <div class="dict-form-hint">{{ $t('system.dict.referencedByBusinessCodeLowercase') }}</div>
         </el-form-item>
-        <el-form-item label="字典名称" prop="description" style="margin-bottom: 0;">
-          <el-input v-model.trim="form.description" placeholder="例如：用户状态" />
+        <el-form-item :label="$t('system.dict.dictionaryName')" prop="description" style="margin-bottom: 0;">
+          <el-input v-model.trim="form.description" :placeholder="$t('system.dict.eGUserStatus')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -52,33 +52,33 @@
       @selection-change="crud.selectionChangeHandler"
     >
       <el-table-column type="selection" width="48" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
-      <el-table-column :show-overflow-tooltip="true" prop="name" min-width="180" label="字典编码">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" />
+      <el-table-column :show-overflow-tooltip="true" prop="name" min-width="180" :label="$t('system.dict.dictionaryCode')">
         <template #default="scope">
           <span class="dict-code-link" @click="openDetailDrawer(scope.row)">
             {{ scope.row.name }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="160" label="字典名称">
+      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="160" :label="$t('system.dict.dictionaryName')">
         <template #default="scope">
-          {{ scope.row.description || '-' }}
+          {{ $tv(scope.row.description) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column min-width="110" label="字典项">
+      <el-table-column min-width="110" :label="$t('common.dictionaryItem')">
         <template #default="scope">
           <span
             :class="getDetailCount(scope.row) > 0 ? 'dict-count-link' : 'dict-count-empty'"
             @click="openDetailDrawer(scope.row)"
           >
-            {{ getDetailCount(scope.row) }} 项
+            {{ getDetailCount(scope.row) }} {{ $t('common.items') }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" min-width="190" label="创建日期" />
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" min-width="190" :label="$t('common.createdAt')" />
       <el-table-column
         v-if="checkPer(['dict:list','dict:add','dict:edit','dict:del'])"
-        label="操作"
+        :label="$t('common.actions')"
         width="200"
         align="center"
         fixed="right"
@@ -92,7 +92,7 @@
               icon="CollectionTag"
               class="dict-action-btn"
               @click.stop="openDetailDrawer(scope.row)"
-            >字典项</el-button>
+            >{{ $t('common.dictionaryItem') }}</el-button>
             <udOperation
               :data="scope.row"
               :permission="permission"
@@ -124,6 +124,7 @@ import pagination from '@crud/Pagination'
 import rrOperation from '@crud/RR.operation'
 import udOperation from '@crud/UD.operation'
 
+import { t as $t } from '@/i18n'
 const defaultForm = { id: null, name: null, description: null }
 
 export default {
@@ -131,7 +132,7 @@ export default {
   components: { crudOperation, pagination, rrOperation, udOperation, dictDetail },
   cruds() {
     return [
-      CRUD({ title: '字典', url: 'api/dict', crudMethod: { ...crudDict }})
+      CRUD({ title: $t('system.dict.dictionary'), url: 'api/dict', crudMethod: { ...crudDict }})
     ]
   },
   mixins: [presenter(), header(), form(defaultForm)],
@@ -141,7 +142,7 @@ export default {
       activeDict: null,
       rules: {
         name: [
-          { required: true, message: '请输入字典编码', trigger: 'blur' }
+          { required: true, message: $t('system.dict.enterDictionaryCode'), trigger: 'blur' }
         ]
       },
       permission: {

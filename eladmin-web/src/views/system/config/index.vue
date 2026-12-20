@@ -7,7 +7,7 @@
           v-model="query.blurry"
           clearable
           size="small"
-          placeholder="输入参数名称、键名或备注搜索"
+          :placeholder="$t('system.config.searchByNameKeyRemark')"
           style="width: 240px;"
           class="filter-item"
           @keyup.enter="crud.toQuery"
@@ -16,13 +16,13 @@
           v-model="query.builtIn"
           clearable
           size="small"
-          placeholder="系统内置"
+          :placeholder="$t('system.config.built')"
           class="filter-item"
           style="width: 120px;"
           @change="crud.toQuery"
         >
-          <el-option label="是" :value="true" />
-          <el-option label="否" :value="false" />
+          <el-option :label="$t('common.yes')" :value="true" />
+          <el-option :label="$t('common.no2')" :value="false" />
         </el-select>
         <date-range-picker v-model="query.createTime" class="date-item" />
         <rrOperation />
@@ -39,7 +39,7 @@
             icon="Refresh"
             @click="handleRefreshCache"
           >
-            刷新缓存
+            {{ $t('system.config.refreshCache') }}
           </el-button>
         </template>
       </crudOperation>
@@ -55,53 +55,53 @@
       width="520px"
     >
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="80px">
-        <el-form-item label="参数名称" prop="name">
-          <el-input v-model.trim="form.name" placeholder="例如：用户初始密码" maxlength="120" />
+        <el-form-item :label="$t('system.config.name')" prop="name">
+          <el-input v-model.trim="form.name" :placeholder="$t('system.config.eGInitialUserPassword')" maxlength="120" />
         </el-form-item>
-        <el-form-item label="参数键名" prop="configKey">
+        <el-form-item :label="$t('system.config.key')" prop="configKey">
           <el-input
             v-model.trim="form.configKey"
             :disabled="isBuiltInEditing"
-            placeholder="例如：sys.user.initPassword"
+            :placeholder="$t('system.config.eGSysUserInitPassword')"
             maxlength="120"
           />
           <div class="config-form-hint">
-            {{ isBuiltInEditing ? '系统内置参数不允许修改参数键名' : '须以字母开头，可包含字母、数字、点、下划线和连字符' }}
+            {{ isBuiltInEditing ? $t('system.config.keyBuiltParameterCannotChanged') : $t('system.config.mustStartWithLetterMay') }}
           </div>
         </el-form-item>
-        <el-form-item label="参数键值" prop="configValue">
+        <el-form-item :label="$t('system.config.value')" prop="configValue">
           <el-input
             v-model="form.configValue"
             type="textarea"
             :rows="2"
             maxlength="1000"
-            placeholder="请输入参数键值（可选参数可留空，如备案号）"
+            :placeholder="$t('system.config.enterValueOptionalParametersSuch')"
           />
         </el-form-item>
-        <el-form-item label="系统内置" prop="builtIn">
+        <el-form-item :label="$t('system.config.built')" prop="builtIn">
           <el-radio-group v-model="form.builtIn" :disabled="isBuiltInEditing">
-            <el-radio :value="true">是</el-radio>
-            <el-radio :value="false">否</el-radio>
+            <el-radio :value="true">{{ $t('common.yes') }}</el-radio>
+            <el-radio :value="false">{{ $t('common.no2') }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="排序" prop="configSort">
+        <el-form-item :label="$t('common.sort')" prop="configSort">
           <el-input-number v-model.number="form.configSort" :min="0" :max="999" controls-position="right" style="width: 140px;" />
-          <span class="config-form-hint" style="display: inline-block; margin-left: 10px; margin-top: 0;">数值越小排在越前面</span>
+          <span class="config-form-hint" style="display: inline-block; margin-left: 10px; margin-top: 0;">{{ $t('system.config.smallerValuesComeFirst') }}</span>
         </el-form-item>
-        <el-form-item label="备注" prop="remark" style="margin-bottom: 0;">
+        <el-form-item :label="$t('common.remark')" prop="remark" style="margin-bottom: 0;">
           <el-input
             v-model="form.remark"
             type="textarea"
             :rows="2"
             maxlength="500"
-            placeholder="选填：说明参数用途与可选值"
+            :placeholder="$t('system.config.optionalDescribePurposeAllowedValues')"
           />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -115,37 +115,37 @@
       @selection-change="crud.selectionChangeHandler"
     >
       <el-table-column type="selection" width="48" :selectable="checkboxT" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="64" />
-      <el-table-column :show-overflow-tooltip="true" prop="name" width="136" label="参数名称" />
-      <el-table-column :show-overflow-tooltip="true" prop="configKey" width="225" label="参数键名">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="64" />
+      <el-table-column :show-overflow-tooltip="true" prop="name" width="136" :label="$t('system.config.name')" :formatter="$tvCell" />
+      <el-table-column :show-overflow-tooltip="true" prop="configKey" width="225" :label="$t('system.config.key')">
         <template #default="scope">
-          <span class="config-key-link" title="点击复制参数键名" @click.stop="copyConfigKey(scope.row.configKey)">
+          <span class="config-key-link" :title="$t('system.config.clickCopyKey')" @click.stop="copyConfigKey(scope.row.configKey)">
             {{ scope.row.configKey }}
           </span>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="configValue" width="110" label="参数键值">
+      <el-table-column :show-overflow-tooltip="true" prop="configValue" width="110" :label="$t('system.config.value')">
         <template #default="scope">
-          {{ scope.row.configValue !== '' && scope.row.configValue != null ? scope.row.configValue : '-' }}
+          {{ scope.row.configValue !== '' && scope.row.configValue != null ? $tv(scope.row.configValue) : '-' }}
         </template>
       </el-table-column>
-      <el-table-column prop="builtIn" width="90" label="系统内置">
+      <el-table-column prop="builtIn" width="90" :label="$t('system.config.built')">
         <template #default="scope">
           <el-tag :type="scope.row.builtIn ? 'primary' : 'info'" size="small" effect="plain">
-            {{ scope.row.builtIn ? '是' : '否' }}
+            {{ scope.row.builtIn ? $t('common.yes') : $t('common.no2') }}
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="configSort" width="68" align="center" label="排序" />
-      <el-table-column :show-overflow-tooltip="true" prop="remark" min-width="180" label="备注">
+      <el-table-column prop="configSort" width="68" align="center" :label="$t('common.sort')" />
+      <el-table-column :show-overflow-tooltip="true" prop="remark" min-width="180" :label="$t('common.remark')">
         <template #default="scope">
-          {{ scope.row.remark || '-' }}
+          {{ $tv(scope.row.remark) || '-' }}
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" width="168" label="创建日期" />
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" width="168" :label="$t('common.createdAt')" />
       <el-table-column
         v-if="checkPer(['config:edit', 'config:del'])"
-        label="操作"
+        :label="$t('common.actions')"
         width="135"
         align="center"
         fixed="right"
@@ -175,6 +175,7 @@ import pagination from '@crud/Pagination'
 import rrOperation from '@crud/RR.operation'
 import udOperation from '@crud/UD.operation'
 
+import { t as $t } from '@/i18n'
 const defaultForm = {
   id: null,
   name: null,
@@ -192,7 +193,7 @@ export default {
   components: { DateRangePicker, crudOperation, pagination, rrOperation, udOperation },
   cruds() {
     return CRUD({
-      title: '参数配置',
+      title: $t('common.parameters2'),
       url: 'api/config',
       sort: ['builtIn,desc', 'configSort,asc', 'id,asc'],
       crudMethod: { ...crudConfig }
@@ -202,9 +203,9 @@ export default {
   data() {
     const validateKey = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('请输入参数键名'))
+        callback(new Error($t('system.config.enterKey')))
       } else if (!KEY_PATTERN.test(value)) {
-        callback(new Error('参数键名须以字母开头，可包含字母、数字、点、下划线和连字符'))
+        callback(new Error($t('system.config.keyMustStartWithLetter')))
       } else {
         callback()
       }
@@ -214,7 +215,7 @@ export default {
       editingBuiltIn: false,
       rules: {
         name: [
-          { required: true, message: '请输入参数名称', trigger: 'blur' }
+          { required: true, message: $t('system.config.enterParameterName'), trigger: 'blur' }
         ],
         configKey: [
           { required: true, validator: validateKey, trigger: 'blur' }
@@ -255,7 +256,7 @@ export default {
         useSettingsStore().loadSiteConfig()
         this.$notify({
           title: '',
-          message: '系统参数缓存已更新',
+          message: $t('system.config.systemParameterCacheRefreshed'),
           type: 'success',
           duration: 2500
         })
@@ -269,7 +270,7 @@ export default {
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(key).then(() => {
-          this.$message.success('已复制参数键名：' + key)
+          this.$message.success($t('system.config.keyCopied') + key)
         }).catch(() => {
           this.fallbackCopyText(key)
         })
@@ -284,9 +285,9 @@ export default {
       input.select()
       try {
         document.execCommand('copy')
-        this.$message.success('已复制参数键名：' + text)
+        this.$message.success($t('system.config.keyCopied') + text)
       } catch (e) {
-        this.$message.warning('当前浏览器不支持自动复制，请手动复制')
+        this.$message.warning($t('system.config.browserDoesNotSupportAutomatic'))
       }
       document.body.removeChild(input)
     }

@@ -4,7 +4,7 @@
     <div class="head-container">
       <div v-if="crud.props.searchToggle">
         <!-- 搜索 -->
-        <el-input v-model="query.jobName" clearable size="small" placeholder="输入任务名称搜索" style="width: 200px;" class="filter-item" @keyup.enter="crud.toQuery" />
+        <el-input v-model="query.jobName" clearable size="small" :placeholder="$t('common.searchByJobName')" style="width: 200px;" class="filter-item" @keyup.enter="crud.toQuery" />
         <date-range-picker v-model="query.createTime" class="date-item" />
         <rrOperation />
       </div>
@@ -18,7 +18,7 @@
             plain
             icon="Tickets"
             @click="doLog"
-          >日志</el-button>
+          >{{ $t('common.logs') }}</el-button>
         </template>
       </crudOperation>
       <Log ref="log" />
@@ -28,39 +28,39 @@
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="100px">
         <el-row :gutter="16" style="display: flex; flex-wrap: wrap;">
           <el-col :span="12">
-            <el-form-item label="任务名称" prop="jobName">
+            <el-form-item :label="$t('common.jobName')" prop="jobName">
               <el-input v-model="form.jobName" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="任务描述" prop="description" label-width="82px">
+            <el-form-item :label="$t('system.timing.jobDescription')" prop="description" label-width="82px">
               <el-input v-model="form.description" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="Bean名称" prop="beanName">
-              <el-input v-model="form.beanName" placeholder="已注册的 Bean 名称" />
+            <el-form-item :label="$t('common.beanName')" prop="beanName">
+              <el-input v-model="form.beanName" :placeholder="$t('system.timing.registeredBeanName')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="执行方法" prop="methodName" label-width="82px">
-              <el-input v-model="form.methodName" placeholder="已注册的任务方法" />
+            <el-form-item :label="$t('common.method2')" prop="methodName" label-width="82px">
+              <el-input v-model="form.methodName" :placeholder="$t('system.timing.registeredJobMethod')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="Cron表达式" prop="cronExpression">
+            <el-form-item :label="$t('common.cronExpression')" prop="cronExpression">
               <el-input v-model="form.cronExpression" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="子任务" label-width="82px">
+            <el-form-item :label="$t('system.timing.subJobs')" label-width="82px">
               <el-select
                 v-model="subTaskIds"
                 multiple
                 clearable
                 filterable
                 style="width: 100%"
-                placeholder="可选，按选择顺序执行"
+                :placeholder="$t('system.timing.optionalExecutedSelectedOrder')"
               >
                 <el-option
                   v-for="item in subTaskOptions"
@@ -69,7 +69,7 @@
                   :value="String(item.id)"
                 >
                   <span class="subtask-option-row">
-                    <span class="subtask-option-name">{{ item.jobName }}</span>
+                    <span class="subtask-option-name">{{ $tv(item.jobName) }}</span>
                     <span class="subtask-option-meta">{{ item.beanName }}.{{ item.methodName }}</span>
                   </span>
                 </el-option>
@@ -77,33 +77,33 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="任务负责人" prop="personInCharge">
+            <el-form-item :label="$t('system.timing.owner')" prop="personInCharge">
               <el-input v-model="form.personInCharge" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="告警邮箱" prop="email" label-width="82px">
-              <el-input v-model="form.email" placeholder="多个邮箱用逗号隔开" />
+            <el-form-item :label="$t('system.timing.alertEmail')" prop="email" label-width="82px">
+              <el-input v-model="form.email" :placeholder="$t('system.timing.separateMultipleEmailsWithCommas')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="失败后暂停">
+            <el-form-item :label="$t('system.timing.pauseFailure')">
               <el-radio-group v-model="form.pauseAfterFailure">
-                <el-radio :value="true">是</el-radio>
-                <el-radio :value="false">否</el-radio>
+                <el-radio :value="true">{{ $t('common.yes') }}</el-radio>
+                <el-radio :value="false">{{ $t('common.no2') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="任务状态" label-width="82px">
+            <el-form-item :label="$t('system.timing.jobStatus')" label-width="82px">
               <el-radio-group v-model="form.isPause">
-                <el-radio :value="false">启用</el-radio>
-                <el-radio :value="true">暂停</el-radio>
+                <el-radio :value="false">{{ $t('common.enable') }}</el-radio>
+                <el-radio :value="true">{{ $t('common.pause') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="参数内容" style="margin-bottom: 0;">
+            <el-form-item :label="$t('system.timing.parameters')" style="margin-bottom: 0;">
               <el-input v-model="form.params" rows="4" type="textarea" />
             </el-form-item>
           </el-col>
@@ -111,34 +111,34 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
     <!--表格渲染-->
     <el-table ref="table" v-loading="crud.loading" :data="crud.data" style="width: 100%;" @selection-change="crud.selectionChangeHandler">
       <el-table-column :selectable="checkboxT" type="selection" width="48" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
-      <el-table-column :show-overflow-tooltip="true" prop="jobName" min-width="110" label="任务名称" />
-      <el-table-column :show-overflow-tooltip="true" prop="beanName" min-width="100" label="Bean名称" />
-      <el-table-column :show-overflow-tooltip="true" prop="methodName" min-width="95" label="执行方法" />
-      <el-table-column :show-overflow-tooltip="true" prop="params" min-width="80" label="参数" />
-      <el-table-column :show-overflow-tooltip="true" prop="cronExpression" min-width="118" label="Cron表达式" />
-      <el-table-column :show-overflow-tooltip="true" prop="isPause" width="84" align="center" label="状态">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" />
+      <el-table-column :show-overflow-tooltip="true" prop="jobName" min-width="110" :label="$t('common.jobName')" :formatter="$tvCell" />
+      <el-table-column :show-overflow-tooltip="true" prop="beanName" min-width="100" :label="$t('common.beanName')" />
+      <el-table-column :show-overflow-tooltip="true" prop="methodName" min-width="95" :label="$t('common.method2')" />
+      <el-table-column :show-overflow-tooltip="true" prop="params" min-width="80" :label="$t('common.params')" />
+      <el-table-column :show-overflow-tooltip="true" prop="cronExpression" min-width="118" :label="$t('common.cronExpression')" />
+      <el-table-column :show-overflow-tooltip="true" prop="isPause" width="84" align="center" :label="$t('common.status')">
         <template #default="scope">
-          <el-tag size="small" :type="scope.row.isPause ? 'warning' : 'success'">{{ scope.row.isPause ? '已暂停' : '运行中' }}</el-tag>
+          <el-tag size="small" :type="scope.row.isPause ? 'warning' : 'success'">{{ scope.row.isPause ? $t('system.timing.paused') : $t('system.timing.running') }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="115" label="描述" />
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" width="165" label="创建日期" />
-      <el-table-column v-if="checkPer(['timing:edit','timing:del'])" label="操作" width="204" align="center" fixed="right">
+      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="115" :label="$t('common.description')" :formatter="$tvCell" />
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" width="165" :label="$t('common.createdAt')" />
+      <el-table-column v-if="checkPer(['timing:edit','timing:del'])" :label="$t('common.actions')" width="204" align="center" fixed="right">
         <template #default="scope">
           <div class="table-action-group">
-            <el-button v-permission="['timing:edit']" size="small" link type="primary" @click="crud.toEdit(scope.row)">编辑</el-button>
-            <el-button v-permission="['timing:edit']" link type="primary" size="small" @click="execute(scope.row.id)">执行</el-button>
-            <el-button v-permission="['timing:edit']" link type="primary" size="small" @click="updateStatus(scope.row.id, scope.row.isPause ? '恢复' : '暂停')">
-              {{ scope.row.isPause ? '恢复' : '暂停' }}
+            <el-button v-permission="['timing:edit']" size="small" link type="primary" @click="crud.toEdit(scope.row)">{{ $t('common.edit2') }}</el-button>
+            <el-button v-permission="['timing:edit']" link type="primary" size="small" @click="execute(scope.row.id)">{{ $t('system.timing.run') }}</el-button>
+            <el-button v-permission="['timing:edit']" link type="primary" size="small" @click="updateStatus(scope.row.id, scope.row.isPause ? $t('system.timing.resume') : $t('common.pause'))">
+              {{ scope.row.isPause ? $t('system.timing.resume') : $t('common.pause') }}
             </el-button>
             <el-popover
               :ref="el => setPopoverRef(scope.row.id, el)"
@@ -150,14 +150,14 @@
             >
               <div class="confirm-popover-body">
                 <el-icon class="confirm-popover-icon"><WarningFilled /></el-icon>
-                <span class="confirm-popover-msg">确定停止并删除该任务吗？</span>
+                <span class="confirm-popover-msg">{{ $t('system.timing.sureWantStopDeleteJob') }}</span>
               </div>
               <div class="confirm-popover-actions">
-                <el-button size="small" @click="closePopover(scope.row.id)">取消</el-button>
-                <el-button :loading="delLoading" type="primary" size="small" @click="delMethod(scope.row.id)">确定</el-button>
+                <el-button size="small" @click="closePopover(scope.row.id)">{{ $t('common.cancel') }}</el-button>
+                <el-button :loading="delLoading" type="primary" size="small" @click="delMethod(scope.row.id)">{{ $t('common.ok') }}</el-button>
               </div>
               <template #reference>
-                <el-button link type="danger" size="small" style="color: #f53f3f;">删除</el-button>
+                <el-button link type="danger" size="small" style="color: #f53f3f;">{{ $t('common.delete') }}</el-button>
               </template>
             </el-popover>
           </div>
@@ -178,12 +178,13 @@ import crudOperation from '@crud/CRUD.operation'
 import pagination from '@crud/Pagination'
 import DateRangePicker from '@/components/DateRangePicker'
 
+import { t as $t } from '@/i18n'
 const defaultForm = { id: null, jobName: null, subTask: null, beanName: null, methodName: null, params: null, cronExpression: null, pauseAfterFailure: true, isPause: false, personInCharge: null, email: null, description: null }
 export default {
   name: 'Timing',
   components: { Log, pagination, crudOperation, rrOperation, DateRangePicker },
   cruds() {
-    return CRUD({ title: '定时任务', url: 'api/jobs', crudMethod: { ...crudJob }})
+    return CRUD({ title: $t('common.scheduledJobs'), url: 'api/jobs', crudMethod: { ...crudJob }})
   },
   mixins: [presenter(), header(), form(defaultForm), crud()],
   data() {
@@ -198,22 +199,22 @@ export default {
       },
       rules: {
         jobName: [
-          { required: true, message: '请输入任务名称', trigger: 'blur' }
+          { required: true, message: $t('system.timing.enterJobName'), trigger: 'blur' }
         ],
         description: [
-          { required: true, message: '请输入任务描述', trigger: 'blur' }
+          { required: true, message: $t('system.timing.enterJobDescription'), trigger: 'blur' }
         ],
         beanName: [
-          { required: true, message: '请输入Bean名称', trigger: 'blur' }
+          { required: true, message: $t('system.timing.enterBeanName'), trigger: 'blur' }
         ],
         methodName: [
-          { required: true, message: '请输入方法名称', trigger: 'blur' }
+          { required: true, message: $t('system.timing.enterMethodName'), trigger: 'blur' }
         ],
         cronExpression: [
-          { required: true, message: '请输入Cron表达式', trigger: 'blur' }
+          { required: true, message: $t('system.timing.enterCronExpression'), trigger: 'blur' }
         ],
         personInCharge: [
-          { required: true, message: '请输入负责人名称', trigger: 'blur' }
+          { required: true, message: $t('system.timing.enterOwnerName'), trigger: 'blur' }
         ]
       }
     }
@@ -252,14 +253,14 @@ export default {
     // 执行
     execute(id) {
       crudJob.execution(id).then(() => {
-        this.crud.notify('执行成功', CRUD.NOTIFICATION_TYPE.SUCCESS)
+        this.crud.notify($t('system.timing.executedSuccessfully'), CRUD.NOTIFICATION_TYPE.SUCCESS)
       }).catch(() => {})
     },
     // 改变状态
     updateStatus(id, status) {
       crudJob.updateIsPause(id).then(() => {
         this.crud.refresh()
-        this.crud.notify(status + '成功', CRUD.NOTIFICATION_TYPE.SUCCESS)
+        this.crud.notify(status + $t('common.success'), CRUD.NOTIFICATION_TYPE.SUCCESS)
       }).catch(() => {})
     },
     setPopoverRef(id, el) {

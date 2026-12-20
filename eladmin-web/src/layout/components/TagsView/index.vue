@@ -1,6 +1,6 @@
 <template>
   <div id="tags-view-container" class="tags-view-container">
-    <div class="tags-scroll-btn tags-scroll-left" title="向左滚动" @click="scrollTags(-220)">
+    <div class="tags-scroll-btn tags-scroll-left" :title="$t('layout.tagsView.scrollLeft')" @click="scrollTags(-220)">
       <el-icon><ArrowLeft /></el-icon>
     </div>
     <scroll-pane ref="scrollPane" class="tags-view-wrapper">
@@ -22,43 +22,43 @@
       </router-link>
     </scroll-pane>
     <div class="tags-actions">
-      <div class="tags-action-btn" title="向右滚动" @click="scrollTags(220)">
+      <div class="tags-action-btn" :title="$t('layout.tagsView.scrollRight')" @click="scrollTags(220)">
         <el-icon><ArrowRight /></el-icon>
       </div>
       <el-dropdown trigger="click" @command="handleActionCommand">
-        <div class="tags-action-btn" title="页签操作">
+        <div class="tags-action-btn" :title="$t('layout.tagsView.tabActions')">
           <el-icon><ArrowDown /></el-icon>
         </div>
         <template #dropdown>
           <el-dropdown-menu>
-            <el-dropdown-item command="refresh" icon="RefreshRight">刷新当前</el-dropdown-item>
-            <el-dropdown-item command="closeCurrent" :disabled="isCurrentAffix" icon="Close">关闭当前</el-dropdown-item>
-            <el-dropdown-item command="closeOthers" icon="CircleClose">关闭其他</el-dropdown-item>
-            <el-dropdown-item command="closeAll" icon="FolderDelete">关闭全部</el-dropdown-item>
+            <el-dropdown-item command="refresh" icon="RefreshRight">{{ $t('layout.tagsView.refreshCurrent') }}</el-dropdown-item>
+            <el-dropdown-item command="closeCurrent" :disabled="isCurrentAffix" icon="Close">{{ $t('layout.tagsView.closeCurrent') }}</el-dropdown-item>
+            <el-dropdown-item command="closeOthers" icon="CircleClose">{{ $t('layout.tagsView.closeOthers') }}</el-dropdown-item>
+            <el-dropdown-item command="closeAll" icon="FolderDelete">{{ $t('layout.tagsView.closeAll') }}</el-dropdown-item>
           </el-dropdown-menu>
         </template>
       </el-dropdown>
-      <div class="tags-action-btn tags-refresh-btn" title="刷新当前页" @click="refreshCurrentTag">
+      <div class="tags-action-btn tags-refresh-btn" :title="$t('layout.tagsView.refreshCurrentPage')" @click="refreshCurrentTag">
         <el-icon><RefreshRight /></el-icon>
-        <span>刷新</span>
+        <span>{{ $t('common.refresh') }}</span>
       </div>
     </div>
     <ul v-show="visible" :style="{ left: left + 'px', top: top + 'px' }" class="contextmenu">
       <li @click="refreshSelectedTag(selectedTag)">
         <el-icon><RefreshRight /></el-icon>
-        <span>刷新页面</span>
+        <span>{{ $t('layout.tagsView.refreshPage') }}</span>
       </li>
       <li v-if="!(selectedTag.meta && selectedTag.meta.affix)" @click="closeSelectedTag(selectedTag)">
         <el-icon><Close /></el-icon>
-        <span>关闭当前</span>
+        <span>{{ $t('layout.tagsView.closeCurrent') }}</span>
       </li>
       <li @click="closeOthersTags">
         <el-icon><CircleClose /></el-icon>
-        <span>关闭其他</span>
+        <span>{{ $t('layout.tagsView.closeOthers') }}</span>
       </li>
       <li @click="closeAllTags(selectedTag)">
         <el-icon><FolderDelete /></el-icon>
-        <span>关闭全部</span>
+        <span>{{ $t('layout.tagsView.closeAll') }}</span>
       </li>
     </ul>
   </div>

@@ -1,3 +1,4 @@
+import { t as $t } from '@/i18n'
 /**
  * 常用表单与路径校验工具函数集合
  */
@@ -111,7 +112,7 @@ export function validateIP(rule, value, callback) {
   } else {
     const reg = /^(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$/
     if (!reg.test(String(value))) {
-      callback(new Error('请输入正确的IP地址'))
+      callback(new Error($t('utils.validate.enterValidIpAddress')))
     } else {
       callback()
     }
@@ -131,7 +132,7 @@ export function validatePhoneTwo(rule, value, callback) {
     callback()
   } else {
     if (!reg.test(String(value))) {
-      callback(new Error('请输入正确的电话号码或者固话号码'))
+      callback(new Error($t('utils.validate.enterValidMobileLandlineNumber')))
     } else {
       callback()
     }
@@ -151,7 +152,7 @@ export function validateTelephone(rule, value, callback) {
     callback()
   } else {
     if (!reg.test(String(value))) {
-      callback(new Error('请输入正确的固话（格式：区号+号码,如010-1234567）'))
+      callback(new Error($t('utils.validate.enterValidLandlineNumberFormat')))
     } else {
       callback()
     }
@@ -170,7 +171,7 @@ export function validatePhone(rule, value, callback) {
     callback()
   } else {
     if (!isvalidPhone(String(value))) {
-      callback(new Error('请输入正确的电话号码'))
+      callback(new Error($t('utils.validate.enterValidPhoneNumber')))
     } else {
       callback()
     }
@@ -190,7 +191,7 @@ export function validateIdNo(rule, value, callback) {
     callback()
   } else {
     if (!reg.test(String(value))) {
-      callback(new Error('请输入正确的身份证号码'))
+      callback(new Error($t('utils.validate.enterValidIdCardNumber')))
     } else {
       callback()
     }

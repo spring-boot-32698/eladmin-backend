@@ -4,7 +4,7 @@
     <div class="head-container">
       <div v-if="crud.props.searchToggle">
         <!-- 搜索 -->
-        <el-input v-model="query.blurry" clearable size="small" placeholder="输入名称、后缀或上传人搜索" style="width: 240px;" class="filter-item" @keyup.enter="crud.toQuery" />
+        <el-input v-model="query.blurry" clearable size="small" :placeholder="$t('tools.storage.local.searchByNameExtensionUploader')" style="width: 240px;" class="filter-item" @keyup.enter="crud.toQuery" />
         <date-range-picker v-model="query.createTime" class="date-item" />
         <rrOperation />
       </div>
@@ -19,21 +19,21 @@
             plain
             icon="Upload"
             @click="crud.toAdd"
-          >上传
+          >{{ $t('common.upload') }}
           </el-button>
         </template>
       </crudOperation>
     </div>
     <!--表单组件-->
-    <el-dialog append-to-body :close-on-click-modal="false" :before-close="crud.cancelCU" :model-value="crud.status.cu > 0" :title="crud.status.add ? '文件上传' : '编辑文件'" width="500px">
+    <el-dialog append-to-body :close-on-click-modal="false" :before-close="crud.cancelCU" :model-value="crud.status.cu > 0" :title="crud.status.add ? $t('common.fileUpload') : $t('common.editFile')" width="500px">
       <el-form ref="form" :model="form" :rules="crud.status.edit ? rules : {}" size="small" label-width="68px">
-        <el-form-item label="文件名" prop="name">
-          <el-input v-model="form.name" :placeholder="crud.status.add ? '留空则默认使用原文件名' : '请输入文件名'" clearable>
+        <el-form-item :label="$t('common.fileName')" prop="name">
+          <el-input v-model="form.name" :placeholder="crud.status.add ? $t('tools.storage.local.leaveEmptyUseOriginalFile') : $t('common.enterFileName')" clearable>
             <template v-if="crud.status.edit && editSuffix" #append>.{{ editSuffix }}</template>
           </el-input>
         </el-form-item>
         <!--   上传文件   -->
-        <el-form-item v-if="crud.status.add" label="上传" style="margin-bottom: 0;">
+        <el-form-item v-if="crud.status.add" :label="$t('common.upload')" style="margin-bottom: 0;">
           <el-upload
             ref="upload"
             class="storage-upload"
@@ -45,31 +45,31 @@
             :on-error="handleError"
             :action="uploadAction"
           >
-            <div class="eladmin-upload"><el-icon><UploadFilled /></el-icon> 添加文件</div>
+            <div class="eladmin-upload"><el-icon><UploadFilled /></el-icon> {{ $t('tools.storage.local.addFile') }}</div>
             <template #tip>
-              <div class="el-upload__tip">可上传任意格式文件，默认不超过 100MB</div>
+              <div class="el-upload__tip">{{ $t('tools.storage.local.anyFileTypeCanUploaded') }}</div>
             </template>
           </el-upload>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button v-if="crud.status.add" :loading="loading" type="primary" @click="upload">确认</el-button>
-          <el-button v-else :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button v-if="crud.status.add" :loading="loading" type="primary" @click="upload">{{ $t('common.confirm') }}</el-button>
+          <el-button v-else :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
     <!--表格渲染-->
     <el-table ref="table" v-loading="crud.loading" :data="crud.data" style="width: 100%;" @selection-change="crud.selectionChangeHandler">
       <el-table-column type="selection" width="48" />
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="70" />
-      <el-table-column prop="name" :show-overflow-tooltip="true" min-width="200" label="文件名">
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="70" />
+      <el-table-column prop="name" :show-overflow-tooltip="true" min-width="200" :label="$t('common.fileName')">
         <template #default="scope">
           <span class="storage-file-link" @click="openFile(scope.row)">{{ formatFileName(scope.row) }}</span>
         </template>
       </el-table-column>
-      <el-table-column width="100" align="center" label="预览">
+      <el-table-column width="100" align="center" :label="$t('common.preview')">
         <template #default="{ row }">
           <el-image
             v-if="row.type === '图片' && row.url"
@@ -88,11 +88,11 @@
           <el-icon v-else class="storage-file-icon"><Document /></el-icon>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="type" min-width="110" label="文件分类" />
-      <el-table-column :show-overflow-tooltip="true" prop="sizeText" min-width="120" label="文件大小" />
-      <el-table-column :show-overflow-tooltip="true" prop="createBy" :formatter="row => row.createBy || '-'" min-width="130" label="上传人" />
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" width="180" label="上传时间" />
-      <el-table-column v-if="checkPer(['storage:list', 'storage:edit', 'storage:del'])" label="操作" width="208" align="center" fixed="right">
+      <el-table-column :show-overflow-tooltip="true" prop="type" min-width="110" :label="$t('common.category')" />
+      <el-table-column :show-overflow-tooltip="true" prop="sizeText" min-width="120" :label="$t('common.size')" />
+      <el-table-column :show-overflow-tooltip="true" prop="createBy" :formatter="row => row.createBy || '-'" min-width="130" :label="$t('common.uploader')" />
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" width="180" :label="$t('common.uploadedAt')" />
+      <el-table-column v-if="checkPer(['storage:list', 'storage:edit', 'storage:del'])" :label="$t('common.actions')" width="208" align="center" fixed="right">
         <template #default="scope">
           <udOperation :data="scope.row" :permission="permission">
             <template #left>
@@ -102,7 +102,7 @@
                 link
                 icon="Download"
                 @click.stop="downloadFile(scope.row)"
-              >下载</el-button>
+              >{{ $t('common.download') }}</el-button>
             </template>
           </udOperation>
         </template>
@@ -124,11 +124,12 @@ import udOperation from '@crud/UD.operation'
 import pagination from '@crud/Pagination'
 import DateRangePicker from '@/components/DateRangePicker'
 
+import { t as $t } from '@/i18n'
 const defaultForm = { id: null, name: '' }
 export default {
   components: { pagination, crudOperation, rrOperation, udOperation, DateRangePicker },
   cruds() {
-    return CRUD({ title: '文件', url: 'api/localStorage', crudMethod: { ...crudFile }})
+    return CRUD({ title: $t('tools.storage.local.file'), url: 'api/localStorage', crudMethod: { ...crudFile }})
   },
   mixins: [presenter(), header(), form(defaultForm), crud()],
   data() {
@@ -194,21 +195,21 @@ export default {
     validateName(rule, value, callback) {
       const trimmed = value ? value.trim() : ''
       if (!trimmed) {
-        callback(new Error('请输入文件名'))
+        callback(new Error($t('common.enterFileName')))
         return
       }
       if (trimmed.indexOf('/') >= 0 || trimmed.indexOf('\\') >= 0) {
-        callback(new Error('文件名不能包含路径分隔符'))
+        callback(new Error($t('common.fileNameCannotContainPath')))
         return
       }
       const baseName = this.stripSuffix(trimmed, this.editSuffix)
       if (!baseName) {
-        callback(new Error('请输入文件名'))
+        callback(new Error($t('common.enterFileName')))
         return
       }
       const fullName = this.editSuffix ? baseName + '.' + this.editSuffix : baseName
       if (fullName.length > 255) {
-        callback(new Error('文件名最多 255 个字符'))
+        callback(new Error($t('common.fileNameCanAtMost')))
         return
       }
       callback()
@@ -258,7 +259,7 @@ export default {
       const isLt100M = file.size / 1024 / 1024 < 100
       if (!isLt100M) {
         this.loading = false
-        this.$message.error('上传文件大小不能超过 100MB!')
+        this.$message.error($t('tools.storage.local.uploadFileCannotExceed100mb'))
         return false
       }
       this.loading = true
@@ -266,7 +267,7 @@ export default {
     },
     handleSuccess(response, file, fileList) {
       this.loading = false
-      this.crud.notify('上传成功', CRUD.NOTIFICATION_TYPE.SUCCESS)
+      this.crud.notify($t('tools.storage.local.uploadedSuccessfully'), CRUD.NOTIFICATION_TYPE.SUCCESS)
       this.$refs.upload.clearFiles()
       this.crud.status.add = CRUD.STATUS.NORMAL
       this.crud.resetForm()
@@ -274,7 +275,7 @@ export default {
     },
     // 监听上传失败
     handleError(e, file, fileList) {
-      let msg = '上传失败'
+      let msg = $t('common.uploadFailed')
       try {
         const parsed = JSON.parse(e.message)
         if (parsed && parsed.message) {

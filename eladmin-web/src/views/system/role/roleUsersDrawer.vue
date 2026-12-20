@@ -10,16 +10,16 @@
     >
       <template #header>
         <div class="drawer-title-bar">
-          <span class="drawer-title-text">{{ role ? role.name : '角色关联用户' }}</span>
+          <span class="drawer-title-text">{{ role ? role.name : $t('system.role.roleUsersDrawer.roleUsers') }}</span>
           <span v-if="role && role.code" class="drawer-code-pill">{{ role.code }}</span>
-          <span class="drawer-count-text">共 {{ total }} 人</span>
+          <span class="drawer-count-text">{{ $t('common.total') }} {{ total }} {{ $t('common.text') }}</span>
         </div>
       </template>
 
       <div class="drawer-body">
         <el-alert
           v-if="!canManage"
-          title="当前为只读视角：仅支持查看可见范围内的已关联用户，需具备分配角色权限且目标角色在可分配白名单内才可调整绑定。"
+          :title="$t('system.role.roleUsersDrawer.readOnlyViewCanOnly')"
           type="info"
           show-icon
           :closable="false"
@@ -33,7 +33,7 @@
               v-model="query.blurry"
               clearable
               size="small"
-              placeholder="用户名、昵称、电话或邮箱"
+              :placeholder="$t('system.role.roleUsersDrawer.usernameNicknamePhoneEmail')"
               style="width: 210px;"
               @keyup.enter="handleSearch"
             />
@@ -41,15 +41,15 @@
               v-model="query.enabled"
               clearable
               size="small"
-              placeholder="状态"
+              :placeholder="$t('common.status')"
               style="width: 100px;"
               @change="handleSearch"
             >
-              <el-option label="启用" :value="true" />
-              <el-option label="停用" :value="false" />
+              <el-option :label="$t('common.enable')" :value="true" />
+              <el-option :label="$t('common.disable')" :value="false" />
             </el-select>
-            <el-button size="small" type="primary" icon="Search" @click="handleSearch">搜索</el-button>
-            <el-button size="small" icon="RefreshLeft" @click="resetQuery">重置</el-button>
+            <el-button size="small" type="primary" icon="Search" @click="handleSearch">{{ $t('common.search') }}</el-button>
+            <el-button size="small" icon="RefreshLeft" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </div>
           <div v-if="canManage" class="drawer-actions">
             <el-button
@@ -58,7 +58,7 @@
               plain
               icon="Plus"
               @click="openAddDialog"
-            >添加用户</el-button>
+            >{{ $t('system.role.roleUsersDrawer.addUsers') }}</el-button>
             <el-button
               size="small"
               type="danger"
@@ -67,7 +67,7 @@
               :loading="batchCancelLoading"
               :disabled="selections.length === 0"
               @click="handleCancelBatch"
-            >取消授权</el-button>
+            >{{ $t('system.role.roleUsersDrawer.revoke') }}</el-button>
           </div>
         </div>
 
@@ -80,30 +80,30 @@
           @selection-change="handleSelectionChange"
         >
           <el-table-column v-if="canManage" type="selection" width="44" :selectable="row => Boolean(row.canCancel)" />
-          <el-table-column type="index" :index="getAllocatedRowIndex" label="序号" width="54" />
-          <el-table-column :show-overflow-tooltip="true" prop="username" min-width="115" label="用户名" />
-          <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="105" label="昵称" />
-          <el-table-column :show-overflow-tooltip="true" prop="deptName" width="95" label="部门">
+          <el-table-column type="index" :index="getAllocatedRowIndex" :label="$t('common.no')" width="54" />
+          <el-table-column :show-overflow-tooltip="true" prop="username" min-width="115" :label="$t('common.username')" />
+          <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="105" :label="$t('common.nickname')" :formatter="$tvCell" />
+          <el-table-column :show-overflow-tooltip="true" prop="deptName" width="95" :label="$t('common.department')">
             <template #default="scope">
-              {{ scope.row.deptName || '-' }}
+              {{ $tv(scope.row.deptName) || '-' }}
             </template>
           </el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="phone" width="120" label="手机号">
+          <el-table-column :show-overflow-tooltip="true" prop="phone" width="120" :label="$t('common.phone')">
             <template #default="scope">
               {{ scope.row.phone || '-' }}
             </template>
           </el-table-column>
-          <el-table-column prop="enabled" width="68" align="center" label="状态">
+          <el-table-column prop="enabled" width="68" align="center" :label="$t('common.status')">
             <template #default="scope">
               <el-tag size="small" :type="scope.row.enabled ? 'success' : 'info'">
-                {{ scope.row.enabled ? '启用' : '停用' }}
+                {{ scope.row.enabled ? $t('common.enable') : $t('common.disable') }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="createTime" width="162" label="创建日期" />
+          <el-table-column :show-overflow-tooltip="true" prop="createTime" width="162" :label="$t('common.createdAt')" />
           <el-table-column
             v-if="canManage"
-            label="操作"
+            :label="$t('common.actions')"
             width="88"
             align="center"
           >
@@ -115,14 +115,14 @@
                 type="danger"
                 class="cancel-link-btn"
                 @click="handleCancelSingle(scope.row)"
-              >取消授权</el-button>
+              >{{ $t('system.role.roleUsersDrawer.revoke') }}</el-button>
               <el-tooltip
                 v-else
-                :content="scope.row.cancelDisabledReason || '当前用户受权限保护，不可取消'"
+                :content="scope.row.cancelDisabledReason || $t('system.role.roleUsersDrawer.userProtectedCannotRevoked')"
                 placement="top"
               >
                 <span class="disabled-action-wrap">
-                  <el-button size="small" link disabled>取消授权</el-button>
+                  <el-button size="small" link disabled>{{ $t('system.role.roleUsersDrawer.revoke') }}</el-button>
                 </span>
               </el-tooltip>
             </template>
@@ -150,7 +150,7 @@
       v-model="addDialogVisible"
       append-to-body
       :close-on-click-modal="false"
-      :title="`为「${role ? role.name : ''}」添加用户`"
+      :title="$t('system.role.roleUsersDrawer.addUsersP0', { p0: role ? role.name : '' })"
       width="780px"
       top="6vh"
     >
@@ -159,7 +159,7 @@
           v-model="addQuery.blurry"
           clearable
           size="small"
-          placeholder="搜索用户名、昵称、电话或邮箱"
+          :placeholder="$t('system.role.roleUsersDrawer.searchByUsernameNicknamePhone')"
           style="width: 230px;"
           @keyup.enter="handleAddSearch"
         />
@@ -167,15 +167,15 @@
           v-model="addQuery.enabled"
           clearable
           size="small"
-          placeholder="状态"
+          :placeholder="$t('common.status')"
           style="width: 100px;"
           @change="handleAddSearch"
         >
-          <el-option label="启用" :value="true" />
-          <el-option label="停用" :value="false" />
+          <el-option :label="$t('common.enable')" :value="true" />
+          <el-option :label="$t('common.disable')" :value="false" />
         </el-select>
-        <el-button size="small" type="primary" icon="Search" @click="handleAddSearch">搜索</el-button>
-        <el-button size="small" icon="RefreshLeft" @click="resetAddQuery">重置</el-button>
+        <el-button size="small" type="primary" icon="Search" @click="handleAddSearch">{{ $t('common.search') }}</el-button>
+        <el-button size="small" icon="RefreshLeft" @click="resetAddQuery">{{ $t('common.reset') }}</el-button>
       </div>
 
       <el-table
@@ -187,30 +187,30 @@
         @selection-change="handleAddSelectionChange"
       >
         <el-table-column type="selection" width="46" :selectable="row => row.canAssign !== false" />
-        <el-table-column type="index" :index="getAddRowIndex" label="序号" width="60" />
-        <el-table-column :show-overflow-tooltip="true" prop="username" width="120" label="用户名" />
-        <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="110" label="昵称" />
-        <el-table-column :show-overflow-tooltip="true" prop="deptName" width="115" label="部门">
+        <el-table-column type="index" :index="getAddRowIndex" :label="$t('common.no')" width="60" />
+        <el-table-column :show-overflow-tooltip="true" prop="username" width="120" :label="$t('common.username')" />
+        <el-table-column :show-overflow-tooltip="true" prop="nickName" min-width="110" :label="$t('common.nickname')" :formatter="$tvCell" />
+        <el-table-column :show-overflow-tooltip="true" prop="deptName" width="115" :label="$t('common.department')">
           <template #default="scope">
-            {{ scope.row.deptName || '-' }}
+            {{ $tv(scope.row.deptName) || '-' }}
           </template>
         </el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="phone" width="120" label="手机号">
+        <el-table-column :show-overflow-tooltip="true" prop="phone" width="120" :label="$t('common.phone')">
           <template #default="scope">
             {{ scope.row.phone || '-' }}
           </template>
         </el-table-column>
-        <el-table-column prop="enabled" width="84" align="center" label="状态">
+        <el-table-column prop="enabled" width="84" align="center" :label="$t('common.status')">
           <template #default="scope">
             <el-tooltip
               v-if="scope.row.canAssign === false && scope.row.assignDisabledReason"
               :content="scope.row.assignDisabledReason"
               placement="top"
             >
-              <el-tag size="small" type="warning">受限</el-tag>
+              <el-tag size="small" type="warning">{{ $t('system.role.roleUsersDrawer.restricted') }}</el-tag>
             </el-tooltip>
             <el-tag v-else size="small" :type="scope.row.enabled ? 'success' : 'info'">
-              {{ scope.row.enabled ? '启用' : '停用' }}
+              {{ scope.row.enabled ? $t('common.enable') : $t('common.disable') }}
             </el-tag>
           </template>
         </el-table-column>
@@ -231,15 +231,15 @@
 
       <template #footer>
         <div class="dialog-footer dialog-footer-bar">
-          <span class="dialog-selected-tip">已选择 {{ addSelections.length }} 位用户</span>
+          <span class="dialog-selected-tip">{{ $t('system.role.roleUsersDrawer.selected') }} {{ addSelections.length }} {{ $t('system.role.roleUsersDrawer.userS') }}</span>
           <div>
-            <el-button link @click="addDialogVisible = false">取消</el-button>
+            <el-button link @click="addDialogVisible = false">{{ $t('common.cancel') }}</el-button>
             <el-button
               :loading="assignSubmitting"
               :disabled="addSelections.length === 0"
               type="primary"
               @click="submitAssignUsers"
-            >确认添加</el-button>
+            >{{ $t('system.role.roleUsersDrawer.confirm') }}</el-button>
           </div>
         </div>
       </template>
@@ -255,6 +255,7 @@ import {
   cancelRoleUsers
 } from '@/api/system/role'
 
+import { t as $t } from '@/i18n'
 /**
  * 角色关联用户管理抽屉（支持已关联用户反查、批量添加与取消授权）
  */
@@ -392,9 +393,9 @@ export default {
         return
       }
       const label = row.nickName || row.username
-      this.$confirm(`确定取消用户“${label}”的当前角色授权吗？`, '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('system.role.roleUsersDrawer.revokeCurrentRoleFromUser', { label }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.executeCancelUsers([row.id])
@@ -405,9 +406,9 @@ export default {
         return
       }
       const userIds = this.selections.map(item => item.id).filter(Boolean)
-      this.$confirm(`确定取消所选 ${userIds.length} 位用户的当前角色授权吗？`, '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('system.role.roleUsersDrawer.revokeCurrentRoleFromLength', { length: userIds.length }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.executeCancelUsers(userIds)
@@ -421,7 +422,7 @@ export default {
       cancelRoleUsers(this.role.id, userIds).then(() => {
         this.batchCancelLoading = false
         this.$notify({
-          title: '取消授权成功',
+          title: $t('system.role.roleUsersDrawer.revokedSuccessfully'),
           type: 'success',
           duration: 2500
         })
@@ -504,7 +505,7 @@ export default {
       assignRoleUsers(this.role.id, userIds).then(() => {
         this.assignSubmitting = false
         this.$notify({
-          title: '分配用户成功',
+          title: $t('system.role.roleUsersDrawer.usersAssignedSuccessfully'),
           type: 'success',
           duration: 2500
         })

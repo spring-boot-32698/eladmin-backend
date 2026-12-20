@@ -1,44 +1,44 @@
 <template>
   <el-form ref="form" :model="form" :rules="rules" style="margin-top: 6px;" size="small" label-width="110px">
-    <el-form-item label="发件人邮箱" prop="fromUser">
-      <el-input v-model="form.fromUser" placeholder="例如：example@qq.com" style="width: 420px; max-width: 100%;" />
-      <span style="color: #9ca3af; margin-left: 10px;">用于发送邮件的发件人邮箱地址</span>
+    <el-form-item :label="$t('tools.email.config.senderEmail')" prop="fromUser">
+      <el-input v-model="form.fromUser" :placeholder="$t('tools.email.config.eGExampleQqCom')" style="width: 420px; max-width: 100%;" />
+      <span style="color: #9ca3af; margin-left: 10px;">{{ $t('tools.email.config.senderEmailAddressUsedSend') }}</span>
     </el-form-item>
-    <el-form-item label="发件人名称" prop="user">
-      <el-input v-model="form.user" placeholder="请输入发件人显示名称" style="width: 420px; max-width: 100%;" />
-      <span style="color: #9ca3af; margin-left: 10px;">收件人看到的发件人显示名称</span>
+    <el-form-item :label="$t('tools.email.config.senderName')" prop="user">
+      <el-input v-model="form.user" :placeholder="$t('tools.email.config.enterSenderDisplayName')" style="width: 420px; max-width: 100%;" />
+      <span style="color: #9ca3af; margin-left: 10px;">{{ $t('tools.email.config.senderDisplayNameSeenBy') }}</span>
     </el-form-item>
-    <el-form-item label="SMTP 账号" prop="authUser">
-      <el-input v-model="form.authUser" placeholder="留空默认使用完整发件人邮箱登录" style="width: 420px; max-width: 100%;" />
-      <span style="color: #9ca3af; margin-left: 10px;">AWS SES 等需要独立登录名时填写</span>
+    <el-form-item :label="$t('tools.email.config.smtpAccount')" prop="authUser">
+      <el-input v-model="form.authUser" :placeholder="$t('tools.email.config.leaveEmptyLogWithFull')" style="width: 420px; max-width: 100%;" />
+      <span style="color: #9ca3af; margin-left: 10px;">{{ $t('tools.email.config.fillWhenSeparateLoginName') }}</span>
     </el-form-item>
-    <el-form-item label="SMTP 密码" prop="pass" :required="!passConfigured">
+    <el-form-item :label="$t('tools.email.config.smtpPassword')" prop="pass" :required="!passConfigured">
       <el-input
         v-model="form.pass"
         type="password"
         autocomplete="new-password"
-        :placeholder="passConfigured ? '已配置，留空则沿用已保存密码' : '请输入 SMTP 密码或授权码'"
+        :placeholder="passConfigured ? $t('tools.email.config.configuredLeaveEmptyKeepSaved') : $t('tools.email.config.enterSmtpPasswordAuthorizationCode')"
         style="width: 420px; max-width: 100%;"
       />
-      <span style="color: #9ca3af; margin-left: 10px;">{{ passConfigured ? '已配置凭据，留空则保持不变' : '首次配置请填写 SMTP 密码或授权码' }}</span>
+      <span style="color: #9ca3af; margin-left: 10px;">{{ passConfigured ? $t('tools.email.config.credentialConfiguredLeaveEmptyKeep') : $t('tools.email.config.firstSetupEnterSmtpPassword') }}</span>
     </el-form-item>
-    <el-form-item label="SMTP 地址" prop="host">
-      <el-input v-model="form.host" placeholder="例如：smtp.qq.com" style="width: 420px; max-width: 100%;" />
-      <span style="color: #9ca3af; margin-left: 10px;">邮件服务器 SMTP 主机地址</span>
+    <el-form-item :label="$t('tools.email.config.smtpHost')" prop="host">
+      <el-input v-model="form.host" :placeholder="$t('tools.email.config.eGSmtpQqCom')" style="width: 420px; max-width: 100%;" />
+      <span style="color: #9ca3af; margin-left: 10px;">{{ $t('tools.email.config.smtpHostMailServer') }}</span>
     </el-form-item>
-    <el-form-item label="加密方式" prop="securityType">
+    <el-form-item :label="$t('common.encryption')" prop="securityType">
       <el-radio-group v-model="form.securityType" @change="handleSecurityChange">
-        <el-radio-button value="SSL">SSL（常用 465）</el-radio-button>
-        <el-radio-button value="STARTTLS">STARTTLS（常用 587）</el-radio-button>
-        <el-radio-button value="NONE">不加密（常用 25）</el-radio-button>
+        <el-radio-button value="SSL">{{ $t('tools.email.config.sslUsually465') }}</el-radio-button>
+        <el-radio-button value="STARTTLS">{{ $t('tools.email.config.starttlsUsually587') }}</el-radio-button>
+        <el-radio-button value="NONE">{{ $t('tools.email.config.noneUsually25') }}</el-radio-button>
       </el-radio-group>
     </el-form-item>
-    <el-form-item label="SMTP 端口" prop="port">
-      <el-input v-model="form.port" placeholder="例如：465" style="width: 420px; max-width: 100%;" />
-      <span style="color: #9ca3af; margin-left: 10px;">须为 1~65535 整数（与上方加密方式匹配）</span>
+    <el-form-item :label="$t('tools.email.config.smtpPort')" prop="port">
+      <el-input v-model="form.port" :placeholder="$t('tools.email.config.eG465')" style="width: 420px; max-width: 100%;" />
+      <span style="color: #9ca3af; margin-left: 10px;">{{ $t('tools.email.config.mustInteger165535Matching') }}</span>
     </el-form-item>
     <el-form-item label="">
-      <el-button :loading="loading" size="small" type="primary" @click="doSubmit">保存配置</el-button>
+      <el-button :loading="loading" size="small" type="primary" @click="doSubmit">{{ $t('common.saveConfig') }}</el-button>
     </el-form-item>
   </el-form>
 </template>
@@ -46,6 +46,7 @@
 <script>
 import { get, update } from '@/api/tools/email'
 
+import { t as $t } from '@/i18n'
 const DEFAULT_PORTS = {
   SSL: '465',
   STARTTLS: '587',
@@ -57,7 +58,7 @@ export default {
   data() {
     const validatePass = (rule, value, callback) => {
       if (!value && !this.passConfigured) {
-        callback(new Error('请输入 SMTP 密码或授权码'))
+        callback(new Error($t('tools.email.config.enterSmtpPasswordAuthorizationCode')))
       } else {
         callback()
       }
@@ -65,12 +66,12 @@ export default {
     const validatePort = (rule, value, callback) => {
       const text = value === undefined || value === null ? '' : String(value).trim()
       if (!/^[1-9]\d*$/.test(text)) {
-        callback(new Error('SMTP 端口须为 1~65535 之间的整数'))
+        callback(new Error($t('tools.email.config.smtpPortMustIntegerBetween')))
         return
       }
       const num = Number(text)
       if (num < 1 || num > 65535) {
-        callback(new Error('SMTP 端口须为 1~65535 之间的整数'))
+        callback(new Error($t('tools.email.config.smtpPortMustIntegerBetween')))
         return
       }
       callback()
@@ -89,20 +90,20 @@ export default {
       },
       rules: {
         fromUser: [
-          { required: true, message: '请输入发件人邮箱', trigger: 'blur' },
-          { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
+          { required: true, message: $t('tools.email.config.enterSenderEmail'), trigger: 'blur' },
+          { type: 'email', message: $t('common.enterValidEmailAddress'), trigger: 'blur' }
         ],
         user: [
-          { required: true, message: '请输入发件人名称', trigger: 'blur' }
+          { required: true, message: $t('tools.email.config.enterSenderName'), trigger: 'blur' }
         ],
         pass: [
           { validator: validatePass, trigger: 'blur' }
         ],
         host: [
-          { required: true, message: 'SMTP地址不能为空', trigger: 'blur' }
+          { required: true, message: $t('tools.email.config.smtpHostRequired'), trigger: 'blur' }
         ],
         port: [
-          { required: true, message: 'SMTP端口不能为空', trigger: 'blur' },
+          { required: true, message: $t('tools.email.config.smtpPortRequired'), trigger: 'blur' },
           { validator: validatePort, trigger: 'blur' }
         ]
       }
@@ -147,7 +148,7 @@ export default {
           this.loading = true
           update(this.form).then(() => {
             this.$notify({
-              title: '修改成功',
+              title: $t('common.updatedSuccessfully2'),
               type: 'success',
               duration: 2500
             })

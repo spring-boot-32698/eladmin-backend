@@ -9,6 +9,7 @@ import lombok.Setter;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.sql.Timestamp;
+import vip.eladmin.common.i18n.I18nText;
 
 /**
  * 系统登录日志实体
@@ -35,12 +36,14 @@ public class SysLoginLog implements Serializable {
     private Boolean status;
 
     @ApiModelProperty(value = "提示消息")
+    @I18nText
     private String msg;
 
     @ApiModelProperty(value = "登录 IP")
     private String requestIp;
 
     @ApiModelProperty(value = "登录地点")
+    @I18nText(I18nText.Kind.ADDRESS)
     private String address;
 
     @ApiModelProperty(value = "浏览器")

@@ -7,6 +7,7 @@
 <script>
 import screenfull from 'screenfull'
 
+import { t as $t } from '@/i18n'
 export default {
   name: 'Screenfull',
   data() {
@@ -24,7 +25,7 @@ export default {
     click() {
       if (!screenfull.isEnabled) {
         this.$message({
-          message: '当前浏览器不支持全屏模式',
+          message: $t('components.screenfull.browserDoesNotSupportFull'),
           type: 'warning'
         })
         return false

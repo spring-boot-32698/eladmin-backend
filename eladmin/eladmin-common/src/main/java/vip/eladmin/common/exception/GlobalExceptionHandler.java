@@ -15,6 +15,7 @@
  */
 package vip.eladmin.common.exception;
 
+import vip.eladmin.common.i18n.I18nUtils;
 import lombok.extern.slf4j.Slf4j;
 import vip.eladmin.common.utils.ThrowableUtil;
 import org.springframework.http.HttpStatus;
@@ -121,6 +122,8 @@ public class GlobalExceptionHandler {
      * Unified return
      */
     private ResponseEntity<ApiError> buildResponseEntity(ApiError apiError) {
+        // messages are written in Chinese; translate them for the language the client asked for
+        apiError.setMessage(I18nUtils.translate(apiError.getMessage()));
         return new ResponseEntity<>(apiError, HttpStatus.valueOf(apiError.getStatus()));
     }
 }

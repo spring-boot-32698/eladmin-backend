@@ -2,6 +2,7 @@
  * 自定义角色编码指令 v-role，按当前用户持有的角色编码决定是否移除 DOM 节点（超级管理员默认放行）
  */
 import { useUserStore } from '@/store'
+import { t as $t } from '@/i18n'
 
 export default {
   mounted(el, binding) {
@@ -19,7 +20,7 @@ export default {
         }
       }
     } else {
-      throw new Error(`使用方式： v-role="['super_admin','finance']"`)
+      throw new Error($t('components.permission.role.usageVRoleSuperAdmin', {  }))
     }
   }
 }

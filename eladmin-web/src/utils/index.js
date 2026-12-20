@@ -1,3 +1,4 @@
+import { t as $t } from '@/i18n'
 /**
  * 前端通用工具函数（时间格式化、URL 参数解析、对象拷贝合并、防抖、DOM 类名操作、脱敏与文件下载）
  */
@@ -49,7 +50,7 @@ export function parseTime(time, cFormat) {
   }
   return format.replace(/{(y|m|d|h|i|s|a)+}/g, (result, key) => {
     let value = formatObj[key]
-    if (key === 'a') { return ['日', '一', '二', '三', '四', '五', '六'][value] }
+    if (key === 'a') { return $t('utils.time.weekday' + value) }
     if (result.length > 0 && value < 10) {
       value = '0' + value
     }
@@ -85,27 +86,18 @@ export function formatTime(time, option) {
     return parseTime(d, option)
   }
   if (diff < 30) {
-    return '刚刚'
+    return $t('utils.time.justNow')
   } else if (diff < 3600) {
-    return Math.ceil(diff / 60) + '分钟前'
+    return $t('utils.time.minutesAgo', { n: Math.ceil(diff / 60) })
   } else if (diff < 3600 * 24) {
-    return Math.ceil(diff / 3600) + '小时前'
+    return $t('utils.time.hoursAgo', { n: Math.ceil(diff / 3600) })
   } else if (diff < 3600 * 24 * 2) {
-    return '1天前'
+    return $t('utils.time.oneDayAgo')
   }
   if (option) {
     return parseTime(d, option)
   }
-  return (
-    (d.getMonth() + 1) +
-    '月' +
-    d.getDate() +
-    '日' +
-    d.getHours() +
-    '时' +
-    d.getMinutes() +
-    '分'
-  )
+  return $t('utils.time.monthDayTime', { m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), i: d.getMinutes() })
 }
 
 /**

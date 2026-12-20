@@ -88,14 +88,14 @@
                 <h3 class="card-title">{{ currentMetricMeta.chartTitle }}</h3>
                 <span class="summary-chip tabular">{{ currentSummaryText }}</span>
               </div>
-              <div class="range-switch" role="group" aria-label="统计周期">
+              <div class="range-switch" role="group" :aria-label="$t('home.period')">
                 <button
                   type="button"
                   class="range-btn"
                   :class="{ 'is-active': trendRange === '7d' }"
                   @click="trendRange = '7d'"
                 >
-                  近 7 天
+                  {{ $t('home.last7Days2') }}
                 </button>
                 <button
                   type="button"
@@ -103,7 +103,7 @@
                   :class="{ 'is-active': trendRange === '30d' }"
                   @click="trendRange = '30d'"
                 >
-                  近 30 天
+                  {{ $t('home.last30Days2') }}
                 </button>
               </div>
             </div>
@@ -116,8 +116,8 @@
         <el-col :xs="24" :sm="24" :lg="8" class="flex-col">
           <section class="panel-card section-card">
             <div class="card-head">
-              <h3 class="card-title">访问渠道</h3>
-              <span class="head-meta">近 30 日</span>
+              <h3 class="card-title">{{ $t('home.accessChannels') }}</h3>
+              <span class="head-meta">{{ $t('home.last30Days') }}</span>
             </div>
             <div class="channel-chart-wrap">
               <base-chart :option="channelPieOption" height="174px" />
@@ -147,8 +147,8 @@
         <el-col :xs="24" :sm="24" :lg="12" class="flex-col">
           <section class="panel-card section-card">
             <div class="card-head">
-              <h3 class="card-title">本周工单处理</h3>
-              <span class="head-meta">单位：单</span>
+              <h3 class="card-title">{{ $t('home.ticketsHandledWeek') }}</h3>
+              <span class="head-meta">{{ $t('home.unitTickets') }}</span>
             </div>
             <div class="chart-box">
               <base-chart :option="workloadBarOption" height="260px" />
@@ -159,8 +159,8 @@
         <el-col :xs="24" :sm="24" :lg="12" class="flex-col">
           <section class="panel-card section-card">
             <div class="card-head">
-              <h3 class="card-title">热门模块排行</h3>
-              <span class="head-meta">近 7 日</span>
+              <h3 class="card-title">{{ $t('home.topModules') }}</h3>
+              <span class="head-meta">{{ $t('home.last7Days') }}</span>
             </div>
             <div class="rank-list">
               <div
@@ -207,6 +207,7 @@ import {
   createAreaGradient
 } from '@/components/Echarts/chartTheme'
 
+import { t as $t } from '@/i18n'
 function buildSparkline(values, width = 88, height = 34) {
   if (!Array.isArray(values) || values.length < 2) {
     return { line: '', area: '' }
@@ -241,18 +242,18 @@ function buildSparkline(values, width = 88, height = 34) {
 
 const METRIC_META = {
   visits: {
-    label: '今日访问量',
+    label: $t('home.todaySVisits'),
     prefix: '',
     value: 12846,
     delta: '12.4%',
     isRise: true,
-    compareText: '较昨日 +1,417',
+    compareText: $t('home.n1417VsYesterday'),
     icon: 'DataLine',
     iconBg: '#eff6ff',
     color: PALETTE.primary,
-    chartTitle: '系统访问量趋势',
-    summary7d: '近 7 日累计 74,616 次',
-    summary30d: '近 30 日累计 318,420 次',
+    chartTitle: $t('home.systemVisitsTrend'),
+    summary7d: $t('home.n74616VisitsLast7'),
+    summary30d: $t('home.n318420VisitsLast30'),
     dates7d: ['12/04', '12/05', '12/06', '12/07', '12/08', '12/09', '12/10'],
     current7d: [8640, 10280, 9450, 11860, 12420, 9120, 12846],
     previous7d: [7920, 9140, 8860, 10120, 10840, 8540, 11429],
@@ -261,18 +262,18 @@ const METRIC_META = {
     previous30d: [7240, 7890, 7610, 8450, 9120, 8980, 9640, 10310, 9420, 11240]
   },
   activeUsers: {
-    label: '活跃用户数',
+    label: $t('home.activeUsers'),
     prefix: '',
     value: 3428,
     delta: '6.8%',
     isRise: true,
-    compareText: '较昨日 +218',
+    compareText: $t('home.n218VsYesterday'),
     icon: 'User',
     iconBg: '#f0fdfa',
     color: PALETTE.teal,
-    chartTitle: '活跃用户数趋势',
-    summary7d: '近 7 日均值 3,081 人/日',
-    summary30d: '近 30 日峰值 3,428 人/日',
+    chartTitle: $t('home.activeUsersTrend'),
+    summary7d: $t('home.n7DayAverage3081'),
+    summary30d: $t('home.n30DayPeak3428'),
     dates7d: ['12/04', '12/05', '12/06', '12/07', '12/08', '12/09', '12/10'],
     current7d: [2580, 2940, 2720, 3180, 3310, 2890, 3428],
     previous7d: [2410, 2680, 2540, 2860, 3020, 2750, 3210],
@@ -281,18 +282,18 @@ const METRIC_META = {
     previous30d: [2080, 2240, 2190, 2460, 2610, 2520, 2740, 2910, 2810, 3140]
   },
   revenue: {
-    label: '订单成交额',
+    label: $t('home.orderRevenue'),
     prefix: '¥',
     value: 86420,
     delta: '15.2%',
     isRise: true,
-    compareText: '较昨日 +¥11,400',
+    compareText: $t('home.n11400VsYesterday'),
     icon: 'Wallet',
     iconBg: '#eef2ff',
     color: PALETTE.indigo,
-    chartTitle: '订单成交额趋势',
-    summary7d: '近 7 日成交 ¥502,240',
-    summary30d: '近 30 日成交 ¥2,084,600',
+    chartTitle: $t('home.orderRevenueTrend'),
+    summary7d: $t('home.n502240Last7Days'),
+    summary30d: $t('home.n2084600Last30'),
     dates7d: ['12/04', '12/05', '12/06', '12/07', '12/08', '12/09', '12/10'],
     current7d: [58400, 69200, 61800, 74500, 81900, 70020, 86420],
     previous7d: [52100, 60800, 56900, 64200, 71300, 65400, 75020],
@@ -301,18 +302,18 @@ const METRIC_META = {
     previous30d: [46200, 50400, 48900, 56200, 61400, 58100, 65300, 69200, 66100, 75900]
   },
   pendingTasks: {
-    label: '待办审批数',
+    label: $t('home.pendingApprovals'),
     prefix: '',
     value: 24,
     delta: '8.3%',
     isRise: false,
-    compareText: '较昨日 -2 项',
+    compareText: $t('home.n2VsYesterday'),
     icon: 'Tickets',
     iconBg: '#fffbeb',
     color: PALETTE.amber,
-    chartTitle: '待办审批余量趋势',
-    summary7d: '当前待处理 24 项',
-    summary30d: '近 30 日累计消化 412 项',
+    chartTitle: $t('home.pendingApprovalsTrend'),
+    summary7d: $t('home.n24CurrentlyPending'),
+    summary30d: $t('home.n412ProcessedLast30Days'),
     dates7d: ['12/04', '12/05', '12/06', '12/07', '12/08', '12/09', '12/10'],
     current7d: [42, 36, 39, 32, 28, 26, 24],
     previous7d: [46, 41, 43, 38, 34, 31, 26],
@@ -323,19 +324,19 @@ const METRIC_META = {
 }
 
 const CHANNEL_DATA = [
-  { name: '桌面 Web', value: 16890, countText: '16,890', percent: '52.0%', color: CHART_COLORS[0] },
-  { name: '移动端 H5', value: 8445, countText: '8,445', percent: '26.0%', color: CHART_COLORS[1] },
-  { name: '微信小程序', value: 4547, countText: '4,547', percent: '14.0%', color: CHART_COLORS[2] },
-  { name: '开放 API', value: 2598, countText: '2,598', percent: '8.0%', color: CHART_COLORS[3] }
+  { name: $t('home.desktopWeb'), value: 16890, countText: '16,890', percent: '52.0%', color: CHART_COLORS[0] },
+  { name: $t('home.mobileH5'), value: 8445, countText: '8,445', percent: '26.0%', color: CHART_COLORS[1] },
+  { name: $t('home.weChatMiniProgram'), value: 4547, countText: '4,547', percent: '14.0%', color: CHART_COLORS[2] },
+  { name: $t('home.openApi'), value: 2598, countText: '2,598', percent: '8.0%', color: CHART_COLORS[3] }
 ]
 
 const MODULE_RANKS = [
-  { name: '用户管理', count: 4180, countText: '4,180', share: '27.7%', barColor: PALETTE.primary },
-  { name: '角色管理', count: 3420, countText: '3,420', share: '22.6%', barColor: PALETTE.teal },
-  { name: '字典管理', count: 2840, countText: '2,840', share: '18.8%', barColor: PALETTE.indigo },
-  { name: '代码生成', count: 2120, countText: '2,120', share: '14.0%', barColor: '#64748b' },
-  { name: '定时任务', count: 1460, countText: '1,460', share: '9.7%', barColor: '#94a3b8' },
-  { name: '缓存监控', count: 1090, countText: '1,090', share: '7.2%', barColor: '#cbd5e1' }
+  { name: $t('common.users'), count: 4180, countText: '4,180', share: '27.7%', barColor: PALETTE.primary },
+  { name: $t('common.roles'), count: 3420, countText: '3,420', share: '22.6%', barColor: PALETTE.teal },
+  { name: $t('common.dictionaries'), count: 2840, countText: '2,840', share: '18.8%', barColor: PALETTE.indigo },
+  { name: $t('common.codeGenerator'), count: 2120, countText: '2,120', share: '14.0%', barColor: '#64748b' },
+  { name: $t('common.scheduledJobs'), count: 1460, countText: '1,460', share: '9.7%', barColor: '#94a3b8' },
+  { name: $t('common.cacheMonitor'), count: 1090, countText: '1,090', share: '7.2%', barColor: '#cbd5e1' }
 ]
 
 export default {
@@ -402,7 +403,7 @@ export default {
           ...BASE_LEGEND,
           top: 0,
           right: 4,
-          data: ['当前周期', '上一周期']
+          data: [$t('home.currentPeriod'), $t('home.previousPeriod')]
         },
         grid: {
           top: 38,
@@ -433,7 +434,7 @@ export default {
         },
         series: [
           {
-            name: '当前周期',
+            name: $t('home.currentPeriod'),
             type: 'line',
             smooth: true,
             symbol: 'circle',
@@ -449,7 +450,7 @@ export default {
             data: currentData
           },
           {
-            name: '上一周期',
+            name: $t('home.previousPeriod'),
             type: 'line',
             smooth: true,
             symbol: 'none',
@@ -468,7 +469,7 @@ export default {
         color: CHART_COLORS,
         title: {
           text: '32,480',
-          subtext: '总访问',
+          subtext: $t('home.totalVisits'),
           left: 'center',
           top: '35%',
           itemGap: 4,
@@ -489,7 +490,7 @@ export default {
         },
         series: [
           {
-            name: '访问渠道',
+            name: $t('home.accessChannels'),
             type: 'pie',
             radius: ['62%', '84%'],
             center: ['50%', '50%'],
@@ -520,7 +521,7 @@ export default {
           ...BASE_LEGEND,
           top: 0,
           right: 4,
-          data: ['已办结', '新受理']
+          data: [$t('home.completed'), $t('home.new')]
         },
         grid: {
           top: 38,
@@ -531,7 +532,7 @@ export default {
         },
         xAxis: {
           type: 'category',
-          data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+          data: [$t('common.mon'), $t('common.tue'), $t('common.wed'), $t('common.thu'), $t('common.fri'), $t('common.sat'), $t('common.sun')],
           axisLine: BASE_AXIS_LINE,
           axisTick: { show: false },
           axisLabel: BASE_AXIS_LABEL
@@ -545,7 +546,7 @@ export default {
         },
         series: [
           {
-            name: '已办结',
+            name: $t('home.completed'),
             type: 'bar',
             barMaxWidth: 16,
             itemStyle: {
@@ -554,7 +555,7 @@ export default {
             data: [142, 168, 156, 184, 210, 96, 84]
           },
           {
-            name: '新受理',
+            name: $t('home.new'),
             type: 'bar',
             barMaxWidth: 16,
             itemStyle: {

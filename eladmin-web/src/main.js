@@ -3,7 +3,6 @@ import Cookies from 'js-cookie'
 import 'normalize.css/normalize.css'
 
 import ElementPlus from 'element-plus'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import 'element-plus/dist/index.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
@@ -18,6 +17,7 @@ import './assets/styles/element-variables.scss'
 // global css
 import './assets/styles/index.scss'
 
+import { i18n, getElementLocale, tv, tvCell } from './i18n'
 import App from './App.vue'
 import store from './store'
 import router from './router/routers'
@@ -43,6 +43,9 @@ function normalizeElementSize(rawSize) {
 const initialElementSize = normalizeElementSize(Cookies.get('size') || 'default')
 document.documentElement.dataset.size = initialElementSize
 
+app.use(i18n)
+app.config.globalProperties.$tv = tv
+app.config.globalProperties.$tvCell = tvCell
 app.use(store)
 app.use(router)
 app.use(setupIcons)
@@ -50,7 +53,7 @@ app.use(checkPer)
 app.use(permission)
 app.use(dict)
 app.use(ElementPlus, {
-  locale: zhCn,
+  locale: getElementLocale(),
   size: initialElementSize
 })
 

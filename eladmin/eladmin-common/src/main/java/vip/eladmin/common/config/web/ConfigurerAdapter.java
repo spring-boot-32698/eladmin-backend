@@ -36,6 +36,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import vip.eladmin.common.i18n.I18nTextFilter;
 
 /**
  * WebMvcConfigurer
@@ -97,6 +98,8 @@ public class ConfigurerAdapter implements WebMvcConfigurer {
         config.setDateFormat("yyyy-MM-dd HH:mm:ss");
         // Enable reference detection
         config.setWriterFeatures(JSONWriter.Feature.ReferenceDetection);
+        // translate fields marked @I18nText for the request language
+        config.setWriterFilters(new I18nTextFilter());
         converter.setFastJsonConfig(config);
         converter.setSupportedMediaTypes(supportMediaTypeList);
         converter.setDefaultCharset(StandardCharsets.UTF_8);

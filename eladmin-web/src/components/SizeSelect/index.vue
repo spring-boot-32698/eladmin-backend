@@ -1,7 +1,7 @@
 <template>
   <div class="size-select-wrapper">
     <el-tooltip
-      content="组件尺寸"
+      :content="$t('layout.navbar.componentSize')"
       effect="dark"
       placement="bottom"
       :disabled="dropdownVisible"
@@ -37,14 +37,15 @@
 <script>
 import { useAppStore, useTagsViewStore } from '@/store'
 
+import { t as $t } from '@/i18n'
 export default {
   data() {
     return {
       dropdownVisible: false,
       sizeOptions: [
-        { label: '宽松', value: 'large' },
-        { label: '标准', value: 'default' },
-        { label: '紧凑', value: 'small' }
+        { label: $t('components.sizeSelect.large'), value: 'large' },
+        { label: $t('components.sizeSelect.default'), value: 'default' },
+        { label: $t('components.sizeSelect.small'), value: 'small' }
       ]
     }
   },
@@ -61,7 +62,7 @@ export default {
       useAppStore().setSize(size)
       this.refreshView()
       this.$message({
-        message: '布局设置成功',
+        message: $t('components.sizeSelect.layoutUpdatedSuccessfully'),
         type: 'success'
       })
     },

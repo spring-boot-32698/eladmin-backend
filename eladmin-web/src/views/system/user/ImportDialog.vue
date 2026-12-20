@@ -5,7 +5,7 @@
     :close-on-click-modal="false"
     :close-on-press-escape="!uploading"
     :show-close="!uploading"
-    title="批量导入用户"
+    :title="$t('system.user.importDialog.importUsers')"
     width="540px"
     class="user-import-dialog"
     @closed="handleClosed"
@@ -18,8 +18,8 @@
             <el-icon><Document /></el-icon>
           </div>
           <div class="template-copy">
-            <div class="template-title">标准导入模板</div>
-            <div class="template-desc">请按模板表头整理数据，新导入账号使用系统参数配置的初始密码（默认 123456）</div>
+            <div class="template-title">{{ $t('system.user.importDialog.standardImportTemplate') }}</div>
+            <div class="template-desc">{{ $t('system.user.importDialog.organizeDataAccordingTemplateHeader') }}</div>
           </div>
         </div>
         <el-button
@@ -30,7 +30,7 @@
           :loading="templateLoading"
           @click="handleDownloadTemplate"
         >
-          下载模板
+          {{ $t('system.user.importDialog.downloadTemplate') }}
         </el-button>
       </div>
 
@@ -52,9 +52,9 @@
             <el-icon><Upload /></el-icon>
           </div>
           <div class="dropzone-title">
-            将 Excel 文件拖到此处，或 <span class="dropzone-link">点击选择文件</span>
+            {{ $t('system.user.importDialog.dragExcelFileHere') }} <span class="dropzone-link">{{ $t('system.user.importDialog.clickChooseFile') }}</span>
           </div>
-          <div class="dropzone-hint">支持 .xlsx / .xls 格式，单文件不超过 5 MB，单次最多 2000 条</div>
+          <div class="dropzone-hint">{{ $t('system.user.importDialog.supportsXlsxXlsUp5') }}</div>
         </div>
         <div v-else class="selected-file-card" @click.stop>
           <div class="file-badge">
@@ -72,7 +72,7 @@
               :disabled="uploading"
               @click="triggerReselect"
             >
-              重新选择
+              {{ $t('system.user.importDialog.chooseAgain') }}
             </el-button>
             <el-button
               link
@@ -82,7 +82,7 @@
               :disabled="uploading"
               @click="clearFile"
             >
-              移除
+              {{ $t('system.user.importDialog.remove') }}
             </el-button>
           </div>
         </div>
@@ -91,14 +91,14 @@
       <!-- 覆盖更新选项 -->
       <div class="import-option-box" :class="{ 'is-disabled': !canUpdate }">
         <el-checkbox v-model="updateSupport" :disabled="!canUpdate || uploading">
-          <span class="option-label">覆盖更新已存在的用户</span>
+          <span class="option-label">{{ $t('system.user.importDialog.overwriteExistingUsers') }}</span>
         </el-checkbox>
         <div class="option-desc">
           <template v-if="canUpdate">
-            按用户名匹配，仅更新昵称、部门、岗位等基础资料，保留原有密码与角色；不支持覆盖超级管理员和当前登录账号
+            {{ $t('system.user.importDialog.matchedByUsernameOnlyBasic') }}
           </template>
           <template v-else>
-            当前账号未授权编辑用户，仅支持新增导入
+            {{ $t('system.user.importDialog.currentAccountNotAuthorizedEdit') }}
           </template>
         </div>
       </div>
@@ -118,22 +118,22 @@
         <div class="result-banner-text">
           <div class="result-banner-title">{{ resultTitle }}</div>
           <div class="result-banner-sub">
-            共解析 {{ importResult.totalCount }} 条有效记录，新增 {{ importResult.createdCount }} 条，更新 {{ importResult.updatedCount }} 条，失败 {{ importResult.failureCount }} 条
+            {{ $t('system.user.importDialog.parsed') }} {{ importResult.totalCount }} {{ $t('system.user.importDialog.validRecordSAdded') }} {{ importResult.createdCount }} {{ $t('system.user.importDialog.updated') }} {{ importResult.updatedCount }} {{ $t('system.user.importDialog.failed') }} {{ importResult.failureCount }} {{ $t('system.user.importDialog.text2') }}
           </div>
         </div>
       </div>
 
       <div class="result-metrics">
         <div class="metric-item">
-          <span class="metric-label">新增成功</span>
+          <span class="metric-label">{{ $t('common.addedSuccessfully') }}</span>
           <span class="metric-value is-created">{{ importResult.createdCount }}</span>
         </div>
         <div class="metric-item">
-          <span class="metric-label">覆盖更新</span>
+          <span class="metric-label">{{ $t('system.user.importDialog.overwriteUpdate') }}</span>
           <span class="metric-value is-updated">{{ importResult.updatedCount }}</span>
         </div>
         <div class="metric-item">
-          <span class="metric-label">导入失败</span>
+          <span class="metric-label">{{ $t('system.user.importDialog.importFailed') }}</span>
           <span class="metric-value" :class="{ 'is-failed': importResult.failureCount > 0 }">
             {{ importResult.failureCount }}
           </span>
@@ -141,7 +141,7 @@
       </div>
 
       <div v-if="importResult.errors && importResult.errors.length > 0" class="error-list-wrap">
-        <div class="error-list-header">失败明细（共 {{ importResult.errors.length }} 条）</div>
+        <div class="error-list-header">{{ $t('system.user.importDialog.failureDetails') }} {{ importResult.errors.length }} {{ $t('system.user.importDialog.total') }}</div>
         <el-table
           :data="importResult.errors"
           size="small"
@@ -149,17 +149,17 @@
           max-height="220"
           class="error-detail-table"
         >
-          <el-table-column label="行号" width="76" align="center">
+          <el-table-column :label="$t('system.user.importDialog.row2')" width="76" align="center">
             <template #default="scope">
-              第 {{ scope.row.rowNum }} 行
+              {{ $t('system.user.importDialog.row') }} {{ scope.row.rowNum }} {{ $t('system.user.importDialog.text') }}
             </template>
           </el-table-column>
-          <el-table-column label="用户名" width="116" show-overflow-tooltip>
+          <el-table-column :label="$t('common.username')" width="116" show-overflow-tooltip>
             <template #default="scope">
               {{ scope.row.username || '-' }}
             </template>
           </el-table-column>
-          <el-table-column prop="reason" label="失败原因" min-width="200" show-overflow-tooltip />
+          <el-table-column prop="reason" :label="$t('system.user.importDialog.reason')" min-width="200" show-overflow-tooltip />
         </el-table>
       </div>
     </div>
@@ -167,7 +167,7 @@
     <template #footer>
       <div class="dialog-footer">
         <template v-if="!importResult">
-          <el-button size="small" :disabled="uploading" @click="dialogVisible = false">取消</el-button>
+          <el-button size="small" :disabled="uploading" @click="dialogVisible = false">{{ $t('common.cancel') }}</el-button>
           <el-button
             size="small"
             type="primary"
@@ -175,12 +175,12 @@
             :loading="uploading"
             @click="handleSubmit"
           >
-            {{ uploading ? '正在导入...' : '开始导入' }}
+            {{ uploading ? $t('system.user.importDialog.importing') : $t('system.user.importDialog.startImport') }}
           </el-button>
         </template>
         <template v-else>
-          <el-button size="small" @click="resetToUpload">继续导入</el-button>
-          <el-button size="small" type="primary" @click="dialogVisible = false">完成</el-button>
+          <el-button size="small" @click="resetToUpload">{{ $t('system.user.importDialog.importMore') }}</el-button>
+          <el-button size="small" type="primary" @click="dialogVisible = false">{{ $t('system.user.importDialog.done') }}</el-button>
         </template>
       </div>
     </template>
@@ -191,6 +191,7 @@
 import { downloadImportTemplate, importUsers } from '@/api/system/user'
 import { downloadFile } from '@/utils/index'
 
+import { t as $t } from '@/i18n'
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 const VALID_EXTENSIONS = ['xlsx', 'xls']
 
@@ -236,16 +237,16 @@ export default {
         return ''
       }
       if (this.importResult.failureCount === 0) {
-        return '全部导入成功'
+        return $t('system.user.importDialog.allUsersImportedSuccessfully')
       }
-      return this.successCount > 0 ? '部分用户导入成功' : '导入未成功，请按明细修正后重试'
+      return this.successCount > 0 ? $t('system.user.importDialog.someUsersWereImportedSuccessfully') : $t('system.user.importDialog.importFailedFixIssuesListed')
     }
   },
   methods: {
     handleDownloadTemplate() {
       this.templateLoading = true
       downloadImportTemplate().then(res => {
-        downloadFile(res, '用户导入模板', 'xlsx')
+        downloadFile(res, $t('system.user.importDialog.userImportTemplate'), 'xlsx')
       }).catch(() => {
         // 错误提示已由全局拦截器处理
       }).finally(() => {
@@ -259,12 +260,12 @@ export default {
       }
       const ext = this.getExtension(raw.name)
       if (!VALID_EXTENSIONS.includes(ext)) {
-        this.$message.warning('仅支持导入 .xlsx 或 .xls 格式的 Excel 文件')
+        this.$message.warning($t('system.user.importDialog.onlyXlsxXlsExcelFiles'))
         this.clearUploadInput()
         return
       }
       if (raw.size > MAX_FILE_SIZE) {
-        this.$message.warning('单个导入文件大小不能超过 5 MB')
+        this.$message.warning($t('system.user.importDialog.importFileCannotExceed5'))
         this.clearUploadInput()
         return
       }

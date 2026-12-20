@@ -14,7 +14,7 @@
             :loading="crud.delAllLoading"
             @click="confirmDelAll()"
           >
-            清空
+            {{ $t('common.clear') }}
           </el-button>
         </template>
       </crudOperation>
@@ -24,29 +24,29 @@
       <el-table-column type="expand" width="48">
         <template #default="props">
           <el-form label-position="left" class="demo-table-expand">
-            <el-form-item label="请求方法">
+            <el-form-item :label="$t('common.method')">
               <span>{{ props.row.method }}</span>
             </el-form-item>
-            <el-form-item label="请求参数">
+            <el-form-item :label="$t('common.parameters')">
               <span>{{ props.row.params }}</span>
             </el-form-item>
           </el-form>
         </template>
       </el-table-column>
-      <el-table-column type="index" :index="crud.getRowIndex" label="序号" width="72" />
-      <el-table-column :show-overflow-tooltip="true" prop="username" min-width="100" label="用户名" />
+      <el-table-column type="index" :index="crud.getRowIndex" :label="$t('common.no')" width="72" />
+      <el-table-column :show-overflow-tooltip="true" prop="username" min-width="100" :label="$t('common.username')" />
       <el-table-column :show-overflow-tooltip="true" prop="requestIp" min-width="125" label="IP" />
-      <el-table-column :show-overflow-tooltip="true" prop="address" min-width="120" label="IP来源" />
-      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="180" label="描述" />
-      <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="175" label="浏览器" />
-      <el-table-column prop="time" min-width="135" label="请求耗时" align="center">
+      <el-table-column :show-overflow-tooltip="true" prop="address" min-width="120" :label="$t('common.ipSource')" />
+      <el-table-column :show-overflow-tooltip="true" prop="description" min-width="180" :label="$t('common.description')" />
+      <el-table-column :show-overflow-tooltip="true" prop="browser" min-width="175" :label="$t('common.browser')" />
+      <el-table-column prop="time" min-width="135" :label="$t('common.duration')" align="center">
         <template #default="scope">
           <el-tag v-if="scope.row.time <= 300" size="small">{{ scope.row.time }}ms</el-tag>
           <el-tag v-else-if="scope.row.time <= 1000" size="small" type="warning">{{ scope.row.time }}ms</el-tag>
           <el-tag v-else size="small" type="danger">{{ scope.row.time }}ms</el-tag>
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" label="创建日期" width="178" />
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" :label="$t('common.createdAt')" width="178" />
     </el-table>
     <!--分页组件-->
     <pagination />
@@ -60,11 +60,12 @@ import CRUD, { presenter } from '@crud/crud'
 import crudOperation from '@crud/CRUD.operation'
 import pagination from '@crud/Pagination'
 
+import { t as $t } from '@/i18n'
 export default {
   name: 'Log',
   components: { Search, crudOperation, pagination },
   cruds() {
-    return CRUD({ title: '日志', url: 'api/logs' })
+    return CRUD({ title: $t('common.logs'), url: 'api/logs' })
   },
   mixins: [presenter()],
   created() {
@@ -78,9 +79,9 @@ export default {
   },
   methods: {
     confirmDelAll() {
-      this.$confirm(`确认清空所有操作日志吗?`, '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('monitor.log.sureWantClearAllOperation', {  }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         this.crud.delAllLoading = true

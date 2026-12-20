@@ -4,9 +4,9 @@
     <div class="head-container">
       <div v-if="crud.props.searchToggle">
         <!-- 搜索 -->
-        <el-input v-model="query.name" clearable size="small" placeholder="输入部门名称搜索" style="width: 200px;" class="filter-item" @keyup.enter="crud.toQuery" />
+        <el-input v-model="query.name" clearable size="small" :placeholder="$t('system.dept.searchByDepartmentName')" style="width: 200px;" class="filter-item" @keyup.enter="crud.toQuery" />
         <date-range-picker v-model="query.createTime" class="date-item" />
-        <el-select v-model="query.enabled" clearable size="small" placeholder="状态" class="filter-item" style="width: 90px" @change="crud.toQuery">
+        <el-select v-model="query.enabled" clearable size="small" :placeholder="$t('common.status')" class="filter-item" style="width: 90px" @change="crud.toQuery">
           <el-option v-for="item in enabledTypeOptions" :key="item.key" :label="item.display_name" :value="item.key" />
         </el-select>
         <rrOperation />
@@ -19,17 +19,17 @@
             plain
             icon="Sort"
             @click="toggleExpandAll"
-          >{{ isExpandAll ? '折叠全部' : '展开全部' }}</el-button>
+          >{{ isExpandAll ? $t('common.collapseAll') : $t('common.expandAll') }}</el-button>
         </template>
       </crudOperation>
     </div>
     <!--表单组件-->
     <el-dialog append-to-body :close-on-click-modal="false" :before-close="crud.cancelCU" :model-value="crud.status.cu > 0" :title="crud.status.title" width="500px">
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="80px">
-        <el-form-item label="部门名称" prop="name">
+        <el-form-item :label="$t('system.dept.departmentName')" prop="name">
           <el-input v-model="form.name" />
         </el-form-item>
-        <el-form-item label="部门排序" prop="deptSort">
+        <el-form-item :label="$t('system.dept.sort')" prop="deptSort">
           <el-input-number
             v-model.number="form.deptSort"
             :min="0"
@@ -40,25 +40,25 @@
         </el-form-item>
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="顶级部门">
+            <el-form-item :label="$t('system.dept.topLevelDepartment')">
               <el-radio-group v-model="form.isTop" :disabled="parentLocked">
-                <el-radio value="1">是</el-radio>
-                <el-radio value="0">否</el-radio>
+                <el-radio value="1">{{ $t('common.yes') }}</el-radio>
+                <el-radio value="0">{{ $t('common.no2') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="状态" prop="enabled" label-width="56px">
+            <el-form-item :label="$t('common.status')" prop="enabled" label-width="56px">
               <el-radio-group v-model="form.enabled">
                 <el-radio v-for="item in dict.dept_status" :key="item.id" :value="item.value">{{ item.label }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item v-if="form.isTop === '0'" style="margin-bottom: 0;" label="上级部门" prop="pid">
+        <el-form-item v-if="form.isTop === '0'" style="margin-bottom: 0;" :label="$t('system.dept.parentDepartment')" prop="pid">
           <el-input
             v-if="parentLocked"
-            model-value="当前上级超出可调整范围，保持原上级不变"
+            :model-value="$t('system.dept.currentParentOutsideAdjustableRange')"
             disabled
           />
           <el-tree-select
@@ -75,14 +75,14 @@
             check-strictly
             clearable
             style="width: 100%;"
-            placeholder="选择上级类目"
+            :placeholder="$t('common.selectParent')"
           />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="crud.cancelCU">取消</el-button>
-          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">确认</el-button>
+          <el-button link @click="crud.cancelCU">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="crud.status.cu === 2" type="primary" @click="crud.submitCU">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -99,14 +99,14 @@
       @selection-change="crud.selectionChangeHandler"
     >
       <el-table-column :selectable="checkboxT" type="selection" width="48" />
-      <el-table-column :show-overflow-tooltip="true" label="名称" min-width="180" prop="name" />
-      <el-table-column label="子部门数" min-width="90" align="center" prop="subCount">
+      <el-table-column :show-overflow-tooltip="true" :label="$t('common.name')" min-width="180" prop="name" :formatter="$tvCell" />
+      <el-table-column :label="$t('system.dept.subDepartments')" min-width="90" align="center" prop="subCount">
         <template #default="scope">
           {{ scope.row.subCount != null ? scope.row.subCount : 0 }}
         </template>
       </el-table-column>
-      <el-table-column label="排序" min-width="80" align="center" prop="deptSort" />
-      <el-table-column label="状态" min-width="95" align="center" prop="enabled">
+      <el-table-column :label="$t('common.sort')" min-width="80" align="center" prop="deptSort" />
+      <el-table-column :label="$t('common.status')" min-width="95" align="center" prop="enabled">
         <template #default="scope">
           <el-switch
             v-model="scope.row.enabled"
@@ -116,8 +116,8 @@
           />
         </template>
       </el-table-column>
-      <el-table-column :show-overflow-tooltip="true" prop="createTime" min-width="165" label="创建日期" />
-      <el-table-column v-if="checkPer(['dept:add','dept:edit','dept:del'])" label="操作" width="216" align="center" fixed="right">
+      <el-table-column :show-overflow-tooltip="true" prop="createTime" min-width="165" :label="$t('common.createdAt')" />
+      <el-table-column v-if="checkPer(['dept:add','dept:edit','dept:del'])" :label="$t('common.actions')" width="216" align="center" fixed="right">
         <template #default="scope">
           <div class="dept-row-actions">
             <el-button
@@ -128,12 +128,12 @@
               icon="Plus"
               class="dept-add-child-btn"
               @click.stop="handleAddChild(scope.row)"
-            >新增下级</el-button>
+            >{{ $t('common.addChild') }}</el-button>
             <udOperation
               :data="scope.row"
               :permission="permission"
               :disabled-dle="scope.row.id === 1"
-              msg="确定删除吗,如果存在下级节点则一并删除，此操作不能撤销！"
+              :msg="$t('common.sureWantDeleteChildNodes')"
             />
           </div>
         </template>
@@ -151,12 +151,13 @@ import crudOperation from '@crud/CRUD.operation.vue'
 import udOperation from '@crud/UD.operation.vue'
 import DateRangePicker from '@/components/DateRangePicker/index.vue'
 
+import { t as $t, tv } from '@/i18n'
 const defaultForm = { id: null, name: null, isTop: '1', subCount: 0, pid: null, deptSort: 999, enabled: 'true' }
 export default {
   name: 'Dept',
   components: { crudOperation, rrOperation, udOperation, DateRangePicker },
   cruds() {
-    return CRUD({ title: '部门', url: 'api/dept', crudMethod: { ...crudDept }})
+    return CRUD({ title: $t('common.department'), url: 'api/dept', crudMethod: { ...crudDept }})
   },
   mixins: [presenter(), header(), form(defaultForm), crud()],
   // 设置数据字典
@@ -169,7 +170,7 @@ export default {
       deptSelectKey: 0,
       deptTreeProps: {
         value: 'id',
-        label: 'label',
+        label: data => tv(data.label),
         children: 'children',
         isLeaf: 'isLeaf'
       },
@@ -183,10 +184,10 @@ export default {
       deptTreeRequestSeq: 0,
       rules: {
         name: [
-          { required: true, message: '请输入名称', trigger: 'blur' }
+          { required: true, message: $t('common.enterName'), trigger: 'blur' }
         ],
         deptSort: [
-          { required: true, message: '请输入序号', trigger: 'blur', type: 'number' }
+          { required: true, message: $t('common.enterSortNumber'), trigger: 'blur', type: 'number' }
         ]
       },
       permission: {
@@ -195,8 +196,8 @@ export default {
         del: ['dept:del']
       },
       enabledTypeOptions: [
-        { key: 'true', display_name: '正常' },
-        { key: 'false', display_name: '禁用' }
+        { key: 'true', display_name: $t('common.normal2') },
+        { key: 'false', display_name: $t('system.dept.disable') }
       ]
     }
   },
@@ -385,14 +386,14 @@ export default {
         } else {
           if (this.form.pid === null || this.form.pid === undefined) {
             this.$message({
-              message: '请选择上级部门',
+              message: $t('system.dept.selectParentDepartment'),
               type: 'warning'
             })
             return false
           }
           if (this.form.pid === this.form.id) {
             this.$message({
-              message: '上级部门不能为自己',
+              message: $t('system.dept.parentDepartmentCannotItself'),
               type: 'warning'
             })
             return false
@@ -463,13 +464,13 @@ export default {
     },
     // 改变状态
     changeEnabled(data, val) {
-      this.$confirm('此操作将 "' + this.dict.label.dept_status[val] + '" ' + data.name + '部门, 是否继续？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      this.$confirm($t('system.dept.confirmStatusChange', { action: this.dict.label.dept_status[val], name: data.name }), $t('common.notice'), {
+        confirmButtonText: $t('common.ok'),
+        cancelButtonText: $t('common.cancel'),
         type: 'warning'
       }).then(() => {
         crudDept.edit(data).then(() => {
-          this.crud.notify(this.dict.label.dept_status[val] + '成功', CRUD.NOTIFICATION_TYPE.SUCCESS)
+          this.crud.notify(this.dict.label.dept_status[val] + $t('common.success'), CRUD.NOTIFICATION_TYPE.SUCCESS)
         }).catch(() => {
           data.enabled = !data.enabled
         })

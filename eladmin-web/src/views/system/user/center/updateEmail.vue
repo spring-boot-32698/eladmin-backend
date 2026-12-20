@@ -2,23 +2,23 @@
   <div style="display: inline-block;">
     <el-dialog v-model="dialog" :close-on-click-modal="false" :before-close="cancel" :title="title" append-to-body width="460px">
       <el-form ref="form" :model="form" :rules="rules" size="small" label-width="84px">
-        <el-form-item label="新邮箱" prop="email">
+        <el-form-item :label="$t('system.user.center.updateEmail.newEmail')" prop="email">
           <div class="email-code-row">
-            <el-input v-model="form.email" autocomplete="email" placeholder="请输入新邮箱地址" />
+            <el-input v-model="form.email" autocomplete="email" :placeholder="$t('system.user.center.updateEmail.enterNewEmailAddress')" />
             <el-button :loading="codeLoading" :disabled="isDisabled" size="small" class="code-btn" @click="sendCode">{{ buttonName }}</el-button>
           </div>
         </el-form-item>
-        <el-form-item label="验证码" prop="code">
-          <el-input v-model="form.code" placeholder="请输入邮箱验证码" style="width: 100%;" />
+        <el-form-item :label="$t('common.captcha')" prop="code">
+          <el-input v-model="form.code" :placeholder="$t('system.user.center.updateEmail.enterEmailVerificationCode')" style="width: 100%;" />
         </el-form-item>
-        <el-form-item label="当前密码" prop="pass">
-          <el-input v-model="form.pass" type="password" show-password autocomplete="current-password" placeholder="请输入当前登录密码" style="width: 100%;" />
+        <el-form-item :label="$t('system.user.center.updateEmail.currentPassword')" prop="pass">
+          <el-input v-model="form.pass" type="password" show-password autocomplete="current-password" :placeholder="$t('system.user.center.updateEmail.enterCurrentLoginPassword')" style="width: 100%;" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button link @click="cancel">取消</el-button>
-          <el-button :loading="loading" type="primary" @click="doSubmit">确认</el-button>
+          <el-button link @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="loading" type="primary" @click="doSubmit">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -30,6 +30,7 @@ import { useUserStore } from '@/store'
 import { validEmail } from '@/utils/validate'
 import { updateEmail } from '@/api/system/user'
 import { resetEmail } from '@/api/system/code'
+import { t as $t } from '@/i18n'
 export default {
   props: {
     email: {
@@ -40,34 +41,34 @@ export default {
   data() {
     const validMail = (rule, value, callback) => {
       if (value === '' || value === null) {
-        callback(new Error('新邮箱不能为空'))
+        callback(new Error($t('system.user.center.updateEmail.newEmailRequired')))
       } else if (value === this.email) {
-        callback(new Error('新邮箱不能与旧邮箱相同'))
+        callback(new Error($t('system.user.center.updateEmail.newEmailCannotSameAs')))
       } else if (validEmail(value)) {
         callback()
       } else {
-        callback(new Error('邮箱格式错误'))
+        callback(new Error($t('system.user.center.updateEmail.invalidEmailFormat')))
       }
     }
     return {
       loading: false,
       dialog: false,
-      title: '修改邮箱',
+      title: $t('common.changeEmail'),
       form: { pass: '', email: '', code: '' },
       codeLoading: false,
-      buttonName: '获取验证码',
+      buttonName: $t('system.user.center.updateEmail.getCode'),
       isDisabled: false,
       time: 60,
       timer: null,
       rules: {
         pass: [
-          { required: true, message: '当前密码不能为空', trigger: 'blur' }
+          { required: true, message: $t('system.user.center.updateEmail.currentPasswordRequired'), trigger: 'blur' }
         ],
         email: [
           { required: true, validator: validMail, trigger: 'blur' }
         ],
         code: [
-          { required: true, message: '验证码不能为空', trigger: 'blur' }
+          { required: true, message: $t('common.captchaRequired'), trigger: 'blur' }
         ]
       }
     }
@@ -94,22 +95,22 @@ export default {
           return
         }
         this.codeLoading = true
-        this.buttonName = '验证码发送中'
+        this.buttonName = $t('system.user.center.updateEmail.sendingCode')
         resetEmail(this.form.email).then(() => {
           this.$message({
             showClose: true,
-            message: '发送成功，验证码有效期5分钟',
+            message: $t('system.user.center.updateEmail.sentSuccessfullyCodeValid5'),
             type: 'success'
           })
           this.codeLoading = false
           this.isDisabled = true
           this.clearTimer()
-          this.buttonName = this.time-- + '秒后重新发送'
+          this.buttonName = this.time-- + $t('system.user.center.updateEmail.sUntilResend')
           this.timer = window.setInterval(() => {
-            this.buttonName = this.time + '秒后重新发送'
+            this.buttonName = this.time + $t('system.user.center.updateEmail.sUntilResend')
             --this.time
             if (this.time < 0) {
-              this.buttonName = '重新发送'
+              this.buttonName = $t('system.user.center.updateEmail.resend')
               this.time = 60
               this.isDisabled = false
               this.clearTimer()
@@ -117,7 +118,7 @@ export default {
           }, 1000)
         }).catch(() => {
           this.codeLoading = false
-          this.buttonName = '获取验证码'
+          this.buttonName = $t('system.user.center.updateEmail.getCode')
         })
       })
     },
@@ -129,7 +130,7 @@ export default {
             this.loading = false
             this.resetForm()
             this.$notify({
-              title: '邮箱修改成功',
+              title: $t('system.user.center.updateEmail.emailChangedSuccessfully'),
               type: 'success',
               duration: 1500
             })
@@ -151,7 +152,7 @@ export default {
       }
       this.clearTimer()
       this.time = 60
-      this.buttonName = '获取验证码'
+      this.buttonName = $t('system.user.center.updateEmail.getCode')
       this.isDisabled = false
       this.form = { pass: '', email: '', code: '' }
     }

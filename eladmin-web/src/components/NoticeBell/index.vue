@@ -15,14 +15,14 @@
             :class="{ active: popoverTab === 'unread' }"
             @click="switchPopoverTab('unread')"
           >
-            未读{{ unreadCount > 0 ? ` (${unreadDisplay})` : '' }}
+            {{ $t('components.noticeBell.unread') }}{{ unreadCount > 0 ? ` (${unreadDisplay})` : '' }}
           </span>
           <span
             class="notice-tab-btn"
             :class="{ active: popoverTab === 'all' }"
             @click="switchPopoverTab('all')"
           >
-            全部
+            {{ $t('common.all') }}
           </span>
         </div>
         <el-button
@@ -32,7 +32,7 @@
           :disabled="unreadCount <= 0 || markAllLoading"
           @click="handleMarkAllRead"
         >
-          全部已读
+          {{ $t('components.noticeBell.markAllAsRead') }}
         </el-button>
       </div>
 
@@ -48,7 +48,7 @@
             <div class="notice-item-top">
               <div class="notice-item-title-wrap">
                 <span v-if="!item.read" class="unread-dot" />
-                <span class="notice-item-title">{{ item.title }}</span>
+                <span class="notice-item-title">{{ $tv(item.title) }}</span>
               </div>
               <el-tag :type="levelTagType(item.level)" size="small" effect="plain">
                 {{ levelLabel(item.level) }}
@@ -62,19 +62,19 @@
         </template>
         <div v-else class="notice-empty">
           <svg-icon icon-class="bell" class="empty-bell-icon" />
-          <span>{{ popoverTab === 'unread' ? '暂无未读消息' : '暂无通知消息' }}</span>
+          <span>{{ popoverTab === 'unread' ? $t('components.noticeBell.noUnreadMessages') : $t('components.noticeBell.noNotifications') }}</span>
         </div>
       </div>
 
       <div class="notice-popover-footer">
-        <el-button link type="primary" size="small" @click="openDrawer">查看全部消息</el-button>
+        <el-button link type="primary" size="small" @click="openDrawer">{{ $t('components.noticeBell.viewAllMessages') }}</el-button>
       </div>
 
       <template #reference>
         <div
           class="bell-trigger"
           :class="{ 'is-shaking': bellShaking }"
-          title="消息中心"
+          :title="$t('components.noticeBell.messageCenter')"
         >
           <svg-icon icon-class="bell" class="nav-bell-icon" />
           <span v-if="unreadCount > 0" class="bell-badge">{{ unreadDisplay }}</span>
@@ -85,7 +85,7 @@
     <!-- 完整站内信抽屉 -->
     <el-drawer
       v-model="drawerVisible"
-      title="消息中心"
+      :title="$t('components.noticeBell.messageCenter')"
       direction="rtl"
       size="720px"
       append-to-body
@@ -95,19 +95,19 @@
         <div class="drawer-toolbar">
           <div class="drawer-filters">
             <el-radio-group v-model="drawerReadFilter" size="small" @change="handleDrawerFilterChange">
-              <el-radio-button value="all">全部</el-radio-button>
-              <el-radio-button value="unread">仅未读</el-radio-button>
+              <el-radio-button value="all">{{ $t('common.all') }}</el-radio-button>
+              <el-radio-button value="unread">{{ $t('components.noticeBell.unreadOnly') }}</el-radio-button>
             </el-radio-group>
             <el-select
               v-model="drawerTypeFilter"
               clearable
               size="small"
-              placeholder="消息类型"
+              :placeholder="$t('components.noticeBell.messageType')"
               style="width: 112px;"
               @change="handleDrawerFilterChange"
             >
-              <el-option label="通知" value="NOTICE" />
-              <el-option label="公告" value="ANNOUNCEMENT" />
+              <el-option :label="$t('common.notification')" value="NOTICE" />
+              <el-option :label="$t('common.announcement')" value="ANNOUNCEMENT" />
             </el-select>
           </div>
           <el-button
@@ -119,44 +119,44 @@
             :disabled="unreadCount <= 0"
             @click="handleMarkAllRead"
           >
-            全部已读
+            {{ $t('components.noticeBell.markAllAsRead') }}
           </el-button>
         </div>
 
         <el-table v-loading="drawerLoading" :data="drawerList" style="width: 100%;" @row-click="handleDrawerRowClick">
-          <el-table-column type="index" :index="getDrawerRowIndex" label="序号" width="56" />
-          <el-table-column :show-overflow-tooltip="true" prop="title" min-width="200" label="标题">
+          <el-table-column type="index" :index="getDrawerRowIndex" :label="$t('common.no')" width="56" />
+          <el-table-column :show-overflow-tooltip="true" prop="title" min-width="200" :label="$t('common.title')">
             <template #default="scope">
               <div class="drawer-title-cell">
                 <span v-if="!scope.row.read" class="unread-dot" />
                 <span class="drawer-title-text" :class="{ 'is-unread': !scope.row.read }">
-                  {{ scope.row.title }}
+                  {{ $tv(scope.row.title) }}
                 </span>
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="type" width="78" label="类型" align="center">
+          <el-table-column prop="type" width="78" :label="$t('common.type')" align="center">
             <template #default="scope">
               <el-tag :type="scope.row.type === 'ANNOUNCEMENT' ? 'primary' : 'info'" size="small" effect="plain">
                 {{ typeLabel(scope.row.type) }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="level" width="78" label="级别" align="center">
+          <el-table-column prop="level" width="78" :label="$t('common.level')" align="center">
             <template #default="scope">
               <el-tag :type="levelTagType(scope.row.level)" size="small" effect="plain">
                 {{ levelLabel(scope.row.level) }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="read" width="76" label="状态" align="center">
+          <el-table-column prop="read" width="76" :label="$t('common.status')" align="center">
             <template #default="scope">
               <el-tag :type="scope.row.read ? 'info' : 'warning'" size="small" effect="plain">
-                {{ scope.row.read ? '已读' : '未读' }}
+                {{ scope.row.read ? $t('components.noticeBell.read') : $t('components.noticeBell.unread') }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="publishTime" width="162" label="发布时间" />
+          <el-table-column :show-overflow-tooltip="true" prop="publishTime" width="162" :label="$t('common.publishedAt')" />
         </el-table>
 
         <div class="drawer-pagination">
@@ -176,7 +176,7 @@
     <!-- 消息详情弹窗（白名单清洗后富文本渲染） -->
     <el-dialog
       v-model="detailVisible"
-      :title="detailData ? detailData.title : '通知详情'"
+      :title="detailData ? detailData.title : $t('components.noticeBell.notificationDetails')"
       width="680px"
       append-to-body
     >
@@ -189,15 +189,15 @@
             <el-tag :type="levelTagType(detailData.level)" size="small" effect="plain">
               {{ levelLabel(detailData.level) }}
             </el-tag>
-            <span class="meta-item">发布人：{{ detailData.createBy || '系统' }}</span>
-            <span class="meta-item">时间：{{ detailData.publishTime || '-' }}</span>
+            <span class="meta-item">{{ $t('components.noticeBell.publisher') }}{{ detailData.createBy || $t('components.noticeBell.system') }}</span>
+            <span class="meta-item">{{ $t('components.noticeBell.time') }}{{ detailData.publishTime || '-' }}</span>
           </div>
-          <div class="notice-detail-content notice-rich-content" v-html="sanitizeRichHtml(detailData.content)" />
+          <div class="notice-detail-content notice-rich-content" v-html="sanitizeRichHtml($tv(detailData.content))" />
         </template>
       </div>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" size="small" @click="detailVisible = false">关闭</el-button>
+          <el-button type="primary" size="small" @click="detailVisible = false">{{ $t('common.close') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -212,6 +212,7 @@ import { getToken } from '@/utils/auth'
 import { sanitizeRichHtml } from '@/utils/sanitizeHtml'
 import { getMyNoticeDetail, getMyNotices, getNoticeSocketTicket, getUnreadCount, markAllNoticeRead } from '@/api/system/notice'
 
+import { t as $t } from '@/i18n'
 const MAX_RECONNECT_ATTEMPTS = 5
 const HEARTBEAT_INTERVAL_MS = 30000
 
@@ -283,16 +284,16 @@ export default {
   methods: {
     sanitizeRichHtml,
     typeLabel(type) {
-      return type === 'ANNOUNCEMENT' ? '公告' : '通知'
+      return type === 'ANNOUNCEMENT' ? $t('common.announcement') : $t('common.notification')
     },
     levelLabel(level) {
       if (level === 'URGENT') {
-        return '紧急'
+        return $t('common.urgent')
       }
       if (level === 'IMPORTANT') {
-        return '重要'
+        return $t('common.important')
       }
-      return '普通'
+      return $t('common.normal')
     },
     levelTagType(level) {
       if (level === 'URGENT') {
@@ -415,7 +416,7 @@ export default {
         this.unreadCount = 0
         this.$notify({
           title: '',
-          message: '已将全部消息标记为已读',
+          message: $t('components.noticeBell.allMessagesHaveBeenMarked'),
           type: 'success',
           duration: 2000
         })
@@ -565,12 +566,12 @@ export default {
         const iconToneClass = isUrgent
           ? 'is-urgent'
           : (isImportant ? 'is-important' : (isAnnouncement ? 'is-announcement' : 'is-normal'))
-        const typeText = isAnnouncement ? '公告' : '通知'
+        const typeText = isAnnouncement ? $t('common.announcement') : $t('common.notification')
         const prefixText = isUrgent
-          ? `紧急${typeText}：`
-          : (isImportant ? `重要${typeText}：` : `收到新${typeText}：`)
+          ? $t('components.noticeBell.urgentTypeText', { typeText })
+          : (isImportant ? $t('components.noticeBell.importantTypeText', { typeText }) : $t('components.noticeBell.newTypeTextReceived', { typeText }))
         const prefixToneClass = isUrgent ? 'is-urgent' : (isImportant ? 'is-important' : '')
-        const titleText = data.title || payload.msg || '收到一条新消息'
+        const titleText = data.title || payload.msg || $t('components.noticeBell.haveReceivedNewMessage')
         const vnode = h('div', { class: 'notice-push-bar' }, [
           h('div', { class: ['notice-push-icon', iconToneClass] }, [
             h(SvgIcon, {
@@ -585,7 +586,7 @@ export default {
             h('span', { class: ['notice-push-prefix', prefixToneClass] }, prefixText),
             h('span', { class: 'notice-push-title' }, titleText)
           ]),
-          h('span', { class: 'notice-push-action' }, '查看')
+          h('span', { class: 'notice-push-action' }, $t('components.noticeBell.view'))
         ])
         const notifyInstance = this.$notify({
           title: '',

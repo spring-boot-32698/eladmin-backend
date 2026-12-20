@@ -34,6 +34,7 @@ import org.apache.fesod.sheet.write.handler.context.SheetWriteHandlerContext;
 import org.apache.fesod.sheet.write.metadata.WriteSheet;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.Font;
@@ -49,6 +50,7 @@ import org.apache.poi.xssf.usermodel.XSSFColor;
 import org.apache.poi.xssf.usermodel.XSSFFont;
 import org.springframework.web.multipart.MultipartFile;
 import vip.eladmin.common.exception.BadRequestException;
+import vip.eladmin.common.i18n.I18nUtils;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.InputStream;
@@ -121,6 +123,19 @@ public final class ExcelUtil {
      */
     public static <T> void exportExcel(List<T> data, Class<T> head, String fileName, String sheetName,
                                        HttpServletResponse response) throws IOException {
+        exportExcel(data, head, fileName, sheetName, response, I18nUtils.isEnglish());
+    }
+
+    /**
+     * Export an import template: headers stay as declared, because import matches columns by header name.
+     */
+    public static <T> void exportTemplate(List<T> data, Class<T> head, String fileName, String sheetName,
+                                          HttpServletResponse response) throws IOException {
+        exportExcel(data, head, fileName, sheetName, response, false);
+    }
+
+    private static <T> void exportExcel(List<T> data, Class<T> head, String fileName, String sheetName,
+                                        HttpServletResponse response, boolean localize) throws IOException {
         prepareExcelResponse(response, fileName);
         List<T> safeData = data == null ? Collections.emptyList() : data;
         ExcelWriter excelWriter = null;
@@ -131,11 +146,12 @@ public final class ExcelUtil {
                     .registerConverter(TIMESTAMP_CONVERTER)
                     .registerConverter(DATE_CONVERTER)
                     .registerWriteHandler(FORMULA_SANITIZING_HANDLER)
+                    .registerWriteHandler(new LocalizingCellWriteHandler(localize))
                     .registerWriteHandler(FREEZE_HEADER_HANDLER)
                     .registerWriteHandler(new ModernTableStyleHandler())
                     .build();
             registerDateTimeWriteConverters(excelWriter);
-            WriteSheet writeSheet = FesodSheet.writerSheet(resolveSheetName(sheetName)).build();
+            WriteSheet writeSheet = FesodSheet.writerSheet(localize ? I18nUtils.translate(resolveSheetName(sheetName)) : resolveSheetName(sheetName)).build();
             excelWriter.write(safeData, writeSheet);
             excelWriter.finish();
         } catch (Exception e) {
@@ -192,11 +208,12 @@ public final class ExcelUtil {
                     .registerConverter(TIMESTAMP_CONVERTER)
                     .registerConverter(DATE_CONVERTER)
                     .registerWriteHandler(FORMULA_SANITIZING_HANDLER)
+                    .registerWriteHandler(new LocalizingCellWriteHandler(I18nUtils.isEnglish()))
                     .registerWriteHandler(FREEZE_HEADER_HANDLER)
                     .registerWriteHandler(new ModernTableStyleHandler())
                     .build();
             registerDateTimeWriteConverters(excelWriter);
-            WriteSheet writeSheet = FesodSheet.writerSheet(resolveSheetName(sheetName)).build();
+            WriteSheet writeSheet = FesodSheet.writerSheet(I18nUtils.translate(resolveSheetName(sheetName))).build();
             excelWriter.write(rows, writeSheet);
             excelWriter.finish();
         } catch (Exception e) {
@@ -451,6 +468,37 @@ public final class ExcelUtil {
                     && cellData.getType() == CellDataTypeEnum.STRING
                     && cellData.getStringValue() != null) {
                 cellData.setStringValue(FileUtil.sanitizeCellValue(cellData.getStringValue()));
+            }
+        }
+    }
+
+    /**
+     * Translates header cells and known fixed values (启用/停用, 是/否, seed names…) when the
+     * request asked for English; it runs before the style handler so column widths fit the result.
+     */
+    private static final class LocalizingCellWriteHandler implements CellWriteHandler {
+
+        private final boolean english;
+
+        LocalizingCellWriteHandler(boolean english) {
+            this.english = english;
+        }
+
+        @Override
+        public int order() {
+            return 0;
+        }
+
+        @Override
+        public void afterCellDispose(CellWriteHandlerContext context) {
+            Cell cell = context.getCell();
+            if (!english || cell == null || cell.getCellType() != CellType.STRING) {
+                return;
+            }
+            String text = cell.getStringCellValue();
+            String translated = Boolean.TRUE.equals(context.getHead()) ? I18nUtils.translate(text) : I18nUtils.value(text);
+            if (translated != null && !translated.equals(text)) {
+                cell.setCellValue(translated);
             }
         }
     }

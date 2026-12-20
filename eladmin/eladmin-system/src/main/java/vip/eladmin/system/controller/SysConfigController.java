@@ -40,6 +40,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import vip.eladmin.common.i18n.I18nUtils;
 
 /**
  * 系统参数配置控制器
@@ -63,7 +64,9 @@ public class SysConfigController {
     @AnonymousGetMapping(value = "/site")
     public ResponseEntity<Map<String, String>> getSiteConfig() {
         Map<String, String> siteConfig = new HashMap<>(3);
-        siteConfig.put("title", configApi.getValue(SysConfigKeys.SITE_TITLE, DEFAULT_SITE_TITLE));
+        String title = configApi.getValue(SysConfigKeys.SITE_TITLE, DEFAULT_SITE_TITLE);
+        // only the seeded default title has a translation; a custom title is shown as configured
+        siteConfig.put("title", I18nUtils.data("config.value." + title, title));
         String footerTxt = configApi.getValue(SysConfigKeys.SITE_FOOTER_TXT);
         siteConfig.put("footerTxt", footerTxt == null ? DEFAULT_FOOTER_TXT : footerTxt);
         String caseNumber = configApi.getValue(SysConfigKeys.SITE_CASE_NUMBER);

@@ -2,6 +2,7 @@ import { reactive, markRaw } from 'vue'
 import { ElNotification } from 'element-plus'
 import { initData, download } from '@/api/data'
 import { parseTime, downloadFile } from '@/utils/index'
+import { t as $t } from '@/i18n'
 
 /**
  * CRUD 配置（Vue 3 适配版，保留 MP 1-based 分页约定）
@@ -80,14 +81,14 @@ function CRUD(options) {
       },
       // 标题
       get title() {
-        return this.add > CRUD.STATUS.NORMAL ? `新增${state.title}` : this.edit > CRUD.STATUS.NORMAL ? `编辑${state.title}` : state.title
+        return this.add > CRUD.STATUS.NORMAL ? $t('common.addTitle', { title: state.title }) : this.edit > CRUD.STATUS.NORMAL ? $t('common.editTitle', { title: state.title }) : state.title
       }
     },
     msg: {
-      submit: '提交成功',
-      add: '新增成功',
-      edit: '编辑成功',
-      del: '删除成功'
+      submit: $t('common.submittedSuccessfully'),
+      add: $t('common.addedSuccessfully'),
+      edit: $t('common.updatedSuccessfully'),
+      del: $t('common.deletedSuccessfully')
     },
     page: {
       // 页码（UI 从 1 开始，JPA 查询参数自动减 1 转为 0-based）
@@ -384,7 +385,7 @@ function CRUD(options) {
       }
       crud.downloadLoading = true
       download(crud.url + '/download', crud.getQueryParams()).then(result => {
-        downloadFile(result, crud.title + '数据', 'xlsx')
+        downloadFile(result, crud.title + $t('common.data'), 'xlsx')
         crud.downloadLoading = false
       }).catch(() => {
         crud.downloadLoading = false

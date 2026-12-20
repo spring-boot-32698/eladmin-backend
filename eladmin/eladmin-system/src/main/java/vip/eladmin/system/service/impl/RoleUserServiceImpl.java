@@ -15,6 +15,7 @@
  */
 package vip.eladmin.system.service.impl;
 
+import vip.eladmin.common.i18n.I18nUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -140,7 +141,7 @@ public class RoleUserServiceImpl implements RoleUserService {
                 vo.setAssignDisabledReason(null);
             } else if (hasOutOfWhitelistRole(user.getRoles(), assignableRoleIds)) {
                 vo.setCanAssign(false);
-                vo.setAssignDisabledReason("目标用户持有超出可分配白名单的角色");
+                vo.setAssignDisabledReason(I18nUtils.translate("目标用户持有超出可分配白名单的角色"));
             } else {
                 vo.setCanAssign(true);
                 vo.setAssignDisabledReason(null);
@@ -388,12 +389,12 @@ public class RoleUserServiceImpl implements RoleUserService {
                                        int enabledSuperAdminCount) {
         if (operator != null && Objects.equals(operator.getId(), target.getId())) {
             vo.setCanCancel(false);
-            vo.setCancelDisabledReason("不能修改自己的角色");
+            vo.setCancelDisabledReason(I18nUtils.translate("不能修改自己的角色"));
             return;
         }
         if (isSuperAdminRole && Boolean.TRUE.equals(target.getEnabled()) && enabledSuperAdminCount <= 1) {
             vo.setCanCancel(false);
-            vo.setCancelDisabledReason("系统至少保留一个启用状态的超级管理员账号");
+            vo.setCancelDisabledReason(I18nUtils.translate("系统至少保留一个启用状态的超级管理员账号"));
             return;
         }
         if (isAdmin) {
@@ -403,29 +404,29 @@ public class RoleUserServiceImpl implements RoleUserService {
         }
         if (!hasAssignPerm) {
             vo.setCanCancel(false);
-            vo.setCancelDisabledReason("当前账号缺少分配角色权限");
+            vo.setCancelDisabledReason(I18nUtils.translate("当前账号缺少分配角色权限"));
             return;
         }
         if (isSuperAdminRole || !assignableRoleIds.contains(currentRole.getId())) {
             vo.setCanCancel(false);
-            vo.setCancelDisabledReason("当前角色不在可分配白名单内");
+            vo.setCancelDisabledReason(I18nUtils.translate("当前角色不在可分配白名单内"));
             return;
         }
         Set<Role> targetRoles = target.getRoles();
         if (authorizationService.isAdminRoles(targetRoles)) {
             vo.setCanCancel(false);
-            vo.setCancelDisabledReason("没有权限修改超级管理员角色");
+            vo.setCancelDisabledReason(I18nUtils.translate("没有权限修改超级管理员角色"));
             return;
         }
         Long targetDeptId = target.getDept() == null ? null : target.getDept().getId();
         if (!assignScope.allowsDept(targetDeptId)) {
             vo.setCanCancel(false);
-            vo.setCancelDisabledReason("目标用户不在当前账号可分配角色的数据范围内");
+            vo.setCancelDisabledReason(I18nUtils.translate("目标用户不在当前账号可分配角色的数据范围内"));
             return;
         }
         if (hasOutOfWhitelistRole(targetRoles, assignableRoleIds)) {
             vo.setCanCancel(false);
-            vo.setCancelDisabledReason("目标用户持有超出可分配白名单的角色");
+            vo.setCancelDisabledReason(I18nUtils.translate("目标用户持有超出可分配白名单的角色"));
             return;
         }
         vo.setCanCancel(true);
